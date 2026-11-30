@@ -28,6 +28,113 @@
 @media(max-width:700px){.topbar{height:55px;padding:7px 11px}.topbar .tag{display:none}.brand{font-size:13px}.topactions .btn{padding:6px 9px;min-height:34px;font-size:11px}.heroContent{padding:25px}.heroText h1{font-size:clamp(42px,11vw,67px)}.heroFloating{right:8%;top:7%;padding:7px;font-size:10px}.heroActions .btn{min-height:43px;padding:10px 13px;font-size:12px}.menuGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.materialGrid{grid-template-columns:1fr;overflow:auto;display:block;padding:10px;flex:1}.materialLeft{min-height:0;max-height:none;overflow:visible;padding:18px;border-radius:18px 18px 0 0}.materialRight{min-height:300px;border-radius:0 0 18px 18px}.diagramArea{height:240px;flex:none}.lessonFooter{padding:5px 10px 10px;background:#081e36;gap:7px}.lessonFooter .btn{font-size:11px;min-height:38px;padding:7px 10px}.lessonFootProgress{font-size:10px}.levelGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.levelCard{min-height:160px;padding:13px}.tutorialGrid{grid-template-columns:1fr}.tutorialPreview{min-height:240px;height:270px}.resultCompare{grid-template-columns:1fr}}
 @media(max-width:700px) and (orientation:portrait){.gameArea{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;flex:1;gap:6px}.gameSidebar{display:grid;grid-template-columns:1fr 1fr;max-height:164px;overflow:auto}.missionCard,.routeCard{min-height:0}.missionCard p{display:none}.missionInfo{display:none}.routeCard{min-height:112px}.routePath{font-size:11px;min-height:30px;max-height:53px;overflow:auto;padding:6px}.calcLabel{margin-top:5px}.calcInput{min-height:34px;padding:5px 8px}.routeHelp{display:none}.cityWrap{min-height:210px}.gameFooter{padding:0 5px 7px;gap:4px}.gameFooter .btn{font-size:10px;padding:6px 8px;min-height:32px}.gameFooter .btn.primary{min-width:104px}.mapLegend{font-size:9px}.cityTopHUD .pill{padding:6px 9px;font-size:10px}}
 @media(max-height:480px) and (orientation:landscape){.topbar{height:40px}.gameArea{gap:5px;padding:5px}.gameSidebar{grid-template-rows:auto 1fr}.missionCard{padding:7px 9px}.missionCard .eyebrow{font-size:9px;margin-bottom:2px}.missionCard h3{font-size:13px;margin-bottom:3px}.missionCard p{font-size:10px;margin:0}.gameSidebar .missionInfo{display:none}.missionCard{flex:none}.routeCard{flex:1}.routeHelp{display:none}.stat{padding:5px}.stat span{font-size:9px}.stat strong{font-size:12px}.routeCard{padding:7px}.routePath{padding:6px;min-height:37px;font-size:10px}.routeHelp{display:none}.calcInput{min-height:28px;padding:4px}.calcLabel{margin:4px 0 3px;font-size:10px}.gameFooter{padding-bottom:5px}.gameFooter .btn{min-height:29px}.cityTopHUD .pill{font-size:9px;padding:6px 8px}.mapTool{right:6px;bottom:6px}.mapTool button{width:29px;height:29px}.mapLegend{left:6px;bottom:6px;font-size:9px}.materialGrid{padding:5px}.materialLeft{padding:13px}.materialTitle{font-size:25px}.lessonFooter{padding-bottom:6px}.heroText h1{font-size:clamp(39px,8vh,60px)}.heroLabel{margin-bottom:8px}.heroText p{margin-bottom:5px;max-width:380px;font-size:12px}.heroActions{margin-top:9px}}
+:root {
+  --deep:#142723;
+  --gold:#f4d49c;
+  --muted:#a9beb2;
+  --navy:#18302a;
+  --cyan:#8ee1cb;
+}
+html,body{background:#142723;color:#f6f4ec}
+#app{width:100%}
+.topbar,#gameScene .topbar{background:#152b26;border-color:#57736a60}
+.brand{font-weight:800;letter-spacing:.065em;text-shadow:none;color:#f3f3e8}
+.brand em{color:#b4dfbc}
+.tag{background:#203c34;border-color:#688c7860;color:#e2f0e5}
+.layout{background:radial-gradient(ellipse at 65% 0,#2d5142,#1f3a31 46%,#142723)}
+.btn{background:#29463e;border-color:#678b7770;box-shadow:none;color:#f9f6ee;border-radius:10px;font-weight:750}
+.btn.ghost{background:#203931}.btn.aqua{background:#e0efdd;color:#193a30;border-color:#e2f6e0}
+.btn.primary{background:#ebcd97;border-color:#fff2d6;color:#26382d;box-shadow:0 2px 0 #a99265}
+button:focus-visible,input:focus-visible{outline:3px solid #ffe4a3;outline-offset:2px}
+#homeScene{background:#273e2c}
+.citySurface{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+#heroCanvas,#cityCanvas{position:absolute;inset:0;width:100%;height:100%}
+#heroCanvas{filter:none}
+.heroShading{background:linear-gradient(90deg,#142925f7 0%,#142925ee 26%,#1429256e 53%,transparent 80%),linear-gradient(0deg,#172e22ac,transparent 32%)}
+.heroContent{padding-left:clamp(25px,6.4vw,112px)}
+.heroLabel{border:1px solid #b4deaf65;background:#16372ee8;color:#deecd6;font-size:11px;font-weight:750;letter-spacing:.1em}
+.heroText h1{font-size:clamp(55px,7.1vw,109px);font-weight:900;letter-spacing:-.078em;line-height:.91;text-shadow:0 6px 24px #13282355}
+.heroText h1 span{color:#e9ca91;text-shadow:none}
+.heroText p{max-width:365px;color:#e5eee4;font-size:clamp(14px,1.3vw,18px)}
+.heroActions{gap:9px}
+.heroActions .btn{padding:12px 17px}
+.menuContent,.resultsScroll{align-items:safe center}
+.menuCard,.tutorialSteps,.resultSheet{background:#1e3830;border:1px solid #688b786b;box-shadow:0 24px 55px #0c1f175e}
+.menuTile,.levelCard{background:linear-gradient(150deg,#325449,#243e36);border-color:#69938188;box-shadow:none}
+.menuTile.main{background:#ebcd97}.menuTile i{font-size:28px}
+.levelCard .number,.stars,.eyebrow,.kicker{color:#efd4a3}
+.levelCard small,.levelIntro p,.subtle{color:#c5d9cc}
+.materialRight,.tutorialStep,.reflection,.resultNum,.resultCompare div,.diagramMessage{
+  background:#203c34;border-color:#6a918070;color:#f2f6ed
+}
+.materialLeft{background:#f4f1e7}
+.materialTitle,.teachingPoint b{color:#244237}
+.teachingPoint{background:#e3eae0;border-left-color:#689d85}
+.reportTable th{color:#f0d5a6}
+#gameScene{background:#182f29}
+.gameArea{grid-template-columns:minmax(0,1fr) minmax(258px,300px);gap:12px;padding:12px}
+.cityWrap{border:1px solid #849e73;background:#85976d;box-shadow:none;border-radius:16px}
+.cityTopHUD{left:11px;top:10px;right:11px}
+.cityTopHUD .pill{max-width:min(100%,420px);background:#152c27ed;border:1px solid #c9e5c179;border-radius:9px;box-shadow:0 2px 8px #18271c55;font-size:11px;color:#f4f8ec;padding:8px 11px;font-weight:550}
+.cityTopHUD .pill span{font-weight:800;color:#e9d2a1}
+.mapTool{right:9px;bottom:9px;gap:6px}
+.mapTool button{display:grid;place-items:center;height:44px;width:44px;background:#1b382fec;border-color:#d2e3bf95;border-radius:9px;box-shadow:0 3px 9px #1a35274d;color:#fafbf1}
+.mapTool .mapMode{font-size:12px;letter-spacing:.04em}.mapTool button[aria-pressed=true]{color:#182e27;background:#e4eddb}
+.mapLegend{left:10px;bottom:10px;display:flex;gap:4px 10px;flex-wrap:wrap;background:#152d26ed;border-color:#afd0ad80;max-width:calc(100% - 70px);padding:7px 9px;line-height:1.3}
+.mapLegend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.mapLegend i{width:9px;height:9px;border:1px solid #fff9;border-radius:50%;background:var(--key)}
+.missionCard,.routeCard{background:#254038;border-color:#72958666;box-shadow:none;border-radius:12px}
+.missionCard .eyebrow,.routeCard .eyebrow{margin-bottom:5px}
+.missionCard p,.routeHelp{color:#d0dfd4}
+.routeCard{flex:0 0 auto}
+.routePath,.stat{background:#1a322c;border-color:#72958644;color:#eff3e6}
+.stat span{color:#bfd1c5;margin-bottom:3px}.stat strong{font-size:14px;color:#f5f5ed}
+.routePath{min-height:34px;color:#a9e6ce}
+.calcInput{background:#f3f4eb;border-color:#b4cdbd;color:#18352b}
+.roadChoices{margin:9px 0 0;color:#e1ebe2;font-size:12px}
+.roadChoices summary{cursor:pointer;font-weight:700;padding:4px 0}
+.roadChoices ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.roadChoices button{width:100%;background:#1a332c;border:1px solid #658b755c;border-radius:7px;padding:7px 8px;color:#edf6ec;text-align:left;font-size:12px;min-height:35px}
+.roadChoices button:hover{background:#365b4e}
+.gameFooter .btn{min-height:43px}.simHUD{bottom:53px;right:62px;background:#19382feb;border:1px solid #d9e8ccac}
+@media(max-width:950px){.gameArea{grid-template-columns:minmax(0,1fr) 240px;gap:8px;padding:8px}}
+@media(max-width:760px){
+  .heroContent{align-items:flex-start;padding:clamp(22px,9vh,70px) 24px 18px}
+  .heroText h1{font-size:clamp(47px,11vw,72px)}
+  .heroShading{background:linear-gradient(180deg,#152d25f5,#152d25d5 37%,#162b2660 69%,transparent)}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .gameArea{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:6px;padding:6px}
+  .gameSidebar{gap:6px;max-height:min(174px,28dvh);grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+  .gameSidebar .missionCard p{display:block;font-size:10px}
+  .cityWrap{min-height:0}
+  .gameFooter .btn{font-size:10px;min-height:39px}
+  .mapTool button{height:37px;width:37px}
+  .mapLegend{max-width:calc(100% - 59px);gap:3px 7px}
+  .cityTopHUD .pill{font-size:10px;padding:7px 8px}
+}
+@media(max-height:480px) and (orientation:landscape){
+  .heroContent{align-items:center;padding:16px 26px}
+  .heroText h1{font-size:clamp(40px,11vh,58px);margin-bottom:12px}
+  .heroLabel{padding:6px 8px}
+  .heroActions .btn,.gameFooter .btn{min-height:35px}
+  .gameArea{gap:6px;padding:6px}
+  .mapTool button{height:33px;width:33px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media(max-width:700px) and (orientation:portrait){
+  .gameFooter{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:0 6px 7px}
+  .gameFooter .btn,.gameFooter .btn.primary{min-width:0;min-height:44px;padding:5px 2px}
+  .mapTool button{height:44px;width:44px}
+  .mapLegend{max-width:calc(100% - 70px)}
+}
+@media(pointer:coarse) and (min-height:480px){
+  .topactions .btn{min-height:44px;min-width:44px}
+  .roadChoices button{min-height:44px}
+}
+
 </style></head>
 <body><main id="app"></main>
 <script>
@@ -134,7 +241,7 @@ function header(title,actions=true){return `<header class="topbar"><div class="b
 let soundOn=true,audioCtx=null;function tone(f=640,d=.13){if(!soundOn)return;try{const C=window.AudioContext||window.webkitAudioContext;audioCtx??=new C();if(audioCtx.state==='suspended')audioCtx.resume();let o=audioCtx.createOscillator(),v=audioCtx.createGain();o.type='sine';o.frequency.setValueAtTime(f,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(Math.max(f*.7,50),audioCtx.currentTime+d);v.gain.setValueAtTime(.045,audioCtx.currentTime);v.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+d);o.connect(v);v.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+d)}catch{}}
 function destroyRenderer(){if(renderer){renderer.dispose();renderer=null}if(heroRenderer){heroRenderer.dispose();heroRenderer=null}if(tutorialAnim){cancelAnimationFrame(tutorialAnim);tutorialAnim=null}}
 function navigate(page){destroyRenderer();scene=page; if(page==='home')showHome();else if(page==='menu')showMenu();else if(page==='lessons')showLesson();else if(page==='levels')showLevels();else if(page==='tutorial')showTutorial();else if(page==='game')showGame();else if(page==='result')showResult();else if(page==='report')showReport();}
-function showHome(){app.innerHTML=`<section id="homeScene"><canvas id="heroCanvas"></canvas><div class="heroShading"></div><div class="heroFloating"><strong>🧭 MISI NAVIGASI</strong><small>Temukan rute paling efisien!</small></div><div class="heroContent"><div class="heroText"><div class="heroLabel">MEDIA PEMBELAJARAN INFORMATIKA · KELAS IX</div><h1>SMART<br>ROUTE<br><span>EXPLORER</span></h1><p>Bangun rute pada kota 3D, hindari jalan ditutup dan kemacetan, lalu jalankan kendaraanmu. Belajar simpul, sisi, dan graph melalui petualangan nyata.</p><div class="heroActions"><button class="btn primary" data-action="menu">▶ MULAI PETUALANGAN</button><button class="btn aqua" data-action="lessons">▣ PELAJARI GRAPH</button></div><div class="heroFoot"><span>✦ 10 Level</span><span>✦ Jalur & Kendaraan Beranimasi</span><span>✦ Skor 100</span><span>✦ HP dan PC</span></div></div></div></section>`;let canvas=$('heroCanvas');heroRenderer=new IsoRenderer(canvas,makeGraph(LEVELS[3],3),{hero:true});heroRenderer.start()}
+function showHome(){app.innerHTML=`<section id="homeScene"><canvas id="heroCanvas"></canvas><div class="heroShading"></div><div class="heroContent"><div class="heroText"><div class="heroLabel">INFORMATIKA · KELAS IX</div><h1>SMART<br>ROUTE<br><span>EXPLORER</span></h1><p>Cari rute melalui jalan dan persimpangan kota. Bandingkan jarak dan waktu tempuh, lalu uji pilihanmu dengan menjalankan kendaraan.</p><div class="heroActions"><button class="btn primary" data-action="menu">Mulai petualangan</button><button class="btn aqua" data-action="lessons">Pelajari graf</button></div></div></div></section>`;let canvas=$('heroCanvas');heroRenderer=new RealCityRenderer(canvas,makeGraph(LEVELS[3],3),{hero:true});heroRenderer.start()}
 function showMenu(){app.innerHTML=`<section class="layout">${header('MENU UTAMA')}<div class="menuContent"><div class="menuCard"><div class="eyebrow">INFORMATIKA KELAS IX</div><h2>Petualangan Mencari Rute Terbaik</h2><p class="subtle">Pelajari struktur data graph, bangun jalur sendiri, lalu lihat mobil menempuh hasil keputusanmu.</p><div class="menuGrid"><button class="menuTile" data-action="lessons"><i>📖</i><span>MATERI GRAPH</span></button><button class="menuTile main" data-action="levels"><i>🗺️</i><span>PILIH LEVEL</span></button><button class="menuTile" data-action="tutorial"><i>🎮</i><span>TUTORIAL</span></button><button class="menuTile" data-action="report"><i>🏆</i><span>NILAI & CAPAIAN</span></button><button class="menuTile" data-action="home"><i>🏠</i><span>HALAMAN DEPAN</span></button><button class="menuTile" data-action="help"><i>💡</i><span>PETUNJUK CEPAT</span></button></div><p style="color:#bed2e6;font-size:12px;margin:19px 0 0">Progres tersimpan pada browser perangkat ini • Total nilai saat ini: <strong style="color:#ffe0a1">${totalScore()}/100</strong></p></div></div></section>`}
 const SAMPLE_NODES=[{x:50,y:190,label:'A',name:'Rumah'},{x:180,y:65,label:'B',name:'Taman'},{x:182,y:255,label:'C',name:'Pasar'},{x:330,y:175,label:'D',name:'Sekolah'}];
 const SAMPLE_EDGES=[[0,1,2],[0,2,3],[1,3,4],[2,3,2],[1,2,5]];
@@ -197,23 +304,32 @@ function routeText(){return selectedRoute.map(id=>graph.nodes[id].label).join(' 
 function routeExpected(){return routeCost(graph,selectedRoute,graph.level.mode)}
 function gameMetric(){return graph.level.mode}
 function gameModeDescription(){return graph.level.mode==='distance'?'Jarak terpendek':graph.level.mode==='time'?'Waktu tercepat':'Bahan bakar terkecil'}
-function sidebarHTML(){let g=graph,l=g.level;let cost=routeCost(g,selectedRoute,l.mode);return `<div class="missionCard"><div class="eyebrow">MISI ${String(levelIdx+1).padStart(2,'0')}</div><h3>${l.emoji} ${esc(l.title)}</h3><p>${esc(l.detail)}</p><p class="routeHelp" style="margin-top:2px">📍 Ikuti bangunan RUMAH dan ${placeName(goalKind(l)).toUpperCase()} di tepi jalan. Ketuk simpul atau bangunan untuk memilih lokasi; lokasi berubah tiap permainan.</p><div class="missionInfo"><div class="stat"><span>DARI</span><strong>${nodeLabel(g,g.start)}</strong></div><div class="stat"><span>KE</span><strong>${nodeLabel(g,g.goal)}</strong></div>${g.via!==null?`<div class="stat" style="grid-column:1/-1"><span>WAJIB MELALUI</span><strong>${nodeLabel(g,g.via)}</strong></div>`:''}<div class="stat" style="grid-column:1/-1"><span>TARGET</span><strong>${gameModeDescription()}</strong></div></div></div><div class="routeCard"><div class="eyebrow">RUTE PILIHANMU</div><div class="routePath" id="routeNode">${esc(routeText())}</div><div class="missionInfo"><div class="stat"><span>SIMPUL</span><strong id="routeSteps">${selectedRoute.length}</strong></div><div class="stat"><span>STATUS</span><strong id="routeStatus">${selectedRoute.at(-1)===g.goal?'Di tujuan':'Merancang'}</strong></div></div><label class="calcLabel" for="estimateInput">Perkiraan total ${modeName(l.mode).toLowerCase()} (${unit(l.mode)})</label><input type="number" step="0.1" inputmode="decimal" id="estimateInput" class="calcInput" placeholder="Hitung jumlah bobot ruas" value="${esc(estimate)}"><div class="routeHelp">Nilai pada jalan adalah <strong>${modeName(l.mode).toLowerCase()}</strong>. Hitung sendiri terlebih dahulu untuk memperoleh poin perhitungan.</div></div>`}
-function showGame(){let g=graph,l=g.level;app.innerHTML=`<section id="gameScene">${header(`LEVEL ${levelIdx+1} / 10 · SKOR ${totalScore()}/100`)}<div class="gameArea"><div class="cityWrap" id="cityWrap"><canvas id="cityCanvas" aria-label="Peta kota tiga dimensi, ketuk simpul untuk membangun rute"></canvas><div class="cityTopHUD"><div class="pill"><span>${esc(gameModeDescription().toUpperCase())}</span><div id="gameMsg">Ketuk simpul untuk menyusun rute • ketuk ruas jalan untuk membaca bobotnya.</div></div><div class="pill" style="white-space:nowrap"><span>LEVEL</span>${levelIdx+1} / 10</div></div><div class="mapTool"><button title="Perbesar" data-action="zoomIn">+</button><button title="Perkecil" data-action="zoomOut">−</button><button title="Fokus Peta" data-action="focus">⌖</button></div><div class="mapLegend">🏠 Rumah &nbsp; 🏫/🏥 Tujuan &nbsp; 🔵 Simpul &nbsp; <span style="color:#ffca69">Merah = jalan ditutup</span></div><div class="simHUD hidden" id="simHUD"><strong>🚗 Mobil berjalan</strong><div class="simProgress"><b id="simProgress"></b></div><small id="simPercent">0%</small></div></div><aside class="gameSidebar">${sidebarHTML()}</aside></div><footer class="gameFooter"><button class="btn sm" data-action="undo">↶ URUNGKAN</button><button class="btn sm" data-action="reset">⟲ RESET</button><button class="btn sm" data-action="hint">💡 PETUNJUK</button><button class="btn primary" data-action="testRoute">▶ UJI RUTE</button><button class="btn sm" data-action="levels">☰ LEVEL</button></footer></section>`;renderer=new IsoRenderer($('cityCanvas'),g,{hero:false});renderer.start();renderer.onNodeClick=node=>addNode(node);
-renderer.onEdgeClick=e=>{renderer.highEdgeId=e.id;renderer.highT=performance.now()+2400;
+function sidebarHTML(){let g=graph,l=g.level;let cost=routeCost(g,selectedRoute,l.mode);return `<div class="missionCard"><div class="eyebrow">MISI ${String(levelIdx+1).padStart(2,'0')}</div><h3>${l.emoji} ${esc(l.title)}</h3><p>${esc(l.detail)}</p><div class="missionInfo"><div class="stat"><span>DARI</span><strong>${nodeLabel(g,g.start)}</strong></div><div class="stat"><span>KE</span><strong>${nodeLabel(g,g.goal)}</strong></div>${g.via!==null?`<div class="stat" style="grid-column:1/-1"><span>WAJIB MELALUI</span><strong>${nodeLabel(g,g.via)}</strong></div>`:''}<div class="stat" style="grid-column:1/-1"><span>TARGET</span><strong>${gameModeDescription()}</strong></div></div></div><div class="routeCard"><div class="eyebrow">RUTE PILIHANMU</div><div class="routePath" id="routeNode">${esc(routeText())}</div><div class="missionInfo"><div class="stat"><span>SIMPUL</span><strong id="routeSteps">${selectedRoute.length}</strong></div><div class="stat"><span>STATUS</span><strong id="routeStatus">${selectedRoute.at(-1)===g.goal?'Di tujuan':'Merancang'}</strong></div></div><label class="calcLabel" for="estimateInput">Perkiraan total ${modeName(l.mode).toLowerCase()} (${unit(l.mode)})</label><input type="number" step="${l.mode==='fuel'?'.01':'.1'}" inputmode="decimal" id="estimateInput" class="calcInput" placeholder="Hitung jumlah bobot ruas" value="${esc(estimate)}"><div class="routeHelp">Nilai pada jalan adalah <strong>${modeName(l.mode).toLowerCase()}</strong>. Hitung totalnya untuk memperoleh poin.</div><details class="roadChoices" id="roadChoices"><summary>Simpang yang bisa dipilih</summary><ul id="roadOptions"></ul></details></div>`}
+function showGame(){let g=graph,l=g.level;app.innerHTML=`<section id="gameScene">${header(`LEVEL ${levelIdx+1} / 10 · SKOR ${totalScore()}/100`)}<div class="gameArea"><div class="cityWrap" id="cityWrap"><canvas id="cityCanvas" role="img" aria-label="Peta kota interaktif. Gunakan daftar Simpang yang bisa dipilih sebagai alternatif."></canvas><div class="cityTopHUD"><div class="pill"><span>${esc(gameModeDescription().toUpperCase())}</span><div id="gameMsg" role="status">Pilih simpang yang terhubung untuk menyusun rute.</div></div></div><div class="mapTool"><button class="mapMode" title="Peta dari atas" aria-label="Peta dari atas" aria-pressed="false" data-action="mapView">2D</button><button title="Perbesar peta" aria-label="Perbesar peta" data-action="zoomIn">+</button><button title="Perkecil peta" aria-label="Perkecil peta" data-action="zoomOut">−</button><button title="Pusatkan peta" aria-label="Pusatkan peta" data-action="focus">⌖</button></div><div class="mapLegend"><span><i style="--key:#f7cb75"></i>Rumah</span><span><i style="--key:#8be4b5"></i>Tujuan</span><span><i style="--key:#62e6cf"></i>Rute</span>${l.blocked?'<span><i style="--key:#bc413b"></i>Ditutup</span>':''}</div><div class="simHUD hidden" id="simHUD"><strong>🚗 Mobil berjalan</strong><div class="simProgress"><b id="simProgress"></b></div><small id="simPercent">0%</small></div></div><aside class="gameSidebar">${sidebarHTML()}</aside></div><footer class="gameFooter"><button class="btn sm" data-action="undo">Urungkan</button><button class="btn sm" data-action="reset">Reset</button><button class="btn sm" data-action="hint">Petunjuk</button><button class="btn primary" data-action="testRoute">Uji rute</button><button class="btn sm" data-action="levels">Level</button></footer></section>`;renderer=new RealCityRenderer($('cityCanvas'),g,{hero:false});renderer.setRoute(selectedRoute);refreshConnections();renderer.onNodeClick=node=>addNode(node);
+renderer.onEdgeClick=e=>{renderer.highId=null;renderer.highEdgeId=e.id;renderer.highT=performance.now()+2400;
  let v=e[g.level.mode==='distance'?'dist':g.level.mode];
  let message=e.blocked?`Jalan ${g.nodes[e.a].label}–${g.nodes[e.b].label} DITUTUP`:
   `Ruas ${g.nodes[e.a].label}–${g.nodes[e.b].label}: ${fmt(v,g.level.mode)} ${unit(g.level.mode)}${e.directed?' (satu arah)':''}`;
  notice(message,e.blocked);
 };}
+function refreshConnections(){
+ const list=$('roadOptions');if(!list)return;
+ const active=selectedRoute.at(-1),mode=gameMetric();
+ list.innerHTML=nodeEdges(graph,active).filter(({to})=>graph.via!==null||!selectedRoute.includes(to)).map(({e,to})=>{
+   const value=e[mode==='distance'?'dist':mode], n=graph.nodes[to];
+   return '<li><button data-action="chooseNode" data-node="'+to+'">'+esc(nodeLabel(graph,to))+
+     ' ('+esc(n.label)+') · '+fmt(value,mode)+' '+unit(mode)+'</button></li>';
+ }).join('')||'<li>Tidak ada ruas jalan yang bisa dilewati.</li>';
+}
 function notice(message,bad=false){let el=$('gameMsg');if(el)el.textContent=message;if(bad)tone(230,.23);else tone(660,.1)}
-function addNode(node){if(scene!=='game'||simState||!graph)return;let last=selectedRoute.at(-1);if(node===last){notice('Simpul yang sama sudah dipilih. Pilih persimpangan yang terhubung.');return}const edge=lookupEdge(graph,last,node);if(!edge){notice('Tidak ada jalan langsung menuju simpul itu.',true);return}if(edge.blocked){notice('Jalan ditutup! Cari ruas lain yang masih bisa dilalui.',true);return}if(edge.directed&&edge.from!==last){notice('Jalan satu arah! Kamu memilih arah yang dilarang.',true);return}if(selectedRoute.includes(node)&&graph.via===null){notice('Rute berputar ke simpul sebelumnya. Gunakan Urungkan untuk kembali.',true);return}selectedRoute.push(node);renderer.setRoute(selectedRoute);let txt=`Simpul ${graph.nodes[node].label} dipilih. ${node===graph.goal?'Tujuan tercapai, siap Uji Rute!':'Lanjutkan ke persimpangan berikutnya.'}`;notice(txt);$('routeNode').textContent=routeText();$('routeSteps').textContent=selectedRoute.length;$('routeStatus').textContent=node===graph.goal?'Di tujuan':'Merancang';}
-function undo(){if(scene!=='game'||simState)return;if(selectedRoute.length<=1)return notice('Kamu masih berada di titik awal.');selectedRoute.pop();renderer.setRoute(selectedRoute);$('routeNode').textContent=routeText();$('routeSteps').textContent=selectedRoute.length;$('routeStatus').textContent='Merancang';notice('Segmen terakhir dihapus.')}
-function reset(){if(scene!=='game'||simState)return;selectedRoute=[graph.start];renderer.setRoute(selectedRoute);$('routeNode').textContent=routeText();$('routeSteps').textContent=1;$('routeStatus').textContent='Merancang';notice('Rute dikosongkan. Pilih persimpangan berikutnya.')}
+function addNode(node){if(scene!=='game'||simState||!graph)return;let last=selectedRoute.at(-1);if(node===last){notice('Simpul yang sama sudah dipilih. Pilih persimpangan yang terhubung.');return}const edge=lookupEdge(graph,last,node);if(!edge){notice('Tidak ada jalan langsung menuju simpul itu.',true);return}if(edge.blocked){notice('Jalan ditutup! Cari ruas lain yang masih bisa dilalui.',true);return}if(edge.directed&&edge.from!==last){notice('Jalan satu arah! Kamu memilih arah yang dilarang.',true);return}if(selectedRoute.includes(node)&&graph.via===null){notice('Rute berputar ke simpul sebelumnya. Gunakan Urungkan untuk kembali.',true);return}selectedRoute.push(node);renderer.setRoute(selectedRoute);refreshConnections();let txt=`Simpul ${graph.nodes[node].label} dipilih. ${node===graph.goal?'Tujuan tercapai, siap Uji Rute!':'Lanjutkan ke persimpangan berikutnya.'}`;notice(txt);$('routeNode').textContent=routeText();$('routeSteps').textContent=selectedRoute.length;$('routeStatus').textContent=node===graph.goal?'Di tujuan':'Merancang';}
+function undo(){if(scene!=='game'||simState)return;if(selectedRoute.length<=1)return notice('Kamu masih berada di titik awal.');selectedRoute.pop();renderer.setRoute(selectedRoute);refreshConnections();$('routeNode').textContent=routeText();$('routeSteps').textContent=selectedRoute.length;$('routeStatus').textContent='Merancang';notice('Segmen terakhir dihapus.')}
+function reset(){if(scene!=='game'||simState)return;selectedRoute=[graph.start];renderer.setRoute(selectedRoute);refreshConnections();$('routeNode').textContent=routeText();$('routeSteps').textContent=1;$('routeStatus').textContent='Merancang';notice('Rute dikosongkan. Pilih persimpangan berikutnya.')}
 function hint(){if(scene!=='game'||simState)return;hintsUsed++;store.hints[levelIdx]++;save();let optimum=optimal(graph,gameMetric()).route;let last=selectedRoute.at(-1);let idx=optimum.indexOf(last);if(idx>=0&&idx<optimum.length-1){let next=optimum[idx+1];renderer.highlightNode(next);notice(`Petunjuk: dari ${graph.nodes[last].label}, pertimbangkan menuju simpul ${graph.nodes[next].label}.`)}else notice('Petunjuk: cari jalur yang tetap terhubung, lalu bandingkan total bobotnya.')}
 function testRoute(){if(scene!=='game'||simState)return;if(selectedRoute.length<2)return notice('Pilih setidaknya satu ruas jalan terlebih dahulu.',true);if(selectedRoute.at(-1)!==graph.goal)return notice('Rute belum sampai lokasi tujuan.',true);if(graph.via!==null&&!selectedRoute.includes(graph.via))return notice('Rute wajib melewati Pasar lebih dahulu.',true);let expected=routeExpected();if(!Number.isFinite(expected))return notice('Rute tidak valid. Periksa arah dan penutupan jalan.',true);estimate=$('estimateInput').value.replace(',','.');store.tries[levelIdx]++;save();simData={route:[...selectedRoute],expected,opt:optimal(graph,gameMetric()).cost,guess:Number(estimate),guessed:estimate.trim()!==''};simState={t:0,progress:0,duration:Math.min(16,5+selectedRoute.length*.48+(graph.level.traffic?1.6:0))};$('simHUD').classList.remove('hidden');renderer.startSimulation(simData.route);notice('Perjalanan dimulai. Mobil mengikuti rute yang kamu pilih.');tone(700,.15)}
 function finishDriving(){let g=graph;const s=simData,ratio=s.expected/Math.max(.00001,s.opt);let efficiency=ratio<=1.001?3:ratio<=1.10?2:ratio<=1.25?1:0;let calc=s.guessed?(Math.abs(s.guess-s.expected)<=(g.level.mode==='fuel'?.07:.11)?2:Math.abs(s.guess-s.expected)/s.expected<.16?1:0):0;let valid=4;const points=valid+efficiency+calc;lastScore={points,valid,efficiency,calc,reflection:0,ratio,route:[...s.route],cost:s.expected,opt:s.opt,guess:s.guess,guessed:s.guessed,hints:hintsUsed,usedLevel:levelIdx};simState=null;renderer?.stopSimulation();navigate('result')}
 function reflectionAnswers(){const mode=LEVELS[levelIdx].mode;const correct=mode==='time'?'Waktu perjalanan total':mode==='fuel'?'Konsumsi bahan bakar total':'Jarak seluruh ruas';let options=['Jumlah belokan paling sedikit','Jarak seluruh ruas','Waktu perjalanan total','Konsumsi bahan bakar total'];return{correct,options}}
-function showResult(){const r=lastScore,l=LEVELS[r.usedLevel];if(!r)return navigate('levels');const correct=reflectionAnswers();let gradeLevel=r.points>=9?'Sangat Baik':r.points>=7?'Baik':r.points>=5?'Cukup':'Coba Lagi';app.innerHTML=`<section class="layout">${header('HASIL LEVEL '+(levelIdx+1))}<div class="resultsScroll"><div class="resultSheet"><div class="eyebrow">✦ ${r.points>=7?'MISI BERHASIL!':'RUTE BERHASIL DIJALANKAN'} ✦</div><h1>${esc(l.title)}</h1><p class="subtle">Mobil telah menempuh seluruh ruas yang kamu pilih. Bandingkan dengan jalur terbaik.</p><div class="resultNumbers"><div class="resultNum"><span>SKOR LEVEL</span><b id="resultPoints">${r.points} / 10</b></div><div class="resultNum"><span>SKOR KESELURUHAN</span><b id="resultTotal">${totalScore()} / 100</b></div><div class="resultNum"><span>KATEGORI</span><b id="resultGrade" style="font-size:20px">${gradeLevel}</b></div></div><div class="resultCompare"><div><b style="color:#ffdc94">PERBANDINGAN RUTE</b><br>Rute pilihanmu: <b>${fmt(r.cost,l.mode)} ${unit(l.mode)}</b><br>Rute optimal: <b>${fmt(r.opt,l.mode)} ${unit(l.mode)}</b><br>Selisih: <b>${fmt(Math.max(0,r.cost-r.opt),l.mode)} ${unit(l.mode)}</b></div><div><b style="color:#ffdc94">RINCIAN NILAI</b><br>Rute valid: ${r.valid}/4<br>Efisiensi: ${r.efficiency}/3<br>Perhitungan bobot: ${r.calc}/2<br>Alasan rute: <span id="reflectionPoint">0</span>/1</div></div><p style="color:#d9ebf5;font-size:13px;line-height:1.55">${r.ratio<=1.001?'Bagus! Rute yang kamu susun sudah paling efisien berdasarkan kondisi jalan.':'Rute sudah mencapai tujuan. Masih ada alternatif yang lebih efisien, coba perhatikan bobot ruas dan kondisi jalan.'}</p><div class="reflection" id="reflectionBox"><b>REFLEKSI PEMBELAJARAN · +1 POIN</b><div style="color:#e3eaf4;font-size:12px;margin:6px 0">Pada level ini, ukuran utama untuk menentukan rute terbaik adalah...</div>${correct.options.map((a,i)=>`<label><input type="radio" name="reason" value="${esc(a)}">${esc(a)}</label>`).join('')}<button class="btn aqua sm" data-action="scoreReason">PERIKSA ALASAN</button><div id="reasonFeedback" style="font-size:12px;margin-top:8px"></div></div><div class="resultActions"><button class="btn" data-action="retry">↻ ULANGI LEVEL</button><button class="btn primary" data-action="nextLevel">${levelIdx<9?'LEVEL BERIKUTNYA →':'LIHAT NILAI AKHIR'}</button><button class="btn" data-action="levels">☰ PILIH LEVEL</button><button class="btn" data-action="lessons">▣ MATERI</button></div></div></div></section>`;commitScore();if(r.points>=7){const box=document.querySelector('.resultSheet');for(let j=0;j<28;j++){const f=document.createElement('i');f.className='confetti';f.style.left=(rand(j*5)*100)+'%';f.style.width=(4+j%3*2)+'px';f.style.height=(8+j%5*2)+'px';f.style.background=['#ffcf74','#55d9f5','#86dbb5','#ff8992'][j%4];f.style.animationDelay=(j%11*.07)+'s';box.appendChild(f);setTimeout(()=>f.remove(),1800)}}}
+function showResult(){const r=lastScore;if(!r)return navigate('levels');const l=LEVELS[r.usedLevel];const correct=reflectionAnswers();let gradeLevel=r.points>=9?'Sangat Baik':r.points>=7?'Baik':r.points>=5?'Cukup':'Coba Lagi';app.innerHTML=`<section class="layout">${header('HASIL LEVEL '+(levelIdx+1))}<div class="resultsScroll"><div class="resultSheet"><div class="eyebrow">✦ ${r.points>=7?'MISI BERHASIL!':'RUTE BERHASIL DIJALANKAN'} ✦</div><h1>${esc(l.title)}</h1><p class="subtle">Mobil telah menempuh seluruh ruas yang kamu pilih. Bandingkan dengan jalur terbaik.</p><div class="resultNumbers"><div class="resultNum"><span>SKOR LEVEL</span><b id="resultPoints">${r.points} / 10</b></div><div class="resultNum"><span>SKOR KESELURUHAN</span><b id="resultTotal">${totalScore()} / 100</b></div><div class="resultNum"><span>KATEGORI</span><b id="resultGrade" style="font-size:20px">${gradeLevel}</b></div></div><div class="resultCompare"><div><b style="color:#ffdc94">PERBANDINGAN RUTE</b><br>Rute pilihanmu: <b>${fmt(r.cost,l.mode)} ${unit(l.mode)}</b><br>Rute optimal: <b>${fmt(r.opt,l.mode)} ${unit(l.mode)}</b><br>Selisih: <b>${fmt(Math.max(0,r.cost-r.opt),l.mode)} ${unit(l.mode)}</b></div><div><b style="color:#ffdc94">RINCIAN NILAI</b><br>Rute valid: ${r.valid}/4<br>Efisiensi: ${r.efficiency}/3<br>Perhitungan bobot: ${r.calc}/2<br>Alasan rute: <span id="reflectionPoint">0</span>/1</div></div><p style="color:#d9ebf5;font-size:13px;line-height:1.55">${r.ratio<=1.001?'Bagus! Rute yang kamu susun sudah paling efisien berdasarkan kondisi jalan.':'Rute sudah mencapai tujuan. Masih ada alternatif yang lebih efisien, coba perhatikan bobot ruas dan kondisi jalan.'}</p><div class="reflection" id="reflectionBox"><b>REFLEKSI PEMBELAJARAN · +1 POIN</b><div style="color:#e3eaf4;font-size:12px;margin:6px 0">Pada level ini, ukuran utama untuk menentukan rute terbaik adalah...</div>${correct.options.map((a,i)=>`<label><input type="radio" name="reason" value="${esc(a)}">${esc(a)}</label>`).join('')}<button class="btn aqua sm" data-action="scoreReason">PERIKSA ALASAN</button><div id="reasonFeedback" style="font-size:12px;margin-top:8px"></div></div><div class="resultActions"><button class="btn" data-action="retry">↻ ULANGI LEVEL</button><button class="btn primary" data-action="nextLevel">${levelIdx<9?'LEVEL BERIKUTNYA →':'LIHAT NILAI AKHIR'}</button><button class="btn" data-action="levels">☰ PILIH LEVEL</button><button class="btn" data-action="lessons">▣ MATERI</button></div></div></div></section>`;commitScore();if(r.points>=7){const box=document.querySelector('.resultSheet');for(let j=0;j<28;j++){const f=document.createElement('i');f.className='confetti';f.style.left=(rand(j*5)*100)+'%';f.style.width=(4+j%3*2)+'px';f.style.height=(8+j%5*2)+'px';f.style.background=['#ffcf74','#55d9f5','#86dbb5','#ff8992'][j%4];f.style.animationDelay=(j%11*.07)+'s';box.appendChild(f);setTimeout(()=>f.remove(),1800)}}}
 function commitScore(){if(!lastScore)return;let v=lastScore.points+lastScore.reflection;store.scores[levelIdx]=Math.max(store.scores[levelIdx],v);if(levelIdx+1<10)store.unlocked=Math.max(store.unlocked,levelIdx+2);save();if($('resultPoints'))$('resultPoints').textContent=v+' / 10';if($('resultTotal'))$('resultTotal').textContent=totalScore()+' / 100';if($('resultGrade'))$('resultGrade').textContent=v>=9?'Sangat Baik':v>=7?'Baik':v>=5?'Cukup':'Coba Lagi'}
 function scoreReason(){if(answered)return;let input=document.querySelector('input[name="reason"]:checked');if(!input)return $('reasonFeedback').textContent='Pilih satu alasan terlebih dahulu.';answered=true;let ok=input.value===reflectionAnswers().correct;lastScore.reflection=ok?1:0;let msg=$('reasonFeedback');msg.textContent=ok?'✓ Tepat! Kamu sudah memahami bobot yang dioptimalkan pada misi.':'Belum tepat. Jawaban yang benar: '+reflectionAnswers().correct+'.';msg.style.color=ok?'#7df2cf':'#ffd18c';$('reflectionPoint').textContent=lastScore.reflection;document.querySelectorAll('input[name="reason"]').forEach(i=>i.disabled=true);commitScore();tone(ok?840:300,.18)}
 function showReport(){let achieved=store.scores.filter(v=>v>0).length;app.innerHTML=`<section class="layout">${header('HASIL BELAJAR')}<div class="resultsScroll"><div class="resultSheet"><div class="eyebrow">RAPOR PETUALANGAN</div><h1>Capaian Smart Route Explorer</h1><div class="resultNumbers"><div class="resultNum"><span>TOTAL NILAI</span><b>${totalScore()} / 100</b></div><div class="resultNum"><span>LEVEL SELESAI</span><b>${achieved} / 10</b></div><div class="resultNum"><span>KATEGORI</span><b style="font-size:20px">${grade(totalScore())}</b></div></div><div style="overflow-x:auto"><table class="reportTable"><thead><tr><th>Level</th><th>Materi</th><th>Nilai</th><th>Percobaan</th><th>Petunjuk</th></tr></thead><tbody>${LEVELS.map((l,i)=>`<tr><td>${i+1}</td><td>${esc(l.title)}</td><td>${store.scores[i]}/10</td><td>${store.tries[i]||0}</td><td>${store.hints[i]||0}</td></tr>`).join('')}</tbody></table></div><div class="resultActions"><button class="btn primary" data-action="levels">▶ PILIH LEVEL</button><button class="btn" data-action="csv">↓ UNDUH LAPORAN CSV</button><button class="btn" data-action="menu">⌂ MENU</button></div></div></div></section>`}
@@ -221,7 +337,7 @@ function exportCsv(){let data=[['Level','Nama Level','Skor','Percobaan','Petunju
 function help(){alert('SMART ROUTE EXPLORER\n\n1. Buka Materi untuk mengenal graph, simpul, sisi, dan bobot.\n2. Pilih Level.\n3. Ketuk persimpangan yang tersambung jalan untuk menyusun rute.\n4. Urungkan atau Reset jika salah.\n5. Hitung total bobot, lalu isi perkiraan pada kolom.\n6. Tekan Uji Rute: mobil akan mengikuti jalur yang kamu buat.\n7. Jawab soal refleksi pada hasil untuk 1 poin tambahan.\n\nPada HP: ketuk simpul, geser peta dengan satu jari, cubit dengan dua jari untuk zoom. Di PC: klik simpul, drag peta, atau scroll untuk zoom.')}
 // ------- 2.5D CITY ENGINE (no external dependencies) -------
 class IsoRenderer{
- constructor(canvas,g,opts={}){this.canvas=canvas;this.ctx=canvas.getContext('2d',{alpha:false});this.g=g;this.opts=opts;this.running=false;this.t=0;this.frameHandle=0;this.pan={x:0,y:0};this.zoom=1;this.route=opts.hero?optimal(g,g.level.mode).route:[];this.highId=null;this.highT=0;this.sim=null;this.pointerMap=new Map();this.down=null;this.pinching=null;this.onNodeClick=null;this.onEdgeClick=null;this.highEdgeId=null;this.landmarks=this.planLandmarks();this.bindEvents();this.resize()}
+ constructor(canvas,g,opts={}){this.canvas=canvas;this.ctx=canvas.getContext('2d');this.g=g;this.opts=opts;this.running=false;this.t=0;this.frameHandle=0;this.pan={x:0,y:0};this.zoom=1;this.route=opts.hero?optimal(g,g.level.mode).route:[];this.highId=null;this.highT=0;this.sim=null;this.pointerMap=new Map();this.down=null;this.pinching=null;this.onNodeClick=null;this.onEdgeClick=null;this.highEdgeId=null;this.landmarks=this.planLandmarks();this.bindEvents();this.resize()}
  planLandmarks(){
   let occupied=new Set(),results=[],g=this.g;
   // Place edge/corner destinations first: they have fewer valid adjacent lots.
@@ -249,7 +365,7 @@ class IsoRenderer{
   this.landmarkLots=new Map(results.map(v=>[v.cellKey,v]));
   return results;
  }
- bindEvents(){let c=this.canvas;this._resize=()=>this.resize();window.addEventListener('resize',this._resize);this._down=e=>{c.setPointerCapture?.(e.pointerId);this.pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pointerMap.size===1){this.down={x:e.clientX,y:e.clientY,panX:this.pan.x,panY:this.pan.y,drag:false}}else if(this.pointerMap.size===2){let pts=[...this.pointerMap.values()];this.pinching={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:this.zoom};this.down=null}};this._move=e=>{if(!this.pointerMap.has(e.pointerId))return;this.pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pinching&&this.pointerMap.size===2){let a=[...this.pointerMap.values()];let d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);this.zoom=Math.max(.68,Math.min(2.2,this.pinching.zoom*d/Math.max(5,this.pinching.d)));this.reproject();return}if(this.down){let dx=e.clientX-this.down.x,dy=e.clientY-this.down.y;if(Math.hypot(dx,dy)>8){this.down.drag=true;let rect=c.getBoundingClientRect();this.pan.x=this.down.panX+dx/Math.max(.1,rect.width)*this.width;this.pan.y=this.down.panY+dy/Math.max(.1,rect.height)*this.height;c.classList.add('dragging')}}};this._up=e=>{let d=this.down;this.pointerMap.delete(e.pointerId);if(this.pointerMap.size<2)this.pinching=null;if(this.pointerMap.size===0){this.down=null;c.classList.remove('dragging')}if(d&&!d.drag&&!this.opts.hero&&!this.sim&&this.pointerMap.size===0){let p=this.clientPoint(e.clientX,e.clientY),hit=this.hitNode(p.x,p.y);if(hit!==null)this.onNodeClick?.(hit);else{let road=this.hitEdge(p.x,p.y);if(road)this.onEdgeClick?.(road)}}};this._wheel=e=>{e.preventDefault();this.zoom=Math.max(.62,Math.min(2.25,this.zoom*(e.deltaY<0?1.12:.89)));this.reproject()};c.addEventListener('pointerdown',this._down);c.addEventListener('pointermove',this._move);c.addEventListener('pointerup',this._up);c.addEventListener('pointercancel',this._up);c.addEventListener('wheel',this._wheel,{passive:false})}
+ bindEvents(){let c=this.canvas;this._resize=()=>this.resize();window.addEventListener('resize',this._resize);this._down=e=>{c.setPointerCapture?.(e.pointerId);this.pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pointerMap.size===1){this.down={x:e.clientX,y:e.clientY,panX:this.pan.x,panY:this.pan.y,drag:false}}else if(this.pointerMap.size===2){let pts=[...this.pointerMap.values()];this.pinching={d:Math.hypot(pts[0].x-pts[1].x,pts[0].y-pts[1].y),zoom:this.zoom};this.down=null}};this._move=e=>{if(!this.pointerMap.has(e.pointerId))return;this.pointerMap.set(e.pointerId,{x:e.clientX,y:e.clientY});if(this.pinching&&this.pointerMap.size===2){let a=[...this.pointerMap.values()];let d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);this.zoom=Math.max(.68,Math.min(2.2,this.pinching.zoom*d/Math.max(5,this.pinching.d)));this.reproject();return}if(this.down){let dx=e.clientX-this.down.x,dy=e.clientY-this.down.y;if(Math.hypot(dx,dy)>8){this.down.drag=true;let rect=c.getBoundingClientRect();this.pan.x=this.down.panX+dx/Math.max(.1,rect.width)*this.width;this.pan.y=this.down.panY+dy/Math.max(.1,rect.height)*this.height;c.classList.add('dragging')}}};this._up=e=>{let d=this.down;this.pointerMap.delete(e.pointerId);if(this.pointerMap.size<2)this.pinching=null;if(this.pointerMap.size===0){this.down=null;c.classList.remove('dragging')}if(e.type==='pointerup'&&d&&!d.drag&&!this.opts.hero&&!this.sim&&this.pointerMap.size===0){let p=this.clientPoint(e.clientX,e.clientY),hit=this.hitNode(p.x,p.y);if(hit!==null)this.onNodeClick?.(hit);else{let road=this.hitEdge(p.x,p.y);if(road)this.onEdgeClick?.(road)}}};this._wheel=e=>{e.preventDefault();this.zoom=Math.max(.62,Math.min(2.25,this.zoom*(e.deltaY<0?1.12:.89)));this.reproject()};c.addEventListener('pointerdown',this._down);c.addEventListener('pointermove',this._move);c.addEventListener('pointerup',this._up);c.addEventListener('pointercancel',this._up);c.addEventListener('wheel',this._wheel,{passive:false})}
  resize(){let r=this.canvas.getBoundingClientRect();this.width=Math.max(280,r.width||500);this.height=Math.max(230,r.height||300);let dpr=Math.min(2,devicePixelRatio||1);this.canvas.width=Math.round(this.width*dpr);this.canvas.height=Math.round(this.height*dpr);this.ctx.setTransform(dpr,0,0,dpr,0,0);this.reproject()}
  reproject(){let g=this.g;const ux=102,uy=53;
   let minX=Infinity,maxX=-Infinity,minY=Infinity,maxY=-Infinity;
@@ -483,8 +599,756 @@ class IsoRenderer{
  }
  draw(){let c=this.ctx;this.drawSky();this.drawGround();this.drawRoads();this.drawRoute();this.drawCityObjects();this.drawTraffic();this.drawNodes();this.drawSimCar();this.drawLandmarkLabels();this.drawScaleBar();if(this.opts.hero){let grad=c.createLinearGradient(0,0,this.width,0);grad.addColorStop(0,'#071d34b0');grad.addColorStop(.35,'#071d3459');grad.addColorStop(1,'transparent');c.fillStyle=grad;c.fillRect(0,0,this.width,this.height)}}
 }
+/* Geometry uses the same coordinates as the learning graph. */
+const COLORS = {
+  grass:[.36,.49,.26], turf:[.45,.55,.30], clay:[.42,.33,.21], concrete:[.67,.65,.57],
+  asphalt:[.30,.32,.33], stripe:[.86,.84,.69], cream:[.83,.76,.62], white:[.83,.85,.81],
+  brick:[.57,.31,.20], tile:[.69,.32,.17], darkTile:[.33,.39,.43], glass:[.29,.46,.52],
+  tint:[.16,.27,.30], steel:[.35,.40,.40], dark:[.17,.22,.23], tree:[.28,.43,.17],
+  leaf:[.39,.52,.22], blue:[.23,.44,.54], yellow:[.89,.62,.25], red:[.73,.27,.22],
+  water:[.24,.46,.48], hedge:[.25,.39,.20], wood:[.47,.33,.22], paint:[.90,.89,.82]
+};
+const MATERIAL = {flat:0,grass:1,road:2,roof:3,wall:4,glass:5,leaf:6,water:7,shade:8};
+class CityMesh {
+  constructor(){this.data=[]}
+  face(points,color,mat=0,normals=null){
+    const [a,b,c]=points,u=b.map((v,i)=>v-a[i]),v=c.map((p,i)=>p-a[i]);
+    const normal=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];
+    const length=Math.hypot(...normal)||1;
+    const data=this.data, [nx,ny,nz]=normal.map(p=>p/length);
+    for(let i=1;i<points.length-1;i++){
+      for(const at of [0,i,i+1])data.push(...points[at],...(normals?.[at]||[nx,ny,nz]),...color,mat);
+    }
+  }
+  top(x,y,w,d,z,color,mat=0){
+    this.face([[x-w/2,y-d/2,z],[x+w/2,y-d/2,z],[x+w/2,y+d/2,z],[x-w/2,y+d/2,z]],color,mat);
+  }
+  block(x,y,w,d,base,h,color,mat=0,top=color){
+    const l=x-w/2,r=x+w/2,n=y-d/2,s=y+d/2,z=base+h;
+    this.top(x,y,w,d,z,top,mat);
+    this.face([[l,s,base],[l,s,z],[r,s,z],[r,s,base]],color,mat);
+    this.face([[r,n,base],[r,s,base],[r,s,z],[r,n,z]],color,mat);
+    this.face([[l,n,base],[r,n,base],[r,n,z],[l,n,z]],color,mat);
+    this.face([[l,s,base],[l,n,base],[l,n,z],[l,s,z]],color,mat);
+  }
+  strip(a,b,w,z,color,mat=0){
+    const dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy)||1,u=-dy*w/(2*d),v=dx*w/(2*d);
+    this.face([[a[0]-u,a[1]-v,z],[b[0]-u,b[1]-v,z],[b[0]+u,b[1]+v,z],[a[0]+u,a[1]+v,z]],color,mat);
+  }
+  oval(x,y,rx,ry,z,color,mat=0,steps=22){
+    const pts=Array.from({length:steps},(_,i)=>[x+rx*Math.cos(i*2*Math.PI/steps),y+ry*Math.sin(i*2*Math.PI/steps),z]);
+    this.face(pts,color,mat);
+  }
+  blob(x,y,z,rx,ry,rz,color,mat,seed){
+    const rings=5,sides=8;
+    const pts=Array.from({length:rings+1},(_,r)=>Array.from({length:sides},(_,i)=>{
+      const phi=Math.PI*r/rings,t=i*2*Math.PI/sides+(r%2)*.19;
+      const rr=.88+rand(seed+r*19+i*7)*.22;
+      return [x+rx*Math.sin(phi)*Math.cos(t)*rr,y+ry*Math.sin(phi)*Math.sin(t)*rr,z+rz*Math.cos(phi)];
+    }));
+    const smooth=vertices=>vertices.map(p=>{
+      const n=[(p[0]-x)/rx,(p[1]-y)/ry,(p[2]-z)/rz],d=Math.hypot(...n)||1;
+      return n.map(v=>v/d);
+    });
+    for(let r=0;r<rings;r++)for(let i=0;i<sides;i++){
+      const j=(i+1)%sides,a=pts[r][i],b=pts[r+1][i],c=pts[r+1][j],d=pts[r][j];
+      const tint=color.map(v=>v*(.94+rand(seed*2+r*41+i)*.10));
+      const vertices=r===0?[a,b,c]:r===rings-1?[a,b,d]:[a,b,c,d];
+      this.face(vertices,tint,mat,smooth(vertices));
+    }
+  }
+  shadow(x,y,w,d,h){
+    for(let ring=0;ring<3;ring++){
+      const lift=ring*.015;
+      this.oval(x+h*.16,y-h*.08,w*.49+lift,d*.49+lift,.0118+ring*.0002,
+        [.10,.15,.09],MATERIAL.shade,18);
+    }
+  }
+  tree(x,y,scale,seed){
+    this.shadow(x,y,.19*scale,.16*scale,.16*scale);
+    this.block(x,y,.022*scale,.024*scale,.01,.19*scale,COLORS.wood,MATERIAL.wall);
+    for(let i=0;i<7;i++){
+      const t=i*2.4,a=i===0?0:.048*scale;
+      const high=(i===0?.23:.18+rand(seed+i)*.075)*scale;
+      const tone=(i%3===0?COLORS.leaf:COLORS.tree).map(v=>v*(.91+rand(seed+i*12)*.20));
+      this.blob(x+Math.cos(t)*a,y+Math.sin(t)*a,high,.057*scale,.055*scale,.057*scale,tone,MATERIAL.leaf,seed+i*31);
+    }
+  }
+  roof(x,y,w,d,z,rise,color,hip=true){
+    const l=x-w/2,r=x+w/2,n=y-d/2,s=y+d/2;
+    const v1=[l+(hip?w*.2:0),y,z+rise],v2=[r-(hip?w*.2:0),y,z+rise];
+    const a=[l,n,z],b=[r,n,z],c=[r,s,z],d1=[l,s,z];
+    this.face([a,b,v2,v1],color,MATERIAL.roof);
+    this.face([d1,v1,v2,c],color,MATERIAL.roof);
+    this.face([a,v1,d1],hip?color:COLORS.cream,hip?MATERIAL.roof:MATERIAL.wall);
+    this.face([b,c,v2],hip?color:COLORS.cream,hip?MATERIAL.roof:MATERIAL.wall);
+    this.block((v1[0]+v2[0])/2,y,v2[0]-v1[0]+.016,.017,z+rise-.005,.012,color,MATERIAL.roof);
+    this.block(x,s,w,.008,z-.009,.011,COLORS.wood,MATERIAL.wall);
+  }
+  window(x,y,z,w,h,side=false){
+    const depth=.009;
+    const box=(a,b,wi,hi,base,color,mat)=>this.block(a,b,side?depth:wi,side?wi:depth,base,hi,color,mat);
+    box(x,y,w,h,z,COLORS.paint,MATERIAL.wall);
+    const front=side?x+.005:x, fore=side?y:y+.005;
+    box(front,fore,w*.84,h*.78,z+h*.11,COLORS.glass,MATERIAL.glass);
+    box(side?front+.004:front,side?fore:fore+.004,.006,h*.78,z+h*.11,COLORS.paint,0);
+    box(side?front+.004:front,side?fore:fore+.004,w*.84,.005,z+h*.52,COLORS.paint,0);
+  }
+  house(x,y,seed,main=false){
+    const color=main?[.91,.80,.64]:[[.83,.80,.69],[.73,.78,.70],[.89,.75,.59],[.73,.74,.67]][seed%4];
+    const roof=main?COLORS.tile:[COLORS.darkTile,COLORS.tile,COLORS.brick][seed%3];
+    const w=main?.47:.31+rand(seed+12)*.09,d=main?.37:.28+rand(seed+51)*.065;
+    const h=main?.29:.18+rand(seed+56)*.075;
+    this.shadow(x,y,w,d,h);
+    this.block(x,y,w+.026,d+.025,.013,.025,COLORS.concrete,MATERIAL.wall);
+    this.block(x,y,w,d,.038,h,color,MATERIAL.wall);
+    this.roof(x,y,w+.053,d+.053,h+.041,h*.37,roof,seed%4!==0);
+    const front=y+d/2+.004;
+    this.window(x-w*.29,front,.10,w*.24,h*.40);
+    this.window(x+w*.28,front,.10,w*.24,h*.40);
+    this.window(x+w/2+.002,y,.10,d*.38,h*.36,true);
+    this.block(x,front+.003,w*.16,.014,.04,h*.64,COLORS.wood,MATERIAL.wall);
+    this.block(x,front+.038,w*.27,.082,h*.70,.018,roof,MATERIAL.roof);
+    this.block(x,front+.036,w*.23,.085,.018,.02,COLORS.concrete);
+    this.top(x,front+.127,w*.20,.13,.015,COLORS.concrete,MATERIAL.wall);
+    if(main){
+      this.block(x-w*.35,front+.10,w*.24,.034,.02,.04,COLORS.cream,MATERIAL.wall);
+      this.block(x-w*.35,front+.10,w*.20,.025,.06,.032,COLORS.hedge,MATERIAL.leaf);
+      this.block(x+w*.42,y-d*.18,.052,.042,h+.045,.12,COLORS.brick,MATERIAL.wall);
+    }
+  }
+  landmark(land){
+    const {x,y,kind}=land;
+    if(kind==='home'){this.house(x,y,9,true);return}
+    if(kind==='market'){
+      this.shadow(x,y,.55,.39,.25);
+      this.block(x,y,.55,.47,.012,.021,COLORS.concrete,MATERIAL.wall);
+      this.block(x,y-.045,.48,.31,.033,.19,COLORS.cream,MATERIAL.wall);
+      this.roof(x,y-.045,.53,.37,.224,.092,COLORS.darkTile);
+      for(let i=-2;i<=2;i++){
+        const u=x+i*.092;
+        this.block(u,y+.17,.088,.12,.173,.024,i%2===0?COLORS.brick:COLORS.cream,MATERIAL.roof);
+        this.block(u+.040,y+.21,.012,.014,.031,.142,COLORS.steel);
+        this.block(u,y+.17,.076,.05,.038,.036,i%2===0?COLORS.wood:COLORS.clay);
+        this.block(u+.014,y+.17,.036,.030,.074,.023,i%2===0?COLORS.tree:COLORS.yellow);
+      }
+      return;
+    }
+    const hospital=kind==='hospital',school=kind==='school';
+    const w=school?.56:hospital?.55:.46,d=school?.41:.37,h=school?.30:hospital?.38:.23;
+    const accent=school?COLORS.blue:hospital?COLORS.blue:COLORS.brick;
+    this.shadow(x,y,w,d,h);
+    this.block(x,y,w+.09,d+.14,.012,.025,COLORS.concrete,MATERIAL.wall);
+    this.block(x,y,w,d,.037,h,COLORS.white,MATERIAL.wall);
+    this.block(x,y,w+.012,d+.012,.035,.034,accent,MATERIAL.wall);
+    const front=y+d/2+.005;
+    for(let row=0;row<(school||hospital?2:1);row++){
+      for(let i=-2;i<=2;i++){
+        if(row===0&&i===0)continue;
+        this.window(x+i*w*.185,front,.088+row*.118,w*.129,.064);
+      }
+      for(let i=-1;i<=1;i++)this.window(x+w/2+.003,y+i*d*.25,.088+row*.118,d*.165,.064,true);
+    }
+    if(school)this.roof(x,y,w+.046,d+.046,h+.040,.116,COLORS.tile);
+    else{
+      this.block(x,y,w+.022,d+.022,h+.037,.032,accent,MATERIAL.wall,COLORS.concrete);
+      this.block(x-w*.20,y-d*.12,w*.24,d*.28,h+.069,.047,COLORS.steel,MATERIAL.wall);
+      this.block(x+w*.22,y-d*.08,w*.17,d*.24,h+.069,.031,COLORS.cream,MATERIAL.wall);
+    }
+    this.block(x,front+.013,w*.24,.024,.044,.101,COLORS.tint,MATERIAL.glass);
+    this.block(x,front+.055,w*.36,.104,.15,.02,accent,MATERIAL.wall);
+    for(const side of [-1,1])this.block(x+side*w*.15,front+.085,.017,.016,.035,.115,COLORS.white);
+    if(hospital){
+      this.block(x,front+.008,.041,.011,.236,.081,COLORS.red);
+      this.block(x,front+.011,.086,.012,.257,.037,COLORS.red);
+    } else if(school){
+      this.block(x+w*.54,y+d*.41,.009,.009,.016,.284,COLORS.steel);
+      this.block(x+w*.61,y+d*.41,.078,.009,.244,.029,COLORS.paint);
+      this.block(x+w*.61,y+d*.41,.078,.009,.273,.029,COLORS.red);
+    } else{
+      this.block(x,front+.01,w*.54,.014,h*.69,.037,COLORS.brick);
+      this.block(x+w*.40,front+.065,.047,.046,.036,.062,COLORS.red);
+    }
+  }
+}
+function buildCity(g,lots){
+  const mesh=new CityMesh();
+  const {nodes,edges,cols,rows}=g;
+  const C=COLORS,M=MATERIAL;
+  const left=Math.min(...nodes.map(n=>n.px)),right=Math.max(...nodes.map(n=>n.px));
+  const north=Math.min(...nodes.map(n=>n.py)),south=Math.max(...nodes.map(n=>n.py));
+  const midX=(left+right)/2,midY=(north+south)/2;
+  mesh.top(midX,midY,right-left+92,south-north+92,0,C.grass,M.grass);
+  for(let row=-5;row<rows+4;row++)for(let col=-5;col<cols+5;col++){
+    if(row>=-1&&row<rows&&col>=-1&&col<cols)continue;
+    const key=Math.abs((row+6)*47+col*37),x=left+col*1.38,y=north+row*1.29;
+    if(x>=left-.69&&x<=right+.71&&y>=north-.63&&y<=south+.70)continue;
+    if(key%5<2){
+      for(let k=0;k<3+key%3;k++){
+        mesh.tree(x+(rand(key+k)-.5)*.82,y+(rand(key+k*13)-.5)*.58,.68+rand(key+k*5)*.71,key+k);
+      }
+    }else{
+      const tint=[C.turf,[.48,.52,.28],[.39,.45,.23],[.53,.52,.33]][key%4];
+      mesh.top(x,y,1.15,1.02,.002,C.clay,M.grass);
+      for(let k=0;k<7;k++)mesh.top(x,y-.44+k*.144,1.10,.127,.004+k*.00008,tint,M.grass);
+    }
+  }
+  for(const n of nodes)mesh.oval(n.px,n.py,.201,.201,.027,C.concrete,M.wall,20);
+  for(const e of edges){
+    const a=nodes[e.a],b=nodes[e.b],p=[a.px,a.py],q=[b.px,b.py];
+    mesh.strip(p,q,.394,.027,C.concrete,M.wall);
+  }
+  for(const n of nodes)mesh.oval(n.px,n.py,.155,.155,.035,C.asphalt,M.road,20);
+  for(const e of edges){
+    const a=nodes[e.a],b=nodes[e.b],p=[a.px,a.py],q=[b.px,b.py];
+    const dx=q[0]-p[0],dy=q[1]-p[1],length=Math.hypot(dx,dy),ux=dx/length,uy=dy/length;
+    const at=(along,side=0)=>[p[0]+ux*along-uy*side,p[1]+uy*along+ux*side];
+    mesh.strip(p,q,.31,.035,C.asphalt,M.road);
+    for(const side of [-1,1]){
+      mesh.strip(at(.18,side*.13),at(length-.18,side*.13),.008,.038,[.63,.65,.59]);
+      mesh.strip(at(.17,side*.179),at(length-.17,side*.179),.009,.029,[.78,.76,.68]);
+    }
+    for(let d=.26;d<length-.28;d+=.16){
+      mesh.strip(at(d),at(d+.073),.013,.039,e.traffic&&!e.blocked?C.yellow:C.stripe);
+    }
+    if((a.id+b.id)%5===1){
+      for(const end of [.18,length-.18])for(let k=-2;k<=2;k++){
+        mesh.strip(at(end-.033,k*.049),at(end+.033,k*.049),.022,.040,C.stripe);
+      }
+    }
+    if(e.blocked){
+      const [x,y]=at(length*.5);
+      for(let k=-1;k<=1;k++){
+        const [lx,ly]=at(length*.5,k*.085);
+        mesh.block(lx,ly,.023,.023,.036,.070,C.red);
+        mesh.block(lx,ly,.032,.032,.077,.012,C.paint);
+      }
+      mesh.strip(at(length*.5,-.13),at(length*.5,.13),.037,.071,C.red);
+      mesh.block(x,y,.048,.048,.035,.026,C.dark);
+    }
+    if(e.directed&&!e.blocked){
+      const d=e.from===e.a?1:-1, c=length*.50;
+      mesh.face([[...at(c+.09*d),.046],[...at(c-.038*d,-.048),.046],
+        [...at(c-.038*d,.048),.046]],C.yellow,M.flat);
+    }
+  }
+  for(let row=0;row<rows-1;row++)for(let col=0;col<cols-1;col++){
+    const points=[[col,row],[col+1,row],[col+1,row+1],[col,row+1]].map(([c,r])=>nodes[nId(c,r,cols)]);
+    const x=sum(points.map(p=>p.px))/4,y=sum(points.map(p=>p.py))/4;
+    const w=Math.max(.67,(points[1].px-points[0].px)*.69),d=Math.max(.66,(points[3].py-points[0].py)*.67);
+    const seed=18+row*53+col*7;
+    mesh.top(x,y,w,d,.009,C.turf,M.grass);
+    const land=lots.get(col+','+row);
+    if(land){
+      mesh.top(x,y,w*.87,d*.83,.011,[.57,.57,.44],M.grass);
+      if(land.kind==='school'&&w>.77){
+        const fenceY=y-d*.42,fw=w*.68;
+        for(let i=0;i<9;i++)mesh.block(x-fw/2+i*fw/8,fenceY,.009,.009,.015,.062,C.steel);
+        for(const z of [.028,.061])mesh.block(x,fenceY,fw,.009,z,.009,C.dark);
+      }
+      mesh.landmark(land);
+      mesh.tree(x-w*.37,y-d*.33,.84,seed);
+      if(w>.88)mesh.tree(x+w*.37,y+d*.32,.72,seed+4);
+    }else if(seed%5===0){
+      mesh.top(x,y,w*.8,d*.83,.010,[.54,.55,.35],M.grass);
+      mesh.strip([x-w*.38,y+d*.34],[x+w*.38,y-d*.34],.064,.014,C.concrete,M.wall);
+      mesh.oval(x,y,.17,.135,.019,C.concrete);
+      mesh.oval(x,y,.137,.102,.023,C.water,M.water);
+      mesh.block(x,y,.035,.035,.023,.042,C.white,M.wall);
+      for(const side of [-1,1]){
+        const px=x-w*.25,py=y+d*.19+side*.065;
+        mesh.block(px,py,.10,.033,.061,.009,C.wood,M.wall);
+        for(const dx of [-.035,.035])mesh.block(px+dx,py,.009,.013,.014,.048,C.steel);
+      }
+      mesh.tree(x-w*.33,y-d*.29,1.22,seed);
+      mesh.tree(x+w*.31,y+d*.25,.98,seed+1);
+      mesh.tree(x+w*.16,y-d*.30,.82,seed+7);
+    }else{
+      if(w>.95){
+        mesh.house(x-w*.22,y-d*.09,seed);
+        mesh.house(x+w*.22,y+d*.08,seed+9);
+      }else mesh.house(x,y,seed);
+      mesh.tree(x-w*.29,y+d*.31,.72,seed+5);
+      mesh.tree(x+w*.33,y-d*.30,.90,seed+8);
+    }
+  }
+  return {mesh,extent:right-left+south-north+32,midX,midY,span:Math.max(right-left,south-north)+6};
+}
+
+const CITY_VERTEX=`
+attribute vec3 a_position,a_normal,a_color;
+attribute float a_material;
+uniform vec3 u_origin;
+uniform vec3 u_x,u_y,u_depth;
+uniform vec2 u_view;
+varying vec3 v_pos,v_normal,v_color;
+varying float v_mat;
+void main(){
+  vec2 p=vec2(dot(u_x,a_position),dot(u_y,a_position))+u_origin.xy;
+  gl_Position=vec4(p.x/u_view.x*2.0-1.0,1.0-p.y/u_view.y*2.0,-dot(u_depth,a_position),1.0);
+  v_pos=a_position;
+  v_normal=a_normal;
+  v_color=a_color;
+  v_mat=a_material;
+}`;
+
+const CITY_FRAGMENT=`
+precision highp float;
+varying vec3 v_pos,v_normal,v_color;
+varying float v_mat;
+uniform sampler2D u_shadow;
+uniform vec3 u_lx,u_ly,u_ld;
+uniform vec2 u_lcenter;
+uniform float u_lstep;
+float sunlight(vec3 p){
+  vec2 uv=(vec2(dot(u_lx,p),dot(u_ly,p))-u_lcenter)*.5+.5;
+  if(uv.x<.008||uv.y<.008||uv.x>.992||uv.y>.992)return 1.0;
+  float z=(1.0-dot(u_ld,p))*.5-.0012;
+  float visibility=0.0;
+  for(int y=-1;y<=1;y++)for(int x=-1;x<=1;x++){
+    vec2 enc=texture2D(u_shadow,uv+vec2(float(x),float(y))*u_lstep).rg;
+    float depth=enc.x+enc.y/255.0;
+    visibility+=step(z,depth);
+  }
+  return mix(.62,1.0,visibility/9.0);
+}
+float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*1711.739);}
+float noise(vec2 p){
+  vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);
+  return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);
+}
+void main(){
+  if(v_mat>7.5){gl_FragColor=vec4(v_color,.12);return;}
+  vec3 n=normalize(v_normal);
+  float shadow=sunlight(v_pos);
+  float light=.72+(.38*max(0.0,dot(n,normalize(vec3(-.51,.27,.82))))+.06)*shadow;
+  float fine=hash(floor(v_pos.xy*227.0+v_pos.z*103.0));
+  vec2 xy=v_pos.xy;
+  vec3 color=v_color;
+  if(v_mat>.5&&v_mat<1.5){
+    color*=.82+.26*noise(xy*3.2)+.13*noise(xy*26.0)+.08*fine;
+  }else if(v_mat<2.5&&v_mat>1.5){
+    color*=.93+.115*fine+.06*noise(xy*11.0);
+  }else if(v_mat>2.5&&v_mat<3.5){
+    float tile=smoothstep(.08,.31,fract((v_pos.x+floor(v_pos.y*41.0)*.008)*71.0));
+    float row=smoothstep(.04,.22,fract(v_pos.y*39.0));
+    float detail=1.0-smoothstep(.12,.45,max(length(dFdx(xy)),length(dFdy(xy)))*45.0);
+    color*=mix(1.0,.81+.15*tile+.10*row,detail)*(.94+.12*noise(xy*24.0));
+  }else if(v_mat>3.5&&v_mat<4.5){
+    color*=.94+.10*noise(vec2(v_pos.x+v_pos.y,v_pos.z)*45.0)+.034*fine;
+  }else if(v_mat>4.5&&v_mat<5.5){
+    color=mix(color,vec3(.55,.74,.82),smoothstep(.0,.105,fract(v_pos.z*6.2))*.34);
+    light=max(.87,light);
+  }else if(v_mat>5.5&&v_mat<6.5){
+    color*=.91+.14*fine+.10*noise(xy*90.0);
+    light=.68+(.35*max(0.0,dot(n,normalize(vec3(-.51,.27,.82))))+.12)*shadow;
+  }else if(v_mat>6.5&&v_mat<7.5){
+    color*=.98+.08*sin(xy.x*155.0+noise(xy*42.0)*3.0+xy.y*95.0);
+  }
+  gl_FragColor=vec4(color*light*mix(vec3(.95,.99,1.08),vec3(1.04,1.00,.92),shadow),1.0);
+}`;
+const DEPTH_VERTEX=`
+attribute vec3 a_position;
+uniform vec3 u_lx,u_ly,u_ld;
+uniform vec2 u_lcenter;
+void main(){
+ gl_Position=vec4(dot(u_lx,a_position)-u_lcenter.x,dot(u_ly,a_position)-u_lcenter.y,-dot(u_ld,a_position),1.0);
+}`;
+const DEPTH_FRAGMENT=`
+precision highp float;
+void main(){
+ float depth=gl_FragCoord.z;
+ float high=floor(depth*255.0)/255.0;
+ gl_FragColor=vec4(high,fract(depth*255.0),0,1);
+}`;
+class CitySurface {
+  constructor(parent,g,lots){
+    this.canvas=document.createElement('canvas');
+    this.canvas.className='citySurface';
+    this.canvas.setAttribute('aria-hidden','true');
+    const gl=this.gl=this.canvas.getContext('webgl',{alpha:false,antialias:true,depth:true,preserveDrawingBuffer:false});
+    if(!gl)throw new Error('WebGL unavailable');
+    const der=gl.getExtension('OES_standard_derivatives');
+    const shader=(type,code)=>{
+      const sh=gl.createShader(type);gl.shaderSource(sh,code);gl.compileShader(sh);
+      if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(sh));
+      return sh;
+    };
+    const link=(vertex,fragment)=>{
+      const v=shader(gl.VERTEX_SHADER,vertex),f=shader(gl.FRAGMENT_SHADER,fragment),program=gl.createProgram();
+      gl.attachShader(program,v);gl.attachShader(program,f);gl.linkProgram(program);
+      gl.deleteShader(v);gl.deleteShader(f);
+      if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+      return program;
+    };
+    const high=gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER,gl.HIGH_FLOAT)?.precision>0;
+    const precision=code=>high?code:code.replace('precision highp float;','precision mediump float;');
+    const fragment=der?'#extension GL_OES_standard_derivatives : enable\n'+CITY_FRAGMENT:
+      CITY_FRAGMENT.replace('1.0-smoothstep(.12,.45,max(length(dFdx(xy)),length(dFdy(xy)))*45.0)','.68');
+    const program=this.program=link(CITY_VERTEX,precision(fragment));
+    const location=(p,keys)=>Object.fromEntries(keys.map(k=>[k,gl.getUniformLocation(p,k)]));
+    const depthKeys=['u_lx','u_ly','u_ld','u_lcenter'];
+    this.uniforms=location(program,['u_origin','u_x','u_y','u_depth','u_view','u_shadow','u_lstep',...depthKeys]);
+    this.attributes=[['a_position',3,0],['a_normal',3,3],['a_color',3,6],['a_material',1,9]]
+      .map(([key,size,offset])=>[gl.getAttribLocation(program,key),size,offset*4]);
+    const {mesh,extent,midX,midY,span}=buildCity(g,lots);
+    this.extent=extent;
+    const opaque=[],shadow=[];
+    for(let i=0;i<mesh.data.length;i+=30){
+      const source=mesh.data[i+9]===MATERIAL.shade?shadow:opaque;
+      for(let j=0;j<30;j++)source.push(mesh.data[i+j]);
+    }
+    this.statics=this.buffer(opaque);this.shadows=this.buffer(shadow);
+    this.moving={id:gl.createBuffer(),count:0};
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+    const depth=link(DEPTH_VERTEX,precision(DEPTH_FRAGMENT));
+    const [sx,sy]=[.27,.51].map(v=>v/Math.hypot(.27,.51)*2/span);
+    this.light={x:[sx,sy,0],y:[.73/span,-.39/span,.59/span],d:[-.51/extent,.27/extent,.82/extent],
+      center:[midX*sx+midY*sy,(midX*.73-midY*.39)/span]};
+    this.makeShadow(depth,location(depth,depthKeys));
+    gl.deleteProgram(depth);
+    gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA);
+    parent.prepend(this.canvas);
+  }
+  lightUniforms(u){
+    const gl=this.gl,L=this.light;
+    gl.uniform3fv(u.u_lx,L.x);gl.uniform3fv(u.u_ly,L.y);gl.uniform3fv(u.u_ld,L.d);
+    gl.uniform2fv(u.u_lcenter,L.center);
+  }
+  makeShadow(program,u){
+    const gl=this.gl,res=Math.min(1536,gl.getParameter(gl.MAX_TEXTURE_SIZE));
+    const tex=this.shadowTexture=gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D,tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,res,res,0,gl.RGBA,gl.UNSIGNED_BYTE,null);
+    for(const name of [gl.TEXTURE_MAG_FILTER,gl.TEXTURE_MIN_FILTER])gl.texParameteri(gl.TEXTURE_2D,name,gl.NEAREST);
+    for(const name of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,name,gl.CLAMP_TO_EDGE);
+    const frame=gl.createFramebuffer(),depth=gl.createRenderbuffer();
+    gl.bindFramebuffer(gl.FRAMEBUFFER,frame);gl.bindRenderbuffer(gl.RENDERBUFFER,depth);
+    gl.renderbufferStorage(gl.RENDERBUFFER,gl.DEPTH_COMPONENT16,res,res);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,tex,0);
+    gl.framebufferRenderbuffer(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.RENDERBUFFER,depth);
+    if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE){
+      gl.viewport(0,0,res,res);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+      gl.useProgram(program);this.lightUniforms(u);
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.statics.id);
+      const position=gl.getAttribLocation(program,'a_position');
+      gl.enableVertexAttribArray(position);gl.vertexAttribPointer(position,3,gl.FLOAT,false,40,0);
+      gl.drawArrays(gl.TRIANGLES,0,this.statics.count);
+      gl.disableVertexAttribArray(position);
+    }else{
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([255,255,255,255]));
+    }
+    this.lightStep=1.75/res;
+    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.bindRenderbuffer(gl.RENDERBUFFER,null);
+    gl.deleteFramebuffer(frame);gl.deleteRenderbuffer(depth);
+  }
+  buffer(data){
+    const gl=this.gl,id=gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER,id);
+    gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+    return {id,count:data.length/10};
+  }
+  triangles(buffer){
+    if(!buffer.count)return;
+    const gl=this.gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER,buffer.id);
+    for(const [loc,size,offset] of this.attributes){
+      gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,size,gl.FLOAT,false,40,offset);
+    }
+    gl.drawArrays(gl.TRIANGLES,0,buffer.count);
+  }
+  render(view,car){
+    const {gl,canvas,uniforms:u}=this;
+    if(gl.isContextLost())return;
+    const density=Math.min(1.55,devicePixelRatio||1);
+    const w=Math.round(view.width*density),h=Math.round(view.height*density);
+    if(w!==canvas.width||h!==canvas.height){canvas.width=w;canvas.height=h}
+    gl.viewport(0,0,w,h);gl.clearColor(.30,.40,.23,1);
+    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.useProgram(this.program);
+    gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,this.shadowTexture);
+    gl.uniform1i(u.u_shadow,0);gl.uniform1f(u.u_lstep,this.lightStep);this.lightUniforms(u);
+    const cam=view.camera;
+    gl.uniform3fv(u.u_origin,[cam.x,cam.y,0]);
+    gl.uniform3fv(u.u_x,cam.axesX);
+    gl.uniform3fv(u.u_y,cam.axesY);
+    const e=this.extent;
+    gl.uniform3fv(u.u_depth,view.topView?[0,0,1/e]:[.62/e,.62/e,1/e]);
+    gl.uniform2fv(u.u_view,[view.width,view.height]);
+    gl.disable(gl.BLEND);this.triangles(this.statics);
+    gl.enable(gl.BLEND);gl.depthMask(false);this.triangles(this.shadows);gl.depthMask(true);
+    gl.disable(gl.BLEND);
+    if(car){
+      const body=buildCar(car);
+      gl.bindBuffer(gl.ARRAY_BUFFER,this.moving.id);
+      gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(body.data),gl.DYNAMIC_DRAW);
+      this.moving.count=body.data.length/10;
+      this.triangles(this.moving);
+    }
+  }
+  release(){
+    const gl=this.gl;
+    this.canvas.remove();
+    gl.deleteBuffer(this.statics.id);gl.deleteBuffer(this.shadows.id);gl.deleteBuffer(this.moving.id);
+    gl.deleteProgram(this.program);gl.deleteTexture(this.shadowTexture);
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+}
+
+function buildCar(car){
+  const mesh=new CityMesh();
+  const {x,y,heading,hospital}=car,cos=Math.cos(heading),sin=Math.sin(heading),t=1.14;
+  const original=mesh.face.bind(mesh);
+  mesh.face=(pts,c,m)=>original(pts.map(([a,b,z])=>[x+t*(a*cos-b*sin),y+t*(a*sin+b*cos),.033+z*t]),c,m);
+  const C=COLORS, paint=hospital?C.white:[.15,.50,.62];
+  mesh.oval(.012,.013,.151,.077,.002,[.17,.20,.20]);
+  for(const a of [-.077,.074])for(const b of [-.055,.055]){
+    mesh.block(a,b,.056,.032,.006,.043,C.dark);
+    mesh.block(a,b*1.18,.030,.006,.014,.027,C.steel);
+  }
+  mesh.block(0,0,.233,.121,.027,.025,C.dark);
+  mesh.block(0,0,.243,.118,.047,.036,paint,MATERIAL.wall);
+  const parts=[[-.080,-.056], [.060,-.056], [.060,.056], [-.080,.056]].map(([a,b])=>[a,b,.083]);
+  const roof=[[-.066,-.045],[.025,-.045],[.025,.045],[-.066,.045]]
+    .map(([a,b])=>[a,b,hospital?.147:.119]);
+  for(let i=0;i<4;i++){
+    const j=(i+1)%4;
+    mesh.face([parts[i],parts[j],roof[j],roof[i]],C.glass,MATERIAL.glass);
+  }
+  mesh.face(roof,paint,MATERIAL.wall);
+  for(const side of [-1,1]){
+    mesh.block(.123,side*.041,.008,.025,.056,.012,C.paint);
+    mesh.block(-.123,side*.041,.008,.024,.057,.014,C.red);
+    mesh.block(-.026,side*.062,.009,.009,.081,.030,paint);
+  }
+  if(hospital)mesh.block(.005,0,.025,.080,.148,.014,C.red);
+  return mesh;
+}
+
+class RealCityRenderer extends IsoRenderer {
+  constructor(canvas,g,opts){
+    super(canvas,g,opts);
+    this.scaleBar=0;
+    this.cameraDirty=true;
+    this.surface=null;
+    try{
+      this.surface=new CitySurface(canvas.parentElement,g,this.landmarkLots);
+      this.surface.canvas.addEventListener('webglcontextlost',e=>{
+        if(!this.surface)return;
+        e.preventDefault();
+        this.surface.release();
+        this.surface=null;
+        this.cameraDirty=true;
+      },{once:true});
+    }catch{
+      // The Canvas renderer keeps the map playable without WebGL.
+    }
+    this.reproject();
+    this.smoothMotion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.start();
+  }
+  resize(){
+    const bounds=this.canvas.getBoundingClientRect();
+    this.width=Math.max(1,bounds.width||500);
+    this.height=Math.max(1,bounds.height||300);
+    const density=Math.min(2,devicePixelRatio||1);
+    this.canvas.width=Math.round(this.width*density);
+    this.canvas.height=Math.round(this.height*density);
+    this.ctx.setTransform(density,0,0,density,0,0);
+    this.reproject();
+  }
+  reproject(){
+    const top=this.topView,hero=this.opts.hero,w=this.width,h=this.height;
+    const points=this.g.nodes.map(n=>top?[n.px,n.py]:[n.px-n.py,(n.px+n.py)*.59]);
+    const x=points.map(p=>p[0]),y=points.map(p=>p[1]);
+    const x0=Math.min(...x),x1=Math.max(...x),y0=Math.min(...y),y1=Math.max(...y);
+    const wide=hero&&w>=760;
+    const spaceW=wide?w*.73:w*.97;
+    const spaceH=hero?h*(wide?.90:.62):h*(h<380?.78:.83);
+    const s=Math.min(spaceW/(x1-x0+.72),spaceH/(y1-y0+(top?.80:1.0)),hero?205:152)*this.zoom;
+    const cx=w*(wide?.69:.5)-(x1+x0)*s/2;
+    const cy=h*(hero&&!wide?.67:.54)-(y1+y0)*s/2;
+    this.scale=s/102;
+    this.bounds={x0,x1,y0,y1,cx,cy,s};
+    const a=top?[s,0,0]:[s,-s,0],b=top?[0,s,0]:[.59*s,.59*s,-1.18*s];
+    this.camera={axesX:a,axesY:b,x:cx+this.pan.x,y:cy+this.pan.y};
+    this.isoX=(u,v)=>a[0]*u+a[1]*v+this.camera.x;
+    this.isoY=(u,v,z=0)=>b[0]*u+b[1]*v+b[2]*z/102+this.camera.y;
+    this.cameraDirty=true;
+  }
+  hitNode(x,y){
+    if(!this.surface)return super.hitNode(x,y);
+    const target=Math.min(15,Math.max(10,this.scale*10.5));
+    let nearest=null,dist=Infinity;
+    for(const n of this.g.nodes){
+      const p=this.P(n.px,n.py,4),d=Math.hypot(x-p.x,y-p.y);
+      if(d<dist){dist=d;nearest=n.id}
+    }
+    if(dist<=target)return nearest;
+    for(const label of this.landmarkLabels||[]){
+      if(x>=label.x-2&&x<=label.x+label.w+2&&y>=label.y-2&&y<=label.y+label.h+2)return label.id;
+    }
+    for(const land of this.landmarks){
+      if(land.secondary)continue;
+      const p=this.P(land.x,land.y,0),roof=this.P(land.x,land.y,37);
+      if(Math.abs(x-p.x)<=this.scale*27&&y>=roof.y-this.scale*6&&y<=p.y+this.scale*8)return land.id;
+    }
+    return null;
+  }
+  toggleView(){
+    this.topView=!this.topView;
+    this.focus();
+  }
+  highlightNode(id){
+    this.highEdgeId=null;
+    super.highlightNode(id);
+  }
+  projectedCar(){
+    if(!this.sim||this.sim.route.length<2)return null;
+    const {route,progress}=this.sim,g=this.g;
+    const times=route.slice(1).map((id,i)=>lookupEdge(g,route[i],id).time);
+    let remaining=sum(times)*progress,segment=0;
+    while(segment<times.length-1&&remaining>times[segment])remaining-=times[segment++];
+    const a=g.nodes[route[segment]],b=g.nodes[route[segment+1]],p=Math.min(1,remaining/times[segment]);
+    return {x:a.px+(b.px-a.px)*p,y:a.py+(b.py-a.py)*p,
+      heading:Math.atan2(b.py-a.py,b.px-a.px),hospital:goalKind(g.level)==='hospital'};
+  }
+  draw(){
+    const c=this.ctx,cam=this.camera;
+    if(cam.x!==this.bounds.cx+this.pan.x||cam.y!==this.bounds.cy+this.pan.y)this.reproject();
+    if(!this.surface){super.draw();return}
+    const now=performance.now(),cameraDirty=this.cameraDirty;
+    const routeKey=this.route.join(',');
+    const key=routeKey+'|'+(now<this.highT?(this.highEdgeId??'')+':'+(this.highId??''):'');
+    if(!cameraDirty&&!this.sim&&!this.hadCar&&key===this.guideKey)return;
+    if(this.sim&&!cameraDirty&&now-(this.carFrame??0)<30)return;
+    this.guideKey=key;
+    this.carFrame=now;
+    const car=this.projectedCar();
+    if(cameraDirty||car||this.hadCar){
+      this.surface.render(this,car);
+      this.cameraDirty=false;
+    }
+    this.hadCar=Boolean(car);
+    c.clearRect(0,0,this.width,this.height);
+    if(this.opts.hero){
+      this.drawRoute();
+      return;
+    }
+    this.drawRoute();
+    if(car){
+      const point=this.P(car.x,car.y,8),r=Math.max(8,this.scale*15);
+      c.save();c.globalCompositeOperation='destination-out';
+      c.beginPath();c.ellipse(point.x,point.y,r,r*.69,0,0,Math.PI*2);c.fill();c.restore();
+    }
+    this.drawGuide();
+  }
+  drawRoute(){
+    if(this.route.length<2)return;
+    const path=this.route.map(id=>{
+      const n=this.g.nodes[id];return this.P(n.px,n.py,4.2);
+    });
+    const width=Math.max(4,4.7*this.scale);
+    this.line(path,'#092626d9',width+3);
+    this.line(path,'#62e6cf',width);
+    if(this.smoothMotion&&this.sim){
+      const c=this.ctx;c.lineDashOffset=-this.t*15;
+      this.line(path,'#e7fff4',Math.max(1.1,this.scale*1.6),[4,8]);
+      c.lineDashOffset=0;
+    }
+  }
+  drawGuide(){
+    const {ctx:c,g}=this,now=performance.now(),active=this.route.at(-1)??g.start;
+    const here=new Set(nodeEdges(g,active).map(entry=>entry.to));
+    const everyNode=g.nodes.map(n=>this.P(n.px,n.py,4));
+    const occupied=[];
+    const font=(size,weight=700)=>{c.font=weight+' '+size+'px system-ui, sans-serif'};
+    const pill=(x,y,label,fill,ink,size=10,outlined=false)=>{
+      font(size);
+      const w=c.measureText(label).width+12,h=size+7;
+      c.beginPath();c.roundRect(x-w/2,y-h/2,w,h,Math.min(5,h/2));c.fillStyle=fill;c.fill();
+      if(outlined){c.lineWidth=1;c.strokeStyle=outlined;c.stroke()}
+      c.fillStyle=ink;c.textAlign='center';c.textBaseline='middle';c.fillText(label,x,y+.25);
+      occupied.push({x:x-w/2,y:y-h/2,w,h});
+    };
+    for(const e of g.edges){
+      const a=everyNode[e.a],b=everyNode[e.b];
+      const x=(a.x+b.x)/2,y=(a.y+b.y)/2,L=Math.hypot(b.x-a.x,b.y-a.y)||1;
+      const inspect=e.id===this.highEdgeId&&now<this.highT;
+      if(e.blocked){
+        this.line([a,b],'#bc413b',Math.max(2,this.scale*3),[4,4]);
+        pill(x,y-9,inspect?'DITUTUP':'×','#822f30','#ffffff',inspect?10:12);
+      }else{
+        if(inspect)this.line([a,b],'#fff0b1',3,[4,4]);
+        if(e.directed){
+          const u=(e.from===e.a?1:-1),angle=Math.atan2((b.y-a.y)*u,(b.x-a.x)*u);
+          this.arrow(x,y,angle,'#ffcd77',2.7);
+        }
+        if((L>=47||inspect||((e.a===active||e.b===active)&&L>=29))&&!this.sim){
+          const txt=fmt(e[g.level.mode==='distance'?'dist':g.level.mode],g.level.mode);
+          const label=inspect?txt+' '+unit(g.level.mode):txt;
+          const yOffset=e.directed?14:9;
+          pill(x,y-yOffset,label,inspect?'#ffdfa0':'#102b2df0',
+            inspect?'#162c29':e.traffic?'#ffdb97':'#f4fbf4',L<58?9:10);
+        }
+      }
+    }
+    for(const n of g.nodes){
+      const p=everyNode[n.id],first=n.id===g.start,last=n.id===g.goal,via=n.id===g.via;
+      const selected=n.id===active,near=here.has(n.id),hint=n.id===this.highId&&now<this.highT;
+      const color=first?'#f7cb75':last?'#8be4b5':via?'#ffd6a0':selected?'#75e8d4':near?'#dffbf2':'#173a3e';
+      const radius=Math.min(13,Math.max(8,this.scale*9.4));
+      c.beginPath();c.arc(p.x,p.y,radius+(selected?3:1),0,Math.PI*2);
+      c.fillStyle=selected?'#174745b5':'#11272882';c.fill();
+      if(hint){
+        c.beginPath();c.arc(p.x,p.y,radius+5,0,Math.PI*2);
+        c.strokeStyle='#fff1a1';c.lineWidth=2.5;c.stroke();
+      }
+      c.beginPath();c.arc(p.x,p.y,radius,0,Math.PI*2);c.fillStyle=color;c.fill();
+      c.strokeStyle='#edf9ef';c.lineWidth=selected?1.8:1.1;c.stroke();
+      font(n.label.length>1?8:10,800);c.textAlign='center';c.textBaseline='middle';
+      c.fillStyle=color==='#173a3e'?'#f7faf2':'#1b302a';c.fillText(n.label,p.x,p.y+.35);
+    }
+    this.landmarkLabels=[];
+    for(const land of this.landmarks){
+      if(!land.secondary)this.guideLandmark(land,occupied,everyNode);
+    }
+  }
+  guideLandmark(land,occupied,nodes){
+    const c=this.ctx,base=this.P(land.x,land.y,this.topView?0:31),small=this.width<540;
+    const label=land.title;
+    const size=small?9:11;c.font='800 '+size+'px system-ui';
+    const w=c.measureText(label).width+24,h=small?20:23;
+    const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
+    const offsets=[[0,-29],[-w*.55,-27],[w*.55,-27],[0,27],[-w*.65,12],[w*.65,12]];
+    const rects=offsets.map(([x,y])=>({x:clamp(base.x+x-w/2,5,this.width-w-5),
+      y:clamp(base.y+y,50,this.height-h-39),w,h}));
+    const collides=(a,b)=>a.x<b.x+b.w+3&&a.x+a.w>b.x-3&&a.y<b.y+b.h+3&&a.y+a.h>b.y-3;
+    const score=a=>occupied.filter(b=>collides(a,b)).length*2
+      +nodes.filter(p=>collides(a,{x:p.x-9,y:p.y-9,w:18,h:18})).length*5;
+    const rect=rects.reduce((a,b)=>score(a)<=score(b)?a:b);
+    const {x,y}=rect;
+    occupied.push(rect);this.landmarkLabels.push({...rect,id:land.id});
+    c.beginPath();c.moveTo(base.x,base.y);c.lineTo(x+w/2,y+(base.y>y+h/2?h:0));
+    c.strokeStyle=land.color;c.lineWidth=1.3;c.stroke();
+    c.beginPath();c.roundRect(x,y,w,h,6);c.fillStyle='#102d30f5';c.fill();c.strokeStyle=land.color;c.stroke();
+    c.beginPath();c.arc(x+8,y+h/2,2.8,0,Math.PI*2);c.fillStyle=land.color;c.fill();
+    c.fillStyle='#f4fbf4';c.textAlign='center';c.textBaseline='middle';c.fillText(label,x+(w+7)/2,y+h/2);
+  }
+  dispose(){
+    super.dispose();
+    const surface=this.surface;this.surface=null;
+    surface?.release();
+  }
+}
+
 // Single event delegation, links and state machine.
-app.addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;let action=btn.dataset.action;switch(action){case'home':case'menu':case'lessons':case'levels':case'tutorial':case'report':navigate(action);break;case'sound':soundOn=!soundOn;btn.textContent=soundOn?'🔊':'🔇';break;case'help':help();break;case'lessonPrev':lessonIdx=Math.max(0,lessonIdx-1);showLesson();break;case'lessonNext':if(lessonIdx<LESSONS.length-1){lessonIdx++;showLesson()}else navigate('tutorial');break;case'level':selectLevel(Number(btn.dataset.level));break;case'undo':undo();break;case'reset':reset();break;case'hint':hint();break;case'testRoute':testRoute();break;case'zoomIn':renderer?.zoomBy(1.20);break;case'zoomOut':renderer?.zoomBy(.82);break;case'focus':renderer?.focus();break;case'scoreReason':scoreReason();break;case'retry':selectLevel(levelIdx);break;case'nextLevel':if(levelIdx<9)selectLevel(levelIdx+1);else navigate('report');break;case'csv':exportCsv();break;case'playTutorial':tone(720);makeTutorialCanvas();break;}});
+app.addEventListener('click',e=>{const btn=e.target.closest('[data-action]');if(!btn)return;let action=btn.dataset.action;switch(action){case'home':case'menu':case'lessons':case'levels':case'tutorial':case'report':navigate(action);break;case'sound':soundOn=!soundOn;btn.textContent=soundOn?'🔊':'🔇';break;case'help':help();break;case'lessonPrev':lessonIdx=Math.max(0,lessonIdx-1);showLesson();break;case'lessonNext':if(lessonIdx<LESSONS.length-1){lessonIdx++;showLesson()}else navigate('tutorial');break;case'level':selectLevel(Number(btn.dataset.level));break;case'undo':undo();break;case'reset':reset();break;case'hint':hint();break;case'testRoute':testRoute();break;case'zoomIn':renderer?.zoomBy(1.20);break;case'zoomOut':renderer?.zoomBy(.82);break;case'focus':renderer?.focus();break;
+case'mapView':renderer?.toggleView();btn.setAttribute('aria-pressed',String(Boolean(renderer?.topView)));
+ btn.textContent=renderer?.topView?'3D':'2D';break;
+case'chooseNode':addNode(Number(btn.dataset.node));
+ if(!btn.isConnected)(document.querySelector('#roadOptions button')||document.querySelector('#roadChoices summary'))?.focus();
+ break;case'scoreReason':scoreReason();break;case'retry':selectLevel(levelIdx);break;case'nextLevel':if(levelIdx<9)selectLevel(levelIdx+1);else navigate('report');break;case'csv':exportCsv();break;case'playTutorial':tone(720);makeTutorialCanvas();break;}});
 // Animate simulation from selected graph vertices, wait for last car to arrive before scoring.
 let previous=performance.now();function frameGlobal(now){let dt=Math.min(.05,(now-previous)/1000);previous=now;if(scene==='game'&&simState&&renderer){simState.t+=dt;const p=Math.min(1,simState.t/simState.duration);simState.progress=p;renderer.sim.progress=p;const meter=$('simProgress'),label=$('simPercent');if(meter)meter.style.width=(p*100).toFixed(1)+'%';if(label)label.textContent=Math.floor(p*100)+'%';if(p>=1){finishDriving()}}requestAnimationFrame(frameGlobal)}requestAnimationFrame(frameGlobal);
 // Begin with landing scene.

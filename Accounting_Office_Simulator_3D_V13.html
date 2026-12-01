@@ -1246,10 +1246,14 @@ body.cameraDragging #photoSpots .scenePoint { pointer-events: none; }
 .dialogShade { --dialog-shade:#233f5bb4; background:var(--dialog-shade); }
 /* Match the original backdrop while keeping the native fields off its filter layer. */
 .dialogShade.nativeInputPanel { background:transparent; backdrop-filter:none; }
-.dialogShade.nativeInputPanel::before { content:""; position:absolute; inset:0; background:var(--dialog-shade); backdrop-filter:blur(5px); pointer-events:none; }
+.dialogShade.nativeInputPanel:not(.usesNativeDialog)::before { content:""; position:absolute; inset:0; background:var(--dialog-shade); backdrop-filter:blur(5px); pointer-events:none; }
 .dialogShade.nativeInputPanel > .modal { position:relative; }
 .dialogShade.nativeInputPanel.keyboardVisible { top:var(--input-viewport-top); bottom:auto; height:var(--input-viewport-height); }
 .dialogShade.nativeInputPanel.keyboardVisible > .modal { max-height:100%; }
+.officeInputDialog[open] { position:fixed; inset:0; margin:0; padding:inherit; width:100%; height:100%; max-width:none; max-height:none; border:0; background:transparent; color:inherit; overflow:visible; display:flex; align-items:center; justify-content:center; }
+.officeInputDialog::backdrop { background:var(--dialog-shade); backdrop-filter:blur(5px); }
+.dialogShade.keyboardVisible > .officeInputDialog { top:var(--input-viewport-top); bottom:auto; height:var(--input-viewport-height); }
+.dialogShade.keyboardVisible > .officeInputDialog > .modal { max-height:100%; }
 .modal,.formBox,.statCard,.reportCard,.virtualPaper { color:#294963; }
 .modalHeader,.modalNav { background:#fffdf8; border-color:#e4ebf0; }
 .modalHeader h2,.modalHelp { color:#294e70; }
@@ -1630,7 +1634,7 @@ $('guideMinimize').onclick=()=>{toggleOfficeGuide(false);$('missionGuideToggle')
 
 const backgroundAreas=['topbar','landing','ingame','hotspots','photoSpots'];
 function syncBackground(){
-  const blocked=Boolean(modalMode)||document.body.classList.contains('academy-open');
+  const blocked=(Boolean(modalMode)&&!$('dialog').querySelector('.officeInputDialog[open]'))||document.body.classList.contains('academy-open');
   for(const id of backgroundAreas)$(id).toggleAttribute('inert',blocked);
 }
 let dialogTrigger=null;
@@ -1653,24 +1657,28 @@ dialog.addEventListener('focusout',()=>requestAnimationFrame(fitNativeInputPanel
 function showModal(title,sub,body,cls='',footer=''){
   if(!modalMode)dialogTrigger=document.activeElement;
   clearNarration();
+  dialog.querySelector('.officeInputDialog[open]')?.close();
   modalMode=title;
-  syncBackground();
   $('officeSettings').open=false;
-  dialog.classList.toggle('nativeInputPanel',cls==='setupModal'||cls==='erpModal');
+  const editingPanel=cls==='setupModal'||cls==='erpModal';
+  const useNativeDialog=editingPanel&&typeof window.HTMLDialogElement?.prototype.showModal==='function';
+  dialog.classList.toggle('nativeInputPanel',editingPanel);
+  dialog.classList.toggle('usesNativeDialog',useNativeDialog);
   dialog.classList.remove('keyboardVisible');
   $('dialog').classList.remove('hidden');
   document.body.classList.add('modal-open');
   document.body.classList.toggle('has-game-modal',state.phase==='playing');
   const hasHelp=state.phase==='playing';
-  $('dialog').innerHTML=`<section class="modal ${cls}" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  dialog.innerHTML=`${useNativeDialog?'<dialog class="officeInputDialog" aria-labelledby="modalTitle">':''}
+    <section class="modal ${cls}"${useNativeDialog?'':' role="dialog" aria-modal="true" aria-labelledby="modalTitle"'}>
     <header class="modalHeader"><div><span>${sub}</span><h2 id="modalTitle">${title}</h2></div>
       <div class="modalHeaderActions">${hasHelp?'<button type="button" class="modalHelp" id="modalHelpToggle" aria-expanded="false" aria-controls="modalHelpPanel">Petunjuk</button>':''}
-        <button type="button" class="closeModal" id="closeDialog" aria-label="Tutup ${title}">×</button></div></header>
+        <button type="button" class="closeModal" id="closeDialog"${useNativeDialog?' autofocus':''} aria-label="Tutup ${title}">×</button></div></header>
     <div class="modalBody">${hasHelp?`<section class="modalHelpPanel" id="modalHelpPanel" hidden>
       <strong id="guideModalTitle"></strong><p id="guideModalText"></p>
       ${hasNarration()?'<button type="button" class="lightAction" id="guideModalListen">Dengarkan</button>':''}
       <p class="audioNotice" id="modalAudioNotice" role="status" hidden></p></section>`:''}
-    ${body}</div>${footer}</section>`;
+    ${body}</div>${footer}</section>${useNativeDialog?'</dialog>':''}`;
   $('closeDialog').onclick=closeModal;
   if(hasHelp){
     $('modalHelpToggle').onclick=()=>{
@@ -1683,14 +1691,21 @@ function showModal(title,sub,body,cls='',footer=''){
     if($('guideModalListen'))$('guideModalListen').onclick=e=>guideSpeak(e.currentTarget,$('modalAudioNotice'));
   }
   guideApplyUI();
-  $('closeDialog').focus({preventScroll:true});
+  if(useNativeDialog){
+    const inputDialog=dialog.querySelector('.officeInputDialog');
+    inputDialog.addEventListener('cancel',event=>{event.preventDefault();closeModal();});
+    inputDialog.showModal();
+  }
+  syncBackground();
+  if(!useNativeDialog)$('closeDialog').focus({preventScroll:true});
 }
 function closeModal(){
   if(!modalMode)return;
   clearNarration();
+  dialog.querySelector('.officeInputDialog[open]')?.close();
   $('dialog').classList.add('hidden');
   $('dialog').innerHTML='';
-  dialog.classList.remove('nativeInputPanel','keyboardVisible');
+  dialog.classList.remove('nativeInputPanel','usesNativeDialog','keyboardVisible');
   modalMode='';
   syncBackground();
   document.body.classList.remove('modal-open','has-game-modal');
@@ -3183,7 +3198,7 @@ const warmUp=()=>roomImage('overview');
 if('requestIdleCallback' in window)requestIdleCallback(warmUp,{timeout:1800});
 else setTimeout(warmUp,600);
 document.addEventListener('keydown',e=>{
-  if(e.isComposing)return;
+  if(e.isComposing||dialog.querySelector('.officeInputDialog[open]'))return;
   if(e.key==='Tab'&&modalMode){
     const nodes=[...$('dialog').querySelectorAll('button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea,[tabindex="0"]')].filter(n=>n.getClientRects().length);
     const first=nodes[0],last=nodes[nodes.length-1],active=document.activeElement;

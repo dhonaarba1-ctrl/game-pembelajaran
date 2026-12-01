@@ -1308,9 +1308,20 @@ body.cameraDragging #photoSpots .scenePoint { pointer-events: none; }
 .modalBody,.erpMain { overscroll-behavior:contain; scroll-padding:12px; touch-action:pan-y; }
 .modal input,.modal select,.modal textarea { pointer-events:auto; user-select:text; -webkit-user-select:text; touch-action:manipulation; }
 .journalPad { margin:10px 0; padding:10px; border:1px solid #d9e6ef; border-radius:9px; background:#eef6fd; }
-.journalPad[hidden] { display:none; }
+.journalPad[hidden],.namePad[hidden] { display:none; }
+.journalActualRow > .journalPad { grid-column:1/-1; margin:4px 0 0; }
+.journalPadHeader { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:6px; }
+.journalPadHeader div { min-width:0; }
+.journalPadHeader output { display:block; color:#244e73; font-weight:750; overflow-wrap:anywhere; }
 .journalPadGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
 .journalPadGrid button { min-height:44px; font:700 16px/1 system-ui,sans-serif; }
+.journalPadGrid .padCommand { font-size:13px; }
+.namePadToggle { margin-top:8px; }
+.namePad { margin-top:8px; padding:7px; background:#eef6fd; border:1px solid #d9e6ef; border-radius:9px; }
+.namePadLetters { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px; }
+.namePadLetters button { min-width:0; min-height:38px; padding:0; font:700 15px/1 system-ui,sans-serif; }
+.namePadActions { display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.namePadActions button { flex:1 0 auto; padding-inline:6px; }
 @media (max-width:700px), (any-pointer:coarse) {
   .modal input.field,.modal select.field { font-size:16px; min-height:44px; }
   .officeCameraControls .cameraArrow { width:44px; height:44px; min-width:44px; min-height:44px; }
@@ -1682,13 +1693,48 @@ function closeModal(){
   if(dialogTrigger?.isConnected)dialogTrigger.focus({preventScroll:true});
   dialogTrigger=null;
 }
+const useGameKeyboard=()=>matchMedia('(max-width:700px), (any-pointer:coarse)').matches;
+function enterPadKey(field,key){
+  const value=field.value;
+  let start=field.selectionStart??value.length;
+  let end=field.selectionEnd??value.length;
+  if(key==='clear'){start=0;end=value.length;}
+  if(key==='backspace'&&start===end)start=Math.max(0,start-1);
+  const edit=key==='clear'||key==='backspace'?'':key;
+  const available=Math.max(0,field.maxLength-value.length+end-start);
+  const piece=edit.slice(0,available);
+  field.value=value.slice(0,start)+piece+value.slice(end);
+  field.setSelectionRange(start+piece.length,start+piece.length);
+  field.dispatchEvent(new Event('input',{bubbles:true}));
+}
 function startSetup(){
   showModal('Masuk kantor','Profil siswa',`<div class="startBody">
     <div class="startShowcase"><h2>Hari pertama<br>di kantor.</h2><p>Divisi akuntansi PT Cakrawala Niaga</p></div>
     <form class="formPane" id="setupForm"><h3>Siapa yang bertugas?</h3><p>Nama ini muncul pada hasil cetak virtual.</p>
-    <label class="label" for="playerName">Nama siswa</label><input id="playerName" class="field" type="text" inputmode="text" autocomplete="name" autocapitalize="words" enterkeyhint="go" maxlength="28" required placeholder="Nama siswa" value="${safe(state.name==='Siswa'?'':state.name)}">
+    <label class="label" for="playerName">Nama siswa</label><input id="playerName" class="field" type="text" inputmode="${useGameKeyboard()?'none':'text'}" autocomplete="name" autocapitalize="words" enterkeyhint="go" maxlength="28" required placeholder="Nama siswa" value="${safe(state.name==='Siswa'?'':state.name)}">
+    <button type="button" class="lightAction namePadToggle" id="showNamePad" aria-controls="namePad" aria-expanded="false">Papan huruf</button>
+    <div class="namePad" id="namePad" role="group" aria-label="Papan huruf nama siswa" hidden>
+      <div class="namePadLetters">${[...'ABCDEFGHIJKLMNOPQRSTUVWXYZ','.','-'].map(key=>`<button type="button" class="lightAction" data-key="${key}">${key}</button>`).join('')}</div>
+      <div class="namePadActions"><button type="button" class="lightAction" data-key=" ">Spasi</button><button type="button" class="lightAction" data-key="backspace">Hapus</button><button type="button" class="lightAction" data-key="clear">Kosongkan</button><button type="button" class="darkAction" id="closeNamePad">Selesai</button></div>
+    </div>
     <button id="enterOffice" class="primaryBtn">Mulai simulasi <span aria-hidden="true">↗</span></button></form></div>`,'setupModal');
-  $('setupForm').onsubmit=e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name){$('playerName').focus();return}state.name=name;openOffice()};
+  const field=$('playerName'),pad=$('namePad'),toggle=$('showNamePad');
+  function showNamePad(open){
+    pad.hidden=!open;
+    toggle.setAttribute('aria-expanded',String(open));
+    if(open)pad.scrollIntoView({block:'nearest'});
+  }
+  toggle.onclick=()=>showNamePad(pad.hidden);
+  field.onclick=()=>{if(useGameKeyboard())showNamePad(true);};
+  $('closeNamePad').onclick=()=>{showNamePad(false);toggle.focus();};
+  pad.addEventListener('click',event=>{
+    const key=event.target.closest('button[data-key]')?.dataset.key;
+    if(!key)return;
+    const previous=field.value.slice(0,field.selectionStart??field.value.length);
+    enterPadKey(field,/^[A-Z]$/.test(key)&&previous&&!/[ -]$/.test(previous)?key.toLowerCase():key);
+  });
+  $('setupForm').addEventListener('invalid',()=>{if(useGameKeyboard())showNamePad(true);},true);
+  $('setupForm').onsubmit=e=>{e.preventDefault();const name=field.value.trim();if(!name){field.focus();if(useGameKeyboard())showNamePad(true);return;}state.name=name;openOffice();};
 }
 function openOffice(isPreview=false){
   if(!state.name)state.name='Siswa';
@@ -1937,9 +1983,10 @@ function renderJournal(el){
       </details>
       <div id="entryLines"></div>
       <button type="button" id="showJournalPad" class="lightAction" aria-expanded="false" aria-controls="journalPad">Papan angka</button>
-      <div class="journalPad" id="journalPad" hidden>
-        <label for="journalPadTarget">Kolom nominal</label><select class="field" id="journalPadTarget"></select>
-        <div class="journalPadGrid">${['1','2','3','4','5','6','7','8','9','Hapus semua','0','Hapus'].map(key=>`<button class="lightAction" type="button" data-key="${key}">${key}</button>`).join('')}</div>
+      <div class="journalPad" id="journalPad" role="group" aria-label="Papan angka jurnal" hidden>
+        <div class="journalPadHeader"><div><strong id="journalPadLabel"></strong><output id="journalPadValue"></output></div><button class="darkAction" id="closeJournalPad" type="button">Selesai</button></div>
+        <div class="journalPadGrid">${['1','2','3','4','5','6','7','8','9','000','0','backspace'].map(key=>`<button class="lightAction${key==='backspace'?' padCommand':''}" type="button" data-key="${key}">${key==='backspace'?'Hapus':key}</button>`).join('')}</div>
+        <button class="lightAction" type="button" data-key="clear">Kosongkan</button>
       </div>
       <div class="flexRow" style="justify-content:space-between"><button type="button" id="addLine" class="lightAction">Tambah baris</button>
         <span class="statusPill" id="entryStatus">${doneJournal()}/${items.length} terverifikasi</span></div>
@@ -1952,29 +1999,45 @@ function renderJournal(el){
   const emptyLine=()=>({code:'',dr:'',cr:''});
   const doc=()=>DATA.find(d=>d.id===input.value);
   let step=0;
-  const pad=$('journalPad'),padTarget=$('journalPadTarget'),padToggle=$('showJournalPad');
+  const lines=$('entryLines'),pad=$('journalPad'),padToggle=$('showJournalPad');
+  let activeAmount=null;
 
   function rowNodes(){return [...$('entryLines').querySelectorAll('.journalActualRow')];}
-  function amountFields(){return [...$('entryLines').querySelectorAll('.debit,.credit')];}
-  function refreshPad(){
-    const current=padTarget.value;
-    padTarget.replaceChildren(...amountFields().map((field,index)=>new Option(field.getAttribute('aria-label'),String(index))));
-    if(padTarget.querySelector(`option[value="${current}"]`))padTarget.value=current;
+  function updatePadValue(){
+    $('journalPadValue').textContent=activeAmount?.value?fmt(Number(activeAmount.value)):'Rp0';
   }
-  $('entryLines').addEventListener('focusin',event=>{
-    const index=amountFields().indexOf(event.target);
-    if(index>=0)padTarget.value=String(index);
+  function openAmountPad(field){
+    if(!field)return;
+    activeAmount=field;
+    field.closest('.journalActualRow').append(pad);
+    $('journalPadLabel').textContent=field.getAttribute('aria-label');
+    pad.hidden=false;
+    padToggle.setAttribute('aria-expanded','true');
+    updatePadValue();
+    pad.scrollIntoView({block:'nearest'});
+  }
+  function closeAmountPad(){
+    pad.hidden=true;
+    lines.after(pad);
+    padToggle.setAttribute('aria-expanded','false');
+  }
+  lines.addEventListener('focusin',event=>{
+    const field=event.target;
+    if(!field.matches('.debit,.credit'))return;
+    if(!pad.hidden&&activeAmount!==field)openAmountPad(field);
+    else activeAmount=field;
+  });
+  lines.addEventListener('click',event=>{
+    if(useGameKeyboard()&&event.target.matches('.debit,.credit'))openAmountPad(event.target);
   });
   padToggle.onclick=()=>{
-    const open=pad.hidden;
-    refreshPad();pad.hidden=!open;padToggle.setAttribute('aria-expanded',String(open));
+    if(pad.hidden)openAmountPad(activeAmount?.isConnected?activeAmount:lines.querySelector('.debit'));
+    else closeAmountPad();
   };
+  $('closeJournalPad').onclick=()=>{closeAmountPad();activeAmount?.focus();};
   pad.addEventListener('click',event=>{
     const key=event.target.closest('button[data-key]')?.dataset.key;
-    const field=amountFields()[Number(padTarget.value)];
-    if(!key||!field)return;
-    field.value=key==='Hapus semua'?'':key==='Hapus'?field.value.slice(0,-1):(field.value+key).slice(0,15);
-    field.dispatchEvent(new Event('input',{bubbles:true}));
+    if(key&&activeAmount?.isConnected)enterPadKey(activeAmount,key);
   });
   function draft(){
     return rowNodes().map(r=>({code:r.querySelector('.acct').value,dr:r.querySelector('.debit').value,cr:r.querySelector('.credit').value}));
@@ -1999,8 +2062,8 @@ function renderJournal(el){
     div.className=`journalLine journalActualRow ${no<=2?'coreRow':''}`;
     div.innerHTML=`<label class="journalAccountCell"><span class="rowMarker">Akun · Baris ${no}</span>
       <select class="field acct" aria-label="Pilih kode akun baris ${no}">${accountOptions()}</select></label>
-      <label><span class="rowMarker">Debit (Rp)</span><input class="field debit" aria-label="Nominal debit baris ${no}" type="text" inputmode="numeric" maxlength="15" autocomplete="off" enterkeyhint="next"></label>
-      <label><span class="rowMarker">Kredit (Rp)</span><input class="field credit" aria-label="Nominal kredit baris ${no}" type="text" inputmode="numeric" maxlength="15" autocomplete="off" enterkeyhint="next"></label>
+      <label><span class="rowMarker">Debit (Rp)</span><input class="field debit" aria-label="Nominal debit baris ${no}" type="text" inputmode="${useGameKeyboard()?'none':'numeric'}" maxlength="15" autocomplete="off" enterkeyhint="next"></label>
+      <label><span class="rowMarker">Kredit (Rp)</span><input class="field credit" aria-label="Nominal kredit baris ${no}" type="text" inputmode="${useGameKeyboard()?'none':'numeric'}" maxlength="15" autocomplete="off" enterkeyhint="next"></label>
       <button type="button" class="tinyDelete lightAction" aria-label="Hapus baris ${no}" ${no<=2?'hidden':''}>×</button>`;
     const account=div.querySelector('.acct');
     account.value=row.code||'';
@@ -2012,16 +2075,16 @@ function renderJournal(el){
         if(value!==event.target.value)event.target.value=value;
       }
       saveDraft();
+      if(!pad.hidden)updatePadValue();
     });
     div.addEventListener('change',saveDraft);
     div.querySelector('.tinyDelete').onclick=()=>{
       const keep=draft().filter((_,i)=>i!==rowNodes().indexOf(div));
-      $('entryLines').replaceChildren();
+      closeAmountPad();activeAmount=null;lines.replaceChildren();
       keep.forEach(appendLine);
       saveDraft();
     };
-    $('entryLines').appendChild(div);
-    refreshPad();
+    lines.appendChild(div);
   }
   const accountLabel=code=>ACC.find(a=>a[0]===code)?.slice(0,2).join(' · ')||code;
   function instructions(){
@@ -2056,7 +2119,7 @@ function renderJournal(el){
     state.lastJournalDocument=d.id;
     persist();
     $('entryHint').innerHTML=`<b>${d.date} · ${fmt(d.amount)}</b><br>${safe(d.desc)}<br>${state.review[d.id]==='approved'?'Bukti disetujui.':'Periksa bukti ini di meja dokumen sebelum memverifikasi jurnal.'}`;
-    $('entryLines').replaceChildren();
+    closeAmountPad();activeAmount=null;lines.replaceChildren();
     const saved=state.journalDrafts[d.id]||state.journal[d.id]?.lines;
     const rows=Array.isArray(saved)&&saved.length>=2?saved.slice(0,10):[emptyLine(),emptyLine()];
     rows.forEach(appendLine);
@@ -3199,7 +3262,7 @@ function fitDialogToKeyboard(){
   const visible=window.visualViewport;
   if(!visible)return;
   const active=document.activeElement;
-  const editing=$('dialog').contains(active)&&active.matches('input,textarea,select');
+  const editing=$('dialog').contains(active)&&active.matches('input,textarea,select')&&active.inputMode!=='none';
   const root=document.documentElement;
   if(editing){
     root.style.setProperty('--visible-height',`${visible.height}px`);

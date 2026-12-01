@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#374b8e">
+<title>Dunia Kertas — Game Susun Kertas</title>
+<meta name="description" content="Susun potongan kertas dan atur lapisannya di 16 misi kolase 2D.">
+<style>
+:root{color-scheme:light;--ink:#263052;--muted:#505979;--primary:#3a4f92;--light:#f4effb;--paper:#fffcff;--line:#dedbf0;--yellow:#f7b4dc;--red:#992753;--radius:22px;font-family:"Trebuchet MS",system-ui,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:radial-gradient(#6958a024 .7px,transparent 1px) 0 0/9px 9px,linear-gradient(115deg,#fceaf5,#eef1ff 56%,#eaf4ff) fixed;color:var(--ink);min-width:280px}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,canvas:focus-visible{outline:3px solid #574bae;outline-offset:3px}
+button:disabled{cursor:default;opacity:.47}
+.top{background:#fffbff;border-bottom:1px solid #e7def0}
+.top-inner{max-width:1450px;margin:auto;min-height:72px;padding:10px clamp(14px,3.5vw,50px);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-icon{width:39px;height:39px;border-radius:10px;background:#f1e8fa;position:relative;flex:none}
+.brand-icon i{width:18px;height:22px;position:absolute;left:10px;top:8px;border-radius:2px;box-shadow:0 1px 1px #0003}
+.brand-icon i:nth-child(1){background:#8bb1f2;transform:translate(-4px,2px) rotate(-23deg)}
+.brand-icon i:nth-child(2){background:#adb4f6;transform:translate(4px,-1px) rotate(23deg)}
+.brand-icon i:nth-child(3){background:#ed84b9;transform:translate(1px,2px) rotate(-5deg);clip-path:polygon(0 0,72% 0,100% 25%,100% 100%,0 100%)}
+.brand strong{display:block;font-family:Georgia,serif;font-size:1.35rem;line-height:1.05}
+.brand span,.progress-text{display:block;color:var(--muted);font-size:.82rem;margin-top:3px}
+.progress-wrap{display:flex;align-items:center;gap:9px;font-weight:bold}
+.progress-wrap .stars{color:#8e376f;letter-spacing:.12em}
+.hero{color:#fff7ff;background:radial-gradient(#fff2 .75px,transparent 1px) 0 0/9px 9px,linear-gradient(116deg,#574a8c 0%,#354989 56%,#435ca2 100%)}
+.hero-inner{max-width:1450px;margin:auto;padding:23px clamp(14px,3.5vw,50px) 25px;display:grid;grid-template-columns:minmax(235px,1fr) minmax(470px,1.5fr);gap:26px;align-items:end}
+.kicker{margin:0 0 5px;color:#ffc9e8;letter-spacing:.1em;text-transform:uppercase;font-weight:bold;font-size:.77rem}
+h1{margin:0;font:700 clamp(2rem,3.8vw,3.25rem)/1.04 Georgia,serif;letter-spacing:-.04em}
+.brief{margin:8px 0 0;color:#e6edff;font-size:.92rem;line-height:1.45}
+.mission-picker{min-width:0;display:grid;gap:8px}
+.categories,.missions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.category{min-width:0;border:1px solid #9ca7d9;border-radius:9px;background:#ffffff0d;color:#f3f5ff;font-size:.8rem;font-weight:bold;padding:6px 3px;min-height:36px}
+.category:hover{background:#ffffff24}
+.category[aria-pressed="true"]{background:#d7e5ff;color:#283b79;border-color:#d7e5ff}
+.mission[hidden]{display:none}
+.mission{border:1px solid #9eabdf;border-radius:13px;background:#ffffff0c;color:#fff7ff;min-height:44px;padding:8px 5px;font-size:.86rem;font-weight:bold;line-height:1.1}
+.mission:hover{background:#ffffff20}
+.mission[aria-current="true"]{background:#ffc4e4;border-color:#ffc4e4;color:#3f2354;box-shadow:0 2px 0 #223367}
+.category:focus-visible,.mission:focus-visible{outline-color:#ffd2ee}
+.workspace{max-width:1450px;margin:auto;padding:24px clamp(12px,3.5vw,50px) 32px;display:grid;grid-template-columns:minmax(190px,.8fr) minmax(350px,2.06fr) minmax(230px,1fr);gap:16px;align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 0 #4d427010;min-width:0;overflow:hidden}
+.head{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:16px 16px 12px}
+.head h2{margin:0;font-size:1.08rem;line-height:1.15}
+.head .meta{font-size:.81rem;color:var(--muted);white-space:nowrap}
+.sample-inner{padding:0 13px 15px}
+.sample-mat{display:block;width:100%;border:1px solid #d8d5ee;border-radius:14px;background:radial-gradient(#6663ae32 1px,transparent 1.3px) 0 0/11px 11px,#f1eeff;aspect-ratio:44/31;padding:2px;position:relative}
+.sample-mat canvas,.mat canvas{width:100%;height:100%;display:block}
+.sample-mat::before,.sample-mat::after{content:"";position:absolute;width:28px;height:10px;background:#f5a3d4be;z-index:1;pointer-events:none}
+.sample-mat::before{left:4px;top:2px;transform:rotate(-23deg)}
+.sample-mat::after{right:4px;bottom:2px;transform:rotate(-23deg);background:#8cb7f7a6}
+.zoom-mark{position:absolute;right:7px;top:7px;border-radius:7px;display:grid;place-items:center;width:22px;height:22px;background:#ffffffdc;color:#4654a0;font-size:1.05rem;font-weight:bold;line-height:1}
+.sample-mat:hover .zoom-mark{background:#ffcde9}
+.preview-dialog{width:min(600px,calc(100% - 24px))}
+.preview-dialog canvas{display:block;width:100%;margin:12px 0;border:1px solid #d3d8ef;border-radius:14px;background:radial-gradient(#6663ae32 1px,transparent 1.3px) 0 0/13px 13px,#f1eeff}
+.tip{margin-top:13px;background:#fae9f5;border-radius:12px;padding:11px 12px;font-size:.85rem;line-height:1.43}
+.tip b{display:block;margin-bottom:4px}
+.tip p{margin:0}
+.board-mat-wrap{padding:0 13px}
+.board-actions{padding:0 13px 13px}
+.mat{aspect-ratio:44/31;border:1px solid #a1a6da;border-radius:14px;background:radial-gradient(#6c78b645 1px,transparent 1.4px) center/16px 16px,linear-gradient(140deg,#f6ebff,#ddeaff);position:relative;overflow:hidden;isolation:isolate}
+#board{touch-action:none}
+#board:focus-visible{outline-offset:-4px}
+.mat.drag-over{border-color:#6575c2;box-shadow:inset 0 0 0 3px #6575c266}
+.empty{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;padding:10px}
+.empty[hidden]{display:none}
+.empty span{display:block;margin:0 auto 9px;width:39px;height:36px;transform:rotate(-9deg);border:2px dashed #6a72ac;border-radius:6px;position:relative}
+.empty span::before,.empty span::after{content:"";background:#6a72ac;width:12px;height:2px;position:absolute;left:12px;top:15px}
+.empty span::after{transform:rotate(90deg)}
+.empty strong{font-size:clamp(.93rem,2vw,1.1rem)}
+.empty small{margin-top:5px;font-size:.79rem;color:#465887}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:12px}
+.btn{border:1px solid #d3d8ef;border-radius:10px;min-height:40px;padding:7px 11px;background:#edf0ff;font-size:.83rem;font-weight:bold;line-height:1.15}
+.btn:hover:not(:disabled){background:#e1e7fc}
+.btn[aria-pressed="true"]{background:#fbe2f3;border-color:#a06eac}
+.check,.next{border-color:#354a8b;background:var(--primary);color:#fffaff}
+.check{margin-left:auto}
+.check:hover:not(:disabled),.next:hover:not(:disabled){background:#445da3}
+.feedback{font-size:.87rem;line-height:1.42;padding:9px 10px;margin:10px 0 0;background:#eff1fb;border-radius:10px;min-height:38px}
+.feedback[data-tone="warn"]{background:#fce7f1;color:#822748}
+.feedback[data-tone="success"]{background:#e4ecff;color:#304785}
+.layer-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:9px 9px 0;margin-top:6px;border-top:1px dashed #dfdaed}
+.layer-tools[hidden]{display:none}
+.layer-tools strong{font-size:.85rem;margin-right:auto}
+.layer-tools .btn{min-height:35px;padding:5px 8px}
+.tray .head{padding-bottom:5px}
+.tray-guide{margin:0;padding:0 14px 10px;font-size:.82rem;color:var(--muted);line-height:1.3}
+.pieces{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:0 12px 12px}
+.piece-tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:66px;border:1px solid #e6d5ed;background:#fbf1fa;border-radius:11px;padding:3px 2px 5px;touch-action:none;font-size:.76rem;font-weight:bold;line-height:1.12}
+.piece-tile canvas{display:block;width:min(100%,56px);height:35px;pointer-events:none}
+.piece-tile span{pointer-events:none;text-align:center}
+.piece-tile:not(.placed){cursor:grab}
+.piece-tile:active{cursor:grabbing}
+.piece-tile:nth-child(even):not(.placed):not([aria-pressed="true"]){background:#edf3ff;border-color:#d5def4}
+.piece-tile:hover{border-color:#8b8ec9;background:#edf1ff}
+.piece-tile[aria-pressed="true"]{border-color:#7659a0;background:#f5dff1;box-shadow:inset 0 0 0 1px #7659a0}
+.piece-tile.placed{background:#f3f2fa;border-style:dashed}
+.piece-tile.placed canvas{opacity:.57}
+.piece-tile.placed span::after{content:" ✓";color:#464d91}
+.float-piece{position:fixed;pointer-events:none;z-index:10;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 3px #26305240)}
+dialog{color:var(--ink);border:1px solid #e5d7ef;background:var(--paper);border-radius:19px;width:min(380px,calc(100% - 28px));padding:23px;text-align:center;box-shadow:0 16px 54px #33205a48}
+dialog::backdrop{background:#202749ad}
+dialog .win-stars{margin:0;color:#a1437c;font-size:1.9rem;letter-spacing:.16em}
+dialog h2{font:700 1.6rem Georgia,serif;margin:7px 0}
+dialog p{margin:8px 0 15px;font-size:.94rem;line-height:1.5}
+dialog footer{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+@media(max-width:1050px){.workspace{gap:11px;grid-template-columns:minmax(160px,.78fr) minmax(330px,1.8fr) minmax(176px,.85fr)}.head{padding-inline:12px}.actions .btn{padding-inline:8px}}
+@media(max-width:810px){.hero-inner{grid-template-columns:1fr;gap:14px;padding-block:16px}.workspace{grid-template-columns:minmax(145px,38%) 1fr}.reference{grid-column:1;grid-row:1}.tray{grid-column:1;grid-row:2}.board{grid-column:2;grid-row:1 / span 2;position:sticky;top:8px}.pieces{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.top-inner{min-height:60px}.brand span{display:none}.brand strong{font-size:1.2rem}.brand-icon{width:35px;height:35px}.progress-wrap{gap:4px}.progress-wrap .stars{display:none}.progress-text{font-size:.76rem}.brief{font-size:.82rem;margin-top:5px}.hero-inner{gap:9px;padding-block:10px 11px}.mission-picker{gap:5px}.categories,.missions{gap:5px}.category{min-height:33px;font-size:clamp(.67rem,2.5vw,.75rem)}.mission{font-size:.75rem;min-height:39px}.workspace{display:flex;flex-direction:column;gap:9px;padding-top:10px}.workspace>.panel{width:100%;border-radius:15px}.workspace>.board{display:contents}.reference{display:grid;grid-template-columns:40% 1fr;grid-template-rows:auto 1fr}.reference .head{grid-column:2;grid-row:1;padding:10px 9px 0}.sample-inner{display:contents}.sample-mat{grid-column:1;grid-row:1 / span 2;margin:7px;width:calc(100% - 14px)}.reference .meta{display:none}.tip{grid-column:2;grid-row:2;margin:4px 8px 6px 2px;padding:4px 8px;background:none;font-size:.79rem}.tip b{display:none}.brief{display:none}.board-surface,.board-actions{background:var(--paper);border:1px solid var(--line);border-radius:15px;width:100%}.board-mat-wrap,.board-actions{padding:0 8px 8px}.board-surface{order:1}.tray{order:2}.board-actions{order:3}.board .head{padding:10px}.mat{aspect-ratio:44/31}.actions{margin-top:7px;gap:4px}.btn{min-height:37px;font-size:.77rem}.feedback{margin-top:6px;font-size:.8rem;padding:7px;min-height:32px}.pieces{grid-template-columns:repeat(4,minmax(0,1fr));padding:0 7px 8px;gap:5px}.piece-tile{min-height:61px;font-size:.72rem}.tray .head{padding-top:10px}.tray-guide{padding-bottom:7px}.layer-tools{padding:6px 0 0}.layer-tools strong{flex-basis:100%}}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-inner">
+  <div class="brand"><div class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></div><div><strong>Dunia Kertas</strong><span>Permainan kolase 2D</span></div></div>
+  <div class="progress-wrap"><span class="stars" aria-hidden="true">✦</span><span class="progress-text" id="progress">0 dari 16 misi selesai</span></div>
+</div></header>
+<section class="hero" aria-labelledby="mission-title"><div class="hero-inner">
+  <div><p class="kicker" id="level">Misi 1 dari 16</p><h1 id="mission-title">Rumah Ceria</h1><p class="brief">Rangkai potongan dan susun lapisannya seperti gambar contoh.</p></div>
+  <div class="mission-picker">
+    <nav class="categories" id="categories" aria-label="Kategori misi"></nav>
+    <nav class="missions" id="missions" aria-label="Pilih misi"></nav>
+  </div>
+</div></section>
+<main class="workspace">
+  <section class="panel reference" aria-labelledby="sample-heading">
+    <div class="head"><h2 id="sample-heading">Gambar contoh</h2></div>
+    <div class="sample-inner">
+      <button type="button" class="sample-mat" id="sample-zoom" aria-label="Perbesar gambar contoh Rumah Ceria" aria-haspopup="dialog">
+        <canvas id="sample" aria-hidden="true"></canvas><span class="zoom-mark" aria-hidden="true">+</span>
+      </button>
+      <div class="tip"><b>Perhatikan lapisannya</b><p id="lesson"></p></div>
+    </div>
+  </section>
+  <section class="panel board" aria-labelledby="board-heading">
+    <div class="board-surface">
+      <div class="head"><h2 id="board-heading">Zona membuat</h2><span class="meta" id="count">0 / 8 potong</span></div>
+      <div class="board-mat-wrap">
+        <div class="mat" id="mat">
+          <canvas id="board" tabindex="0" aria-label="Papan kolase. Pilih potongan. Gunakan tombol panah untuk menggeser dan Enter untuk meletakkan."></canvas>
+          <div class="empty" id="empty"><span aria-hidden="true"></span><strong>Susun kolasemu di sini</strong><small>Tarik potongan kertas dari baki.</small></div>
+        </div>
+      </div>
+    </div>
+    <div class="board-actions">
+      <div class="actions">
+        <button type="button" class="btn" id="hint" aria-pressed="false">Petunjuk</button>
+        <button type="button" class="btn" id="undo" disabled>Urungkan</button>
+        <button type="button" class="btn" id="reset" disabled>Ulangi</button>
+        <button type="button" class="btn check" id="check">Periksa susunan</button>
+      </div>
+      <div class="layer-tools" id="layer-tools" hidden>
+        <strong id="selected-label"></strong>
+        <button type="button" class="btn" id="back">Ke bawah</button>
+        <button type="button" class="btn" id="front">Ke atas</button>
+        <button type="button" class="btn" id="remove">Ke baki</button>
+      </div>
+      <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+  <section class="panel tray" aria-labelledby="tray-heading">
+    <div class="head"><h2 id="tray-heading">Baki potongan</h2><span class="meta" id="remaining"></span></div>
+    <p class="tray-guide">Seret ke papan atau ketuk potongan, lalu ketuk papan.</p>
+    <div class="pieces" id="pieces"></div>
+  </section>
+</main>
+<dialog id="sample-dialog" class="preview-dialog" aria-labelledby="sample-dialog-title">
+  <h2 id="sample-dialog-title"></h2>
+  <canvas id="sample-large" role="img"></canvas>
+  <footer><button type="button" class="btn" id="close-sample">Kembali ke papan</button></footer>
+</dialog>
+<dialog id="win" aria-labelledby="win-heading">
+  <figure class="win-stars" aria-hidden="true">✦ ✦ ✦</figure>
+  <h2 id="win-heading">Misi selesai!</h2><p id="win-copy"></p>
+  <footer><button type="button" class="btn" id="close-win">Lihat karyaku</button><button type="button" class="btn next" id="next">Misi berikutnya</button></footer>
+</dialog>
+<script>
+'use strict';
+const WIDTH = 440, HEIGHT = 310;
+const $ = (id) => document.getElementById(id);
+const colors = {
+  butter: '#ffd46e', coral: '#ed8873', brick: '#c7654f', orange: '#e8854e',
+  blue: '#76bacc', ocean: '#4c91ac', cream: '#fff1ca', green: '#85af75',
+  leaf: '#568c70', lilac: '#b894c8', pink: '#e49aae', dark: '#526f72',
+  sky: '#8bc0f2', deep: '#435b98', periwinkle: '#a9a7ea', blush: '#f3aace',
+  rose: '#db699c', jade: '#4c997f', tan: '#d6a46b', mint: '#a5c99c', red: '#e47365', soot: '#4d6664'
+};
+
+function piece(id, name, shape, color, x, y, w, h) {
+  return {id, name, shape, color:colors[color], x, y, w, h};
+}
+const categories = [
+  ['kreasi','Kreasi'], ['makanan','Makanan'], ['hewan','Hewan'], ['kendaraan','Kendaraan']
+];
+const missions = [
+  {group:'kreasi', label:'Rumah', title:'Rumah Ceria', lesson:'Letakkan dinding di bawah. Pintu dan jendela ada di atas dinding. Cerobong berada di belakang atap.',
+    pieces:[
+      piece('grass','Rumput','rect','green',220,254,299,24),
+      piece('sun','Matahari','circle','butter',340,74,51,51),
+      piece('wall','Dinding','rect','butter',219,186,162,123),
+      piece('chimney','Cerobong','rect','brick',264,93,27,66),
+      piece('roof','Atap','triangle','coral',219,112,208,88),
+      piece('window','Jendela','rect','blue',184,169,42,42),
+      piece('door','Pintu','arch','ocean',250,215,43,65),
+      piece('knob','Gagang pintu','circle','cream',260,222,12,12)
+    ], layers:[['grass','wall'],['wall','roof'],['chimney','roof'],['wall','window'],['wall','door'],['door','knob']]},
+  {group:'makanan', label:'Es krim', title:'Es Krim Pelangi', lesson:'Susun corong dan bulatan es krim. Lihat warna yang menutupi tepi warna lain.',
+    pieces:[
+      piece('shadow','Alas','oval','mint',217,274,132,20),
+      piece('stem','Tangkai','stem','leaf',225,51,18,29),
+      piece('cone','Corong','down','tan',220,216,124,121),
+      piece('pink','Es krim merah muda','circle','pink',205,144,105,105),
+      piece('mint','Es krim hijau','circle','green',246,118,82,82),
+      piece('vanilla','Es krim kuning','circle','butter',209,98,81,81),
+      piece('cherry','Ceri','circle','red',220,64,30,30)
+    ], layers:[['shadow','cone'],['cone','pink'],['pink','mint'],['mint','vanilla'],['pink','vanilla'],['stem','cherry'],['vanilla','cherry']]},
+  {group:'kendaraan', label:'Perahu', title:'Perahu Layar', lesson:'Layar menutupi tiang dan lambung menutupi pangkal layar. Ombak kecil ada di depan lambung.',
+    pieces:[
+      piece('sun','Matahari','circle','butter',96,87,52,52),
+      piece('sea','Laut','oval','ocean',221,249,326,48),
+      piece('pole','Tiang','rect','tan',218,144,13,137),
+      piece('flag','Bendera','right','coral',239,78,43,26),
+      piece('large','Layar krem','sailLeft','cream',168,152,109,109),
+      piece('small','Layar biru','sailRight','blue',260,163,85,94),
+      piece('hull','Lambung','boat','brick',218,225,207,57),
+      piece('foam','Ombak depan','oval','blue',238,249,150,17)
+    ], layers:[['pole','flag'],['pole','large'],['pole','small'],['sea','hull'],['large','small'],['large','hull'],['small','hull'],['hull','foam'],['sea','foam']]},
+  {group:'kendaraan', label:'Kereta', title:'Kereta Mini', lesson:'Mulai dari rel dan badan kereta. Susun jendela di depan kabin, lalu pusat roda di depan roda.',
+    pieces:[
+      piece('track','Rel','rect','tan',219,254,315,18),
+      piece('smoke','Asap','oval','cream',252,80,69,34),
+      piece('chimney','Cerobong','rect','ocean',275,124,27,53),
+      piece('body','Badan kereta','arch','coral',257,190,151,93),
+      piece('cabin','Kabin','rect','green',155,168,86,118),
+      piece('roof','Atap kabin','rect','leaf',155,114,110,24),
+      piece('window','Jendela','rect','cream',156,151,41,34),
+      piece('wheelA','Roda besar','circle','soot',156,231,56,56),
+      piece('wheelB','Roda kecil','circle','dark',261,236,46,46),
+      piece('hub','Pusat roda','circle','butter',156,231,20,20)
+    ], layers:[['track','wheelA'],['track','wheelB'],['chimney','body'],['body','cabin'],['cabin','roof'],['cabin','window'],['cabin','wheelA'],['body','wheelB'],['wheelA','hub']]},
+  {group:'kreasi', label:'Kastel', title:'Kastel Awan', lesson:'Pasang menara dan tembok lebih dulu. Atap menutupi ujung menara, sedangkan bendera muncul dari belakang tembok.',
+    pieces:[
+      piece('lawn','Halaman','oval','sky',220,255,330,37),
+      piece('pole','Tiang bendera','rect','deep',220,80,8,78),
+      piece('flag','Bendera','right','rose',245,55,49,32),
+      piece('towerL','Menara kiri','rect','sky',127,178,57,137),
+      piece('towerR','Menara kanan','rect','sky',313,178,57,137),
+      piece('wall','Tembok kastel','rect','periwinkle',220,194,147,116),
+      piece('crown','Pagar atas','battlement','deep',220,135,149,53),
+      piece('roofL','Atap kiri','triangle','rose',127,108,83,61),
+      piece('roofR','Atap kanan','triangle','rose',313,108,83,61),
+      piece('door','Gerbang','arch','deep',220,222,51,62),
+      piece('windowL','Jendela kiri','arch','cream',127,160,22,37),
+      piece('windowR','Jendela kanan','arch','cream',313,160,22,37)
+    ], layers:[['lawn','towerL'],['lawn','towerR'],['pole','flag'],['pole','crown'],['towerL','wall'],['towerL','windowL'],['towerR','wall'],['towerR','windowR'],['wall','crown'],['wall','door'],['crown','roofL'],['crown','roofR']]},
+  {group:'kreasi', label:'Robot', title:'Robot Bintang', lesson:'Sambungkan lengan, kaki, dan antena. Badan menutupi ujung lengan dan kaki.',
+    pieces:[
+      piece('shade','Alas','oval','periwinkle',220,268,173,24),
+      piece('antenna','Antena','rect','deep',220,66,12,56),
+      piece('star','Bintang antena','star','butter',220,39,42,42),
+      piece('armL','Lengan kiri','capsule','rose',137,174,73,32),
+      piece('armR','Lengan kanan','capsule','rose',303,174,73,32),
+      piece('footL','Kaki kiri','capsule','deep',189,244,48,38),
+      piece('footR','Kaki kanan','capsule','deep',251,244,48,38),
+      piece('body','Badan','capsule','periwinkle',220,192,133,99),
+      piece('head','Kepala','capsule','sky',220,114,143,86),
+      piece('eyeL','Mata kiri','circle','deep',190,110,25,25),
+      piece('eyeR','Mata kanan','circle','deep',250,110,25,25),
+      piece('heart','Panel hati','heart','rose',220,184,50,45)
+    ], layers:[['shade','footL'],['shade','footR'],['antenna','star'],['antenna','head'],['armL','body'],['armR','body'],['footL','body'],['footR','body'],['body','head'],['body','heart'],['head','eyeL'],['head','eyeR']]},
+  {group:'kreasi', label:'Kincir', title:'Kincir Angin', lesson:'Silangkan kedua baling-baling. Lalu tutup titik pertemuannya dengan bulatan kecil.',
+    pieces:[
+      piece('cloud','Awan','cloud','cream',328,77,99,49),
+      piece('lawn','Bukit','oval','sky',220,259,307,33),
+      piece('tower','Menara','tower','periwinkle',220,190,117,137),
+      piece('cap','Topi kincir','triangle','deep',220,115,124,70),
+      piece('door','Pintu','arch','deep',220,228,37,63),
+      piece('bladeA','Baling pink','diagonalUp','rose',220,112,156,156),
+      piece('bladeB','Baling biru','diagonalDown','sky',220,112,156,156),
+      piece('hub','Poros','circle','butter',220,112,39,39)
+    ], layers:[['lawn','tower'],['tower','cap'],['tower','door'],['cap','bladeA'],['bladeA','bladeB'],['bladeB','hub']]},
+  {group:'makanan', label:'Cupcake', title:'Cupcake Pesta', lesson:'Kertas pembungkus menjadi dasar. Lapisi dengan krim, taburan, lalu ceri di atas puncaknya.',
+    pieces:[
+      piece('shade','Alas','oval','periwinkle',220,266,176,20),
+      piece('cup','Pembungkus','wrapper','deep',220,212,169,111),
+      piece('cream','Krim','icing','blush',220,151,186,112),
+      piece('stem','Tangkai','stem','deep',230,76,29,33),
+      piece('cherry','Ceri','circle','rose',222,92,37,37),
+      piece('star','Bintang','star','butter',203,140,36,36),
+      piece('heart','Hati','heart','rose',257,163,33,30),
+      piece('dotL','Taburan kiri','circle','sky',165,171,19,19),
+      piece('dotR','Taburan kanan','diamond','periwinkle',274,177,19,22)
+    ], layers:[['shade','cup'],['cup','cream'],['cream','cherry'],['cream','star'],['cream','heart'],['cream','dotL'],['cream','dotR'],['stem','cherry']]},
+  {group:'makanan', label:'Donat', title:'Donat Tabur', lesson:'Selaraskan lubang donat dan glasir. Semua taburan berada di atas glasir.',
+    pieces:[
+      piece('shade','Alas','oval','sky',220,260,169,30),
+      piece('base','Roti donat','ring','tan',220,159,196,193),
+      piece('glaze','Glasir pink','glaze','blush',220,157,173,170),
+      piece('star','Bintang','star','butter',229,93,32,32),
+      piece('sugarL','Gula biru','diagonalDown','deep',155,151,31,29),
+      piece('sugarR','Gula ungu','diagonalUp','periwinkle',289,166,33,28),
+      piece('pink','Taburan pink','diamond','rose',267,112,20,26),
+      piece('cream','Taburan krem','capsule','cream',177,204,29,14),
+      piece('sky','Taburan biru','capsule','sky',248,217,31,13)
+    ], layers:[['shade','base'],['base','glaze'],['glaze','star'],['glaze','sugarL'],['glaze','sugarR'],['glaze','pink'],['glaze','cream'],['glaze','sky']]},
+  {group:'makanan', label:'Semangka', title:'Semangka Segar', lesson:'Mulai dari kulit paling luar. Susun dua lapisan potongan melengkung, lalu tambahkan bijinya.',
+    pieces:[
+      piece('shade','Alas','oval','sky',220,235,193,29),
+      piece('rind','Kulit luar','melon','jade',220,169,246,147),
+      piece('lightRind','Kulit dalam','melon','mint',220,159,215,123),
+      piece('flesh','Daging buah','melon','rose',220,153,196,106),
+      piece('seed1','Biji kiri','drop','deep',165,129,13,22),
+      piece('seed2','Biji kiri bawah','drop','deep',196,161,14,23),
+      piece('seed3','Biji tengah','drop','deep',220,127,13,22),
+      piece('seed4','Biji kanan bawah','drop','deep',247,157,14,23),
+      piece('seed5','Biji kanan','drop','deep',276,127,13,22)
+    ], layers:[['shade','rind'],['rind','lightRind'],['lightRind','flesh'],['flesh','seed1'],['flesh','seed2'],['flesh','seed3'],['flesh','seed4'],['flesh','seed5']]},
+  {group:'hewan', label:'Kucing', title:'Kucing Pita', lesson:'Tempatkan ekor dan telinga di belakang badan dan kepala. Letakkan pita tepat di bawah wajah.',
+    pieces:[
+      piece('shade','Alas','oval','periwinkle',221,265,181,23),
+      piece('tail','Ekor','tail','periwinkle',305,176,105,119),
+      piece('body','Badan','oval','sky',220,212,144,105),
+      piece('earL','Telinga kiri','triangle','periwinkle',171,99,62,79),
+      piece('earR','Telinga kanan','triangle','periwinkle',269,99,62,79),
+      piece('head','Kepala','oval','sky',220,140,150,106),
+      piece('eyeL','Mata kiri','circle','deep',194,137,17,17),
+      piece('eyeR','Mata kanan','circle','deep',246,137,17,17),
+      piece('nose','Hidung','heart','rose',220,153,23,17),
+      piece('bow','Pita','bow','rose',220,196,69,35),
+      piece('footL','Kaki kiri','capsule','blush',179,248,54,25),
+      piece('footR','Kaki kanan','capsule','blush',261,248,54,25)
+    ], layers:[['shade','body'],['tail','body'],['body','head'],['body','footL'],['body','footR'],['earL','head'],['earR','head'],['head','eyeL'],['head','eyeR'],['head','nose'],['head','bow']]},
+  {group:'hewan', label:'Kupu-kupu', title:'Kupu-kupu Hati', lesson:'Susun sayap bawah dan sayap atas bertumpuk. Badan berada di depan sambungan sayap.',
+    pieces:[
+      piece('antennaL','Sungut kiri','diagonalDown','deep',209,68,28,52),
+      piece('antennaR','Sungut kanan','diagonalUp','deep',231,68,28,52),
+      piece('lowerL','Sayap bawah kiri','oval','periwinkle',172,188,111,99),
+      piece('lowerR','Sayap bawah kanan','oval','periwinkle',268,188,111,99),
+      piece('upperL','Sayap atas kiri','wingLeft','blush',158,119,129,116),
+      piece('upperR','Sayap atas kanan','wingRight','blush',282,119,129,116),
+      piece('dotL','Bulat kiri','circle','cream',174,187,28,28),
+      piece('dotR','Bulat kanan','circle','cream',266,187,28,28),
+      piece('heartL','Hati kiri','heart','rose',155,115,41,37),
+      piece('heartR','Hati kanan','heart','rose',285,115,41,37),
+      piece('body','Badan','oval','deep',220,150,26,143)
+    ], layers:[['antennaL','antennaR'],['antennaR','body'],['lowerL','lowerR'],['lowerL','dotL'],['lowerR','upperL'],['lowerR','upperR'],['lowerR','dotR'],['upperL','heartL'],['upperL','body'],['upperR','heartR'],['upperR','body']]},
+  {group:'hewan', label:'Ikan', title:'Ikan Gelembung', lesson:'Selipkan pangkal sirip dan ekor di belakang badan. Letakkan bulatan mata di depan wajah.',
+    pieces:[
+      piece('bubble1','Gelembung atas','circle','sky',380,83,29,29),
+      piece('bubble2','Gelembung tengah','circle','periwinkle',357,123,21,21),
+      piece('bubble3','Gelembung bawah','circle','sky',384,153,15,15),
+      piece('tail','Ekor','right','rose',132,162,104,109),
+      piece('finTop','Sirip atas','triangle','rose',212,108,105,99),
+      piece('finBottom','Sirip bawah','down','rose',227,203,76,75),
+      piece('body','Badan','oval','sky',227,158,202,115),
+      piece('stripe','Sisik','crescent','periwinkle',201,157,39,94),
+      piece('finFront','Sirip depan','wingLeft','blush',225,173,48,33),
+      piece('eye','Mata','circle','cream',281,145,34,34),
+      piece('pupil','Pupil','circle','deep',286,145,15,15)
+    ], layers:[['tail','finTop'],['finTop','body'],['finBottom','body'],['body','stripe'],['body','finFront'],['body','eye'],['eye','pupil']]},
+  {group:'hewan', label:'Burung hantu', title:'Burung Hantu', lesson:'Kaki menempel di depan ranting. Sayap, mata, dan paruh menutupi sebagian badan.',
+    pieces:[
+      piece('branch','Ranting','capsule','deep',220,257,269,20),
+      piece('earL','Jambul kiri','triangle','deep',179,98,59,76),
+      piece('earR','Jambul kanan','triangle','deep',261,98,59,76),
+      piece('body','Badan','oval','periwinkle',220,168,153,163),
+      piece('wingL','Sayap kiri','oval','deep',154,183,55,93),
+      piece('wingR','Sayap kanan','oval','deep',286,183,55,93),
+      piece('eyeL','Mata kiri','circle','cream',187,135,73,73),
+      piece('eyeR','Mata kanan','circle','cream',253,135,73,73),
+      piece('pupilL','Pupil kiri','circle','deep',193,136,25,25),
+      piece('pupilR','Pupil kanan','circle','deep',247,136,25,25),
+      piece('beak','Paruh','down','butter',220,167,34,34),
+      piece('feet','Kaki','bow','rose',220,251,66,24)
+    ], layers:[['branch','body'],['earL','body'],['earR','body'],['body','wingL'],['body','wingR'],['body','feet'],['wingL','eyeL'],['wingR','eyeR'],['eyeL','eyeR'],['eyeL','pupilL'],['eyeR','pupilR'],['eyeR','beak']]},
+  {group:'kendaraan', label:'Roket', title:'Roket Bintang', lesson:'Letakkan api dan sirip di belakang badan roket. Susun dua lingkaran untuk membuat jendela.',
+    pieces:[
+      piece('starL','Bintang kiri','star','rose',111,91,43,43),
+      piece('starR','Bintang kanan','star','butter',324,144,41,41),
+      piece('moon','Bulan sabit','moon','periwinkle',308,67,58,61),
+      piece('flame','Api luar','dropDown','rose',220,243,71,90),
+      piece('spark','Api dalam','dropDown','butter',220,236,35,60),
+      piece('finL','Sirip kiri','sailLeft','periwinkle',167,192,69,83),
+      piece('finR','Sirip kanan','sailRight','periwinkle',273,192,69,83),
+      piece('body','Badan roket','rocket','sky',220,136,111,170),
+      piece('base','Pangkal roket','capsule','deep',220,210,87,23),
+      piece('rim','Bingkai jendela','circle','deep',220,128,60,60),
+      piece('window','Kaca jendela','circle','cream',220,128,42,42)
+    ], layers:[['flame','spark'],['flame','finL'],['flame','finR'],['spark','body'],['finL','body'],['finR','body'],['body','base'],['body','rim'],['rim','window']]},
+  {group:'kendaraan', label:'Balon udara', title:'Balon Udara', lesson:'Tali berada di belakang balon dan keranjang. Kertas biru membentuk panel tengah balon.',
+    pieces:[
+      piece('cloudL','Awan kiri','cloud','sky',103,136,104,50),
+      piece('cloudR','Awan kanan','cloud','sky',342,90,102,48),
+      piece('ropeL','Tali kiri','diagonalDown','deep',201,216,20,76),
+      piece('ropeR','Tali kanan','diagonalUp','deep',239,216,20,76),
+      piece('balloon','Balon pink','balloon','blush',220,113,169,160),
+      piece('stripe','Panel biru','balloon','sky',220,113,76,160),
+      piece('band','Pengikat balon','capsule','periwinkle',220,185,68,17),
+      piece('basket','Keranjang','wrapper','deep',220,247,63,45),
+      piece('rim','Bibir keranjang','capsule','rose',220,229,69,13)
+    ], layers:[['cloudL','balloon'],['cloudR','balloon'],['ropeL','balloon'],['ropeL','basket'],['ropeR','balloon'],['ropeR','basket'],['balloon','stripe'],['stripe','band'],['basket','rim']]}
+];
+
+const shapes = {
+  rect:'M0 0H1V1H0Z',
+  triangle:'M.5 0L1 1H0Z',
+  down:'M0 0H1L.5 1Z',
+  right:'M0 0L1 .5 0 1Z',
+  arch:'M0 1V.28Q0 0 .5 0T1 .28V1Z',
+  circle:'M.5 0A.5 .5 0 1 1 .5 1A.5 .5 0 1 1 .5 0Z',
+  boat:'M0 0H1L.84 1H.18Z',
+  sailLeft:'M1 0V1H0Z',
+  sailRight:'M0 0L1 1H0Z',
+  stem:'M.25 1Q.05 .32 .8 0L1 .13Q.4 .39 .55 1Z',
+  battlement:'M0 0H.19V.27H.405V0H.595V.27H.81V0H1V1H0Z',
+  capsule:'M.17 0H.83Q1 0 1 .24V.76Q1 1 .83 1H.17Q0 1 0 .76V.24Q0 0 .17 0Z',
+  star:'M.5 0L.62 .32 .98 .34 .7 .56 .81 .94 .5 .72 .19 .94 .3 .56 .02 .34 .38 .32Z',
+  heart:'M.5 1C.33 .81 0 .58 0 .28C0 .02 .33 -.09 .5 .16C.67 -.09 1 .02 1 .28C1 .58 .67 .81 .5 1Z',
+  cloud:'M.11 .9C-.04 .88 -.04 .47 .16 .44C.15 .17 .39 .08 .49 .28C.59 -.09 .85 .04 .86 .4C1 .35 1.05 .88 .89 .9Z',
+  tower:'M.19 0H.81L1 1H0Z',
+  diagonalUp:'M0 .83L.83 0 1 .17 .17 1Z',
+  diagonalDown:'M0 .17L.17 0 1 .83 .83 1Z',
+  wrapper:'M0 0H1L.86 1H.14Z',
+  icing:'M.47 0Q.5 .12 .66 .22Q.86 .31 .86 .53C1 .61 1.03 .8 .93 .91Q.82 1 .72 .9Q.61 1 .5 .91Q.39 1 .28 .9Q.16 1 .07 .91C-.03 .81 0 .58 .16 .48Q.17 .21 .36 .21Q.48 .16 .47 0Z',
+  ring:'M.5 0A.5 .5 0 1 1 .5 1A.5 .5 0 1 1 .5 0ZM.5 .32A.18 .18 0 1 0 .5 .68A.18 .18 0 1 0 .5 .32Z',
+  glaze:'M.5 0C.77 0 1 .17 1 .5C1 .66 .9 .6 .91 .75C.92 .91 .68 .97 .5 .98C.23 .99 .09 .85 .07 .73C.05 .61 0 .58 0 .5C0 .25 .16 0 .5 0ZM.5 .27A.23 .25 0 1 0 .5 .77A.23 .25 0 1 0 .5 .27Z',
+  diamond:'M.5 0L1 .5 .5 1 0 .5Z',
+  melon:'M0 0H1C.99 .58 .79 1 .5 1C.21 1 .01 .58 0 0Z',
+  drop:'M.5 0C.64 .19 1 .56 1 .72C1 1 0 1 0 .72C0 .56 .36 .19 .5 0Z',
+  dropDown:'M.5 1C.36 .81 0 .44 0 .28C0 0 1 0 1 .28C1 .44 .64 .81 .5 1Z',
+  tail:'M0 .79Q.43 .89 .65 .56Q.81 .33 .62 .19Q.52 .06 .69 .02Q.99 .03 1 .43Q.98 .91 .11 1Z',
+  bow:'M0 0L.5 .31 1 0V1L.5 .69 0 1Z',
+  wingLeft:'M1 .98C.8 .48 .6 0 .23 0C-.25 0 -.02 .91 .56 .96Z',
+  wingRight:'M0 .98C.2 .48 .4 0 .77 0C1.25 0 1.02 .91 .44 .96Z',
+  crescent:'M.70 0C.18 .2 .25 .76 .87 1C.25 .96 .01 .74 .05 .48C.07 .24 .36 .07 .70 0Z',
+  moon:'M.77 .08C.06 -.22 -.27 .56 .25 .91C.55 1.08 .9 .96 .98 .72C.43 .91 .15 .34 .77 .08Z',
+  rocket:'M.5 0C.88 .18 1 .48 .99 .65L.89 1H.11L.01 .65C0 .48 .12 .18 .5 0Z',
+  balloon:'M.5 0C.83 0 1 .18 1 .44C1 .64 .86 .86 .65 1H.35C.14 .86 0 .64 0 .44C0 .18 .17 0 .5 0Z'
+};
+const paths = Object.fromEntries(Object.entries(shapes).map(([name, outline]) => [name,new Path2D(outline)]));
+paths.oval = paths.circle;
+
+const byGroup = new Map(categories.map(([group]) =>
+  [group, missions.flatMap((mission, index) => mission.group === group ? [index] : [])]
+));
+const playOrder = Array.from(byGroup.values()).flat();
+
+const makeState = () => ({stack:[], past:[], guide:false});
+const states = missions.map(makeState);
+let level = 0, selected = null, pending = false, cursor = null, problems = new Set(), drag = null, frame = 0;
+let completed = new Set();
+try {
+  const saved = JSON.parse(localStorage.getItem('dunia-kertas-completed-v1') || '[]');
+  if (Array.isArray(saved)) completed = new Set(saved.filter(i => Number.isInteger(i) && missions[i]));
+} catch {}
+const current = () => missions[level];
+const state = () => states[level];
+const getPiece = id => current().pieces.find(p => p.id === id);
+const board = $('board');
+const mat = $('mat');
+const tray = $('pieces');
+const pathFor = p => paths[p.shape];
+
+function paintPiece(ctx,p,x,y,{guide=false,highlight=false,flat=false}={}) {
+  ctx.save();
+  ctx.translate(x-p.w/2,y-p.h/2);
+  ctx.scale(p.w,p.h);
+  if (guide || highlight) {
+    const border = new Path2D();
+    border.addPath(pathFor(p),new DOMMatrix().scale(p.w,p.h));
+    ctx.scale(1/p.w,1/p.h);
+    ctx.strokeStyle = highlight ? '#a32c65' : '#4d59a9';
+    ctx.lineWidth = highlight ? 2.4 : 1.15;
+    ctx.setLineDash(highlight ? [] : [4,4]);
+    ctx.stroke(border);
+    ctx.restore();
+    return;
+  }
+  if (!flat) {
+    ctx.save();
+    ctx.translate(1/p.w,3/p.h);
+    ctx.fillStyle = '#3b3a672e';
+    ctx.fill(pathFor(p));
+    ctx.restore();
+  }
+  ctx.fillStyle=p.color;
+  ctx.fill(pathFor(p));
+  ctx.clip(pathFor(p));
+  const shade=ctx.createLinearGradient(0,0,.9,1);
+  shade.addColorStop(0,'#fff5');
+  shade.addColorStop(.45,'#fff0');
+  shade.addColorStop(1,'#67385b20');
+  ctx.fillStyle=shade;
+  ctx.fillRect(0,0,1,1);
+  if (!flat) {
+    for (let i=0;i<100;i++) {
+      const x=((i*653+137)%997)/997, y=((i*461+263)%991)/991;
+      ctx.fillStyle=i%2 ? '#fff4' : '#55476f20';
+      ctx.fillRect(x,y,1.5/p.w,1/p.h);
+    }
+  }
+  ctx.restore();
+}
+
+function canvasContext(canvas,w,h) {
+  const scale=Math.min(devicePixelRatio || 1,3);
+  const width=Math.round(w*scale), height=Math.round(h*scale);
+  if(canvas.width!==width || canvas.height!==height) {
+    canvas.width=width;
+    canvas.height=height;
+  }
+  const ctx=canvas.getContext('2d');
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,width,height);
+  ctx.scale(width/w,height/h);
+  return ctx;
+}
+
+function drawSample(canvas) {
+  const ctx=canvasContext(canvas,WIDTH,HEIGHT);
+  current().pieces.forEach(p=>paintPiece(ctx,p,p.x,p.y));
+}
+
+$('sample-zoom').addEventListener('click',()=>{
+  $('sample-dialog-title').textContent=current().title;
+  const canvas=$('sample-large');
+  canvas.setAttribute('aria-label','Contoh '+current().title);
+  drawSample(canvas);
+  $('sample-dialog').showModal();
+});
+$('close-sample').addEventListener('click',()=>$('sample-dialog').close());
+
+function drawBoard() {
+  const ctx=canvasContext(board,WIDTH,HEIGHT);
+  if(state().guide) {
+    ctx.globalAlpha=.54;
+    current().pieces.forEach(p=>paintPiece(ctx,p,p.x,p.y,{guide:true}));
+    ctx.globalAlpha=1;
+  }
+  for(const pos of state().stack) {
+    if(drag?.active && drag.id===pos.id) continue;
+    const p=getPiece(pos.id);
+    paintPiece(ctx,p,pos.x,pos.y);
+  }
+  for(const pos of state().stack) {
+    if(drag?.active && drag.id===pos.id) continue;
+    const p=getPiece(pos.id);
+    if (problems.has(pos.id)) paintPiece(ctx,p,pos.x,pos.y,{highlight:true});
+  }
+  if(!drag?.active && selected && !pending) {
+    const pos=state().stack.find(item=>item.id===selected);
+    if(pos) paintPiece(ctx,getPiece(pos.id),pos.x,pos.y,{guide:true});
+  }
+  if (selected && cursor) {
+    ctx.globalAlpha=.65;
+    paintPiece(ctx,getPiece(selected),cursor.x,cursor.y);
+  }
+  $('empty').hidden=state().stack.length>0 || state().guide || !!(pending && cursor) || !!drag?.active;
+}
+
+function setMessage(message,tone='') {
+  const feedback=$('feedback');
+  feedback.textContent=message;
+  feedback.dataset.tone=tone;
+}
+
+function updateControls() {
+  const {stack,past,guide}=state();
+  const count=stack.length;
+  $('count').textContent=count+' / '+current().pieces.length+' potong';
+  $('remaining').textContent=(current().pieces.length-count)+' tersisa';
+  $('undo').disabled=past.length===0;
+  $('reset').disabled=count===0;
+  $('hint').setAttribute('aria-pressed',String(guide));
+  $('hint').textContent=guide?'Tutup petunjuk':'Petunjuk';
+  const index=stack.findIndex(pos=>pos.id===selected);
+  $('layer-tools').hidden=index<0 || pending;
+  if(index>=0) {
+    $('selected-label').textContent=getPiece(selected).name;
+    $('back').disabled=index===0;
+    $('front').disabled=index===count-1;
+  }
+  for(const tile of tray.children) {
+    const placed=stack.some(pos=>pos.id===tile.dataset.piece);
+    tile.classList.toggle('placed',placed);
+    tile.setAttribute('aria-label',getPiece(tile.dataset.piece).name+(placed?', sudah di papan':''));
+    tile.setAttribute('aria-pressed',String(tile.dataset.piece===selected));
+  }
+  drawBoard();
+}
+
+function buildTray() {
+  // Susunan baki berbeda dari susunan kolase.
+  const order=current().pieces.map((p,index)=>({p,key:(index*47+12)%31})).sort((a,b)=>a.key-b.key);
+  tray.replaceChildren();
+  for(const {p} of order) {
+    const tile=document.createElement('button');
+    tile.type='button';
+    tile.className='piece-tile';
+    tile.dataset.piece=p.id;
+    const preview=document.createElement('canvas');
+    preview.setAttribute('aria-hidden','true');
+    const ctx=canvasContext(preview,56,35);
+    const scale=Math.min(44/p.w,26/p.h);
+    paintPiece(ctx,{...p,w:p.w*scale,h:p.h*scale},28,16,{flat:true});
+    const label=document.createElement('span');
+    label.textContent=p.name;
+    tile.append(preview,label);
+    tile.addEventListener('pointerdown',event=>beginDrag(event,p.id,null));
+    tile.addEventListener('click',event=>{
+      selectPiece(p.id);
+      if(event.detail===0 && selected===p.id) {
+        board.focus();
+        setMessage(p.name+' dipilih. Gunakan tombol panah, lalu tekan Enter untuk meletakkan.');
+      }
+    });
+    tray.append(tile);
+  }
+}
+
+function renderMissions() {
+  $('progress').textContent=completed.size+' dari '+missions.length+' misi selesai';
+  for(const button of $('categories').children) {
+    button.setAttribute('aria-pressed',String(button.dataset.group===current().group));
+  }
+  for(const [index,button] of Array.from($('missions').children).entries()) {
+    button.hidden=missions[index].group!==current().group;
+    button.setAttribute('aria-current',String(level===index));
+    button.textContent=missions[index].label+(completed.has(index)?' ✓':'');
+    button.setAttribute('aria-label',missions[index].title+(completed.has(index)?', selesai':''));
+  }
+}
+for(const [group,label] of categories) {
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='category';
+  button.dataset.group=group;
+  button.textContent=label;
+  button.addEventListener('click',()=>{
+    if(current().group===group) return;
+    const groupMissions=byGroup.get(group);
+    const active=lastPlayedByGroup.get(group);
+    showMission(active ?? groupMissions.find(index=>!completed.has(index)) ?? groupMissions[0]);
+  });
+  $('categories').append(button);
+}
+const lastPlayedByGroup = new Map();
+missions.forEach((mission,index)=>{
+  const button=document.createElement('button');
+  button.type='button';
+  button.className='mission';
+  button.addEventListener('click',()=>showMission(index));
+  $('missions').append(button);
+});
+
+function clearSelection() {
+  selected=null;
+  pending=false;
+  cursor=null;
+  problems.clear();
+}
+
+function showMission(index) {
+  if(drag) finishDrag(false);
+  level=index;
+  clearSelection();
+  lastPlayedByGroup.set(current().group,index);
+  $('level').textContent='Misi '+(playOrder.indexOf(index)+1)+' dari '+missions.length;
+  $('mission-title').textContent=current().title;
+  $('sample-zoom').setAttribute('aria-label','Perbesar gambar contoh '+current().title);
+  $('lesson').textContent=current().lesson;
+  setMessage('Susun dari lapisan bawah, lalu tambahkan potongan di atasnya.');
+  drawSample($('sample'));
+  buildTray();
+  renderMissions();
+  updateControls();
+}
+
+function selectPiece(id) {
+  if(drag?.active) return;
+  problems.clear();
+  if(selected===id && pending) {
+    clearSelection();
+    setMessage('Pilih potongan berikutnya dari baki.');
+  } else {
+    selected=id;
+    pending=!state().stack.some(pos=>pos.id===id);
+    cursor=null;
+    setMessage(pending ? getPiece(id).name+' dipilih. Ketuk papan untuk meletakkannya.' :
+      'Geser '+getPiece(id).name.toLowerCase()+' atau atur lapisannya.');
+  }
+  updateControls();
+}
+
+function asPosition(clientX,clientY) {
+  const box=board.getBoundingClientRect();
+  return {x:(clientX-box.left)*WIDTH/box.width,y:(clientY-box.top)*HEIGHT/box.height};
+}
+
+function findHit(pos) {
+  const ctx=board.getContext('2d');
+  ctx.save();
+  ctx.resetTransform();
+  const hit=state().stack.findLast(item=>{
+    const p=getPiece(item.id);
+    return ctx.isPointInPath(pathFor(p),(pos.x-item.x)/p.w+.5,(pos.y-item.y)/p.h+.5);
+  });
+  ctx.restore();
+  return hit;
+}
+
+function clamp(n,min,max) { return Math.min(max,Math.max(min,n)); }
+function distance(a,b) { return Math.hypot(a.x-b.x,a.y-b.y); }
+function boundPosition(p,pos) {
+  return {x:clamp(pos.x,p.w/2,WIDTH-p.w/2),y:clamp(pos.y,p.h/2,HEIGHT-p.h/2)};
+}
+
+function remember() {
+  state().past.push(state().stack.map(pos=>({...pos})));
+}
+
+function place(id, point) {
+  const p=getPiece(id);
+  const pos=boundPosition(p,point);
+  // Dekat titik yang tepat, rapikan tepi potongan tanpa mengubah lapisannya.
+  const coords=distance(p,pos)<=22 ? {x:p.x,y:p.y} : pos;
+  const existing=state().stack.find(item=>item.id===id);
+  if(!existing || distance(existing,coords)>0.1) {
+    remember();
+    if(existing) Object.assign(existing,coords);
+    else state().stack.push({id,...coords});
+  }
+  clearSelection();
+  selected=id;
+  setMessage(p.name+' diletakkan. '+(state().stack.length===current().pieces.length?
+    'Sekarang periksa susunanmu.':'Lanjutkan dengan potongan berikutnya.'));
+  updateControls();
+}
+
+board.addEventListener('pointerdown',event=>{
+  if(!event.isPrimary || event.button!==0 || drag) return;
+  const point=asPosition(event.clientX,event.clientY);
+  if(pending && selected) {
+    event.preventDefault();
+    place(selected,point);
+    return;
+  }
+  const hit=findHit(point);
+  if(hit) beginDrag(event,hit.id,hit);
+  else {
+    clearSelection();
+    updateControls();
+  }
+});
+
+function beginDrag(event,id,existing) {
+  if(!event.isPrimary || event.button!==0 || drag) return;
+  const point=asPosition(event.clientX,event.clientY);
+  drag={id,existing,pointer:event.pointerId,startX:event.clientX,startY:event.clientY,
+    x:event.clientX,y:event.clientY,offsetX:existing?existing.x-point.x:0,
+    offsetY:existing?existing.y-point.y:0,target:event.currentTarget,active:false};
+}
+
+function moveDrag(event) {
+  if(!drag || drag.pointer!==event.pointerId) return;
+  const motion=Math.hypot(event.clientX-drag.startX,event.clientY-drag.startY);
+  if(!drag.active && motion<7) return;
+  if(!drag.active) {
+    drag.active=true;
+    drag.target.setPointerCapture(drag.pointer);
+    const p=getPiece(drag.id);
+    const factor=board.getBoundingClientRect().width/WIDTH;
+    const ghost=document.createElement('canvas');
+    ghost.className='float-piece';
+    ghost.setAttribute('aria-hidden','true');
+    ghost.style.width=(p.w*factor+8)+'px';
+    ghost.style.height=(p.h*factor+8)+'px';
+    const ctx=canvasContext(ghost,p.w+10,p.h+10);
+    paintPiece(ctx,p,(p.w+10)/2,(p.h+10)/2);
+    document.body.append(ghost);
+    drag.ghost=ghost;
+    drawBoard();
+    frame=requestAnimationFrame(scrollWhileDragging);
+  }
+  event.preventDefault();
+  drag.x=event.clientX;
+  drag.y=event.clientY;
+  positionGhost();
+}
+
+function positionGhost() {
+  const point=asPosition(drag.x,drag.y);
+  const box=board.getBoundingClientRect();
+  drag.ghost.style.left=(drag.x+drag.offsetX*box.width/WIDTH)+'px';
+  drag.ghost.style.top=(drag.y+drag.offsetY*box.height/HEIGHT)+'px';
+  mat.classList.toggle('drag-over',point.x>=0 && point.x<=WIDTH && point.y>=0 && point.y<=HEIGHT);
+}
+
+function scrollWhileDragging() {
+  if(!drag?.active) return;
+  if(drag.y<64) window.scrollBy(0,-Math.ceil((64-drag.y)/5));
+  if(drag.y>innerHeight-64) window.scrollBy(0,Math.ceil((drag.y-innerHeight+64)/5));
+  positionGhost();
+  frame=requestAnimationFrame(scrollWhileDragging);
+}
+
+let suppressClickUntil=0;
+document.addEventListener('click',event=>{
+  if(performance.now()<suppressClickUntil && event.detail!==0 && event.target.closest('.piece-tile')) {
+    event.stopImmediatePropagation();
+    event.preventDefault();
+  }
+},true);
+document.addEventListener('pointermove',moveDrag,{passive:false});
+document.addEventListener('pointerup',event=>{
+  if(drag?.pointer!==event.pointerId) return;
+  drag.x=event.clientX;
+  drag.y=event.clientY;
+  finishDrag(true);
+});
+document.addEventListener('pointercancel',event=>{
+  if(drag?.pointer===event.pointerId) finishDrag(false);
+});
+window.addEventListener('blur',()=>{if(drag) finishDrag(false);});
+
+function finishDrag(commit) {
+  const last=drag;
+  drag=null;
+  mat.classList.remove('drag-over');
+  cancelAnimationFrame(frame);
+  last.ghost?.remove();
+  if(last.target.hasPointerCapture(last.pointer)) last.target.releasePointerCapture(last.pointer);
+  if(!last.active) {
+    if(commit && last.existing) selectPiece(last.id);
+    return;
+  }
+  suppressClickUntil=performance.now()+200;
+  if(commit) {
+    const point=asPosition(last.x,last.y);
+    if(point.x>=0 && point.x<=WIDTH && point.y>=0 && point.y<=HEIGHT) {
+      place(last.id,{x:point.x+last.offsetX,y:point.y+last.offsetY});
+      return;
+    }
+    const box=tray.getBoundingClientRect();
+    if(last.existing && last.x>=box.left && last.x<=box.right && last.y>=box.top && last.y<=box.bottom) {
+      returnToTray(last.id);
+      return;
+    }
+    setMessage('Jatuhkan potongan di dalam zona membuat. Potongan kembali ke tempat sebelumnya.');
+  }
+  updateControls();
+}
+
+const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+board.addEventListener('keydown',event=>{
+  if(!selected) return;
+  const p=getPiece(selected);
+  const delta=directions[event.key];
+  if(event.key==='Escape') {
+    event.preventDefault();
+    clearSelection();
+    updateControls();
+  } else if(event.key==='Enter' || event.key===' ') {
+    event.preventDefault();
+    if(pending || cursor) place(selected,cursor || {x:WIDTH/2,y:HEIGHT/2});
+  } else if(delta) {
+    event.preventDefault();
+    const existing=state().stack.find(pos=>pos.id===selected);
+    const start=cursor || existing || {x:WIDTH/2,y:HEIGHT/2};
+    const step=event.shiftKey ? 2 : 10;
+    cursor=boundPosition(p,{x:start.x+delta[0]*step,y:start.y+delta[1]*step});
+    setMessage(p.name+' digeser. Tekan Enter untuk mengunci posisi.');
+    drawBoard();
+  }
+});
+
+function returnToTray(id) {
+  const name=getPiece(id).name;
+  remember();
+  state().stack=state().stack.filter(pos=>pos.id!==id);
+  clearSelection();
+  setMessage(name+' kembali ke baki.');
+  updateControls();
+}
+
+function changeLayer(direction) {
+  const stack=state().stack;
+  const index=stack.findIndex(pos=>pos.id===selected);
+  const destination=index+direction;
+  if(index<0 || destination<0 || destination>=stack.length) return;
+  remember();
+  [stack[index],stack[destination]]=[stack[destination],stack[index]];
+  problems.clear();
+  cursor=null;
+  const neighbor=getPiece(stack[index].id).name.toLowerCase();
+  setMessage(getPiece(selected).name+' sekarang '+(direction>0?'di atas ':'di bawah ')+neighbor+'.');
+  updateControls();
+}
+
+$('front').addEventListener('click',()=>changeLayer(1));
+$('back').addEventListener('click',()=>changeLayer(-1));
+$('remove').addEventListener('click',()=>{if(selected) returnToTray(selected);});
+$('undo').addEventListener('click',()=>{
+  const previous=state().past.pop();
+  if(!previous) return;
+  state().stack=previous;
+  clearSelection();
+  setMessage('Langkah terakhir diurungkan.');
+  updateControls();
+});
+$('reset').addEventListener('click',()=>{
+  if(!state().stack.length) return;
+  remember();
+  state().stack=[];
+  clearSelection();
+  setMessage('Papan dikosongkan. Mulai susunanmu dari lapisan bawah.');
+  updateControls();
+});
+$('hint').addEventListener('click',()=>{
+  state().guide=!state().guide;
+  problems.clear();
+  setMessage(state().guide?'Garis putus-putus menunjukkan posisi potongan.':'Garis petunjuk disembunyikan.');
+  updateControls();
+});
+
+function inspect(mission, stack) {
+  if(stack.length!==mission.pieces.length) return {missing:mission.pieces.length-stack.length};
+  const misplaced=stack.filter(pos=>distance(mission.pieces.find(p=>p.id===pos.id),pos)>2);
+  if(misplaced.length) return {misplaced};
+  const indices=new Map(stack.map((pos,index)=>[pos.id,index]));
+  const wrongLayer=mission.layers.find(([bottom,top])=>indices.get(bottom)>indices.get(top));
+  return wrongLayer ? {wrongLayer} : {ok:true};
+}
+
+$('check').addEventListener('click',()=>{
+  clearSelection();
+  const result=inspect(current(),state().stack);
+  if(result.missing) {
+    setMessage('Masih ada '+result.missing+' potong di baki. Letakkan semuanya di papan.', 'warn');
+  } else if(result.misplaced) {
+    problems=new Set(result.misplaced.map(pos=>pos.id));
+    const first=getPiece(result.misplaced[0].id);
+    setMessage('Ada '+result.misplaced.length+' posisi yang perlu diperbaiki. Coba geser '+first.name.toLowerCase()+' sesuai gambar contoh.', 'warn');
+  } else if(result.wrongLayer) {
+    const [bottom,top]=result.wrongLayer.map(getPiece);
+    selected=top.id;
+    problems.add(top.id);
+    setMessage(top.name+' harus berada di depan '+bottom.name.toLowerCase()+'. Pilih Ke atas untuk mengatur lapisannya.', 'warn');
+  } else {
+    completed.add(level);
+    try {localStorage.setItem('dunia-kertas-completed-v1',JSON.stringify(Array.from(completed)));} catch {}
+    renderMissions();
+    setMessage('Posisi dan lapisan sudah tepat. '+current().title+' selesai!', 'success');
+    $('win-heading').textContent=completed.size===missions.length?'Semua misi selesai!':'Misi selesai!';
+    $('win-copy').textContent='Kolase '+current().title+' sudah cocok dengan gambar contoh.';
+    $('next').hidden=completed.size===missions.length;
+    $('win').showModal();
+  }
+  updateControls();
+});
+$('close-win').addEventListener('click',()=>$('win').close());
+$('next').addEventListener('click',()=>{
+  $('win').close();
+  const currentSlot=playOrder.indexOf(level);
+  for(let offset=1;offset<playOrder.length;offset++) {
+    const index=playOrder[(currentSlot+offset)%playOrder.length];
+    if(!completed.has(index)) {
+      showMission(index);
+      $('missions').children[index].focus({preventScroll:true});
+      window.scrollTo(0,0);
+      return;
+    }
+  }
+});
+showMission(0);
+</script>
+</body>
+</html>

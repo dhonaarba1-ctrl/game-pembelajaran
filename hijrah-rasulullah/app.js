@@ -1,6 +1,6 @@
 (() => {
 'use strict';
-const {scenes,questions,refs}=window.HIJRAH_DATA;
+const {scenes,questions,refs,audioVersion}=window.HIJRAH_DATA;
 const main=document.querySelector('#utama');
 const panel=document.querySelector('#panel');
 const $=selector=>document.querySelector(selector);
@@ -184,7 +184,7 @@ function playNarration(part){
   const token=talkToken;
   voiceStatus('');
   if(!part.cues){startSpeech(part,token);return;}
-  const audio=new Audio('assets/audio/'+part.id+'.mp3');
+  const audio=new Audio('assets/audio/'+part.id+'.mp3?v='+encodeURIComponent(audioVersion));
   player=audio;
   audio.volume=state.volume;
   audio.playbackRate=state.speed;

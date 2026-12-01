@@ -1300,6 +1300,26 @@ body.cameraDragging #photoSpots .scenePoint { pointer-events: none; }
   .printDevice .printerLed,.printDevice #printerLamp { animation:none!important; }
 }
 
+.photoStage,.photoStage *,#world { touch-action:none; }
+.photoStage.cssPanorama { background-repeat:repeat-x; }
+.photoStage.cssPanorama .photoPosition { visibility:hidden; }
+.dialogShade { top:var(--visible-top,0px); bottom:auto; height:var(--visible-height,100%); touch-action:auto; }
+.modal { max-height:min(94dvh,calc(var(--visible-height,100dvh) - 20px)); }
+.modalBody,.erpMain { overscroll-behavior:contain; scroll-padding:12px; touch-action:pan-y; }
+.modal input,.modal select,.modal textarea { pointer-events:auto; user-select:text; -webkit-user-select:text; touch-action:manipulation; }
+.journalPad { margin:10px 0; padding:10px; border:1px solid #d9e6ef; border-radius:9px; background:#eef6fd; }
+.journalPad[hidden] { display:none; }
+.journalPadGrid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:5px; }
+.journalPadGrid button { min-height:44px; font:700 16px/1 system-ui,sans-serif; }
+@media (max-width:700px), (any-pointer:coarse) {
+  .modal input.field,.modal select.field { font-size:16px; min-height:44px; }
+  .officeCameraControls .cameraArrow { width:44px; height:44px; min-width:44px; min-height:44px; }
+}
+@media (max-width:700px) {
+  .office-playing .roomAction { bottom:calc(var(--room-dock) + 68px + env(safe-area-inset-bottom,0px)); max-width:calc(100vw - 16px); }
+  .office-playing .gestureHint { bottom:calc(var(--room-dock) + 66px + env(safe-area-inset-bottom,0px)); }
+}
+
 </style></head><body>
 <canvas id="world" aria-label="Model kantor akuntansi 3D"></canvas>
 <div class="photoStage" id="photoStage" aria-hidden="true"><div id="photoPosition" class="photoPosition"><img class="photoLayer" alt=""><img class="photoLayer" alt=""></div>
@@ -1666,7 +1686,7 @@ function startSetup(){
   showModal('Masuk kantor','Profil siswa',`<div class="startBody">
     <div class="startShowcase"><h2>Hari pertama<br>di kantor.</h2><p>Divisi akuntansi PT Cakrawala Niaga</p></div>
     <form class="formPane" id="setupForm"><h3>Siapa yang bertugas?</h3><p>Nama ini muncul pada hasil cetak virtual.</p>
-    <label class="label" for="playerName">Nama siswa</label><input id="playerName" class="field" maxlength="28" required placeholder="Nama siswa" value="${safe(state.name==='Siswa'?'':state.name)}">
+    <label class="label" for="playerName">Nama siswa</label><input id="playerName" class="field" type="text" inputmode="text" autocomplete="name" autocapitalize="words" enterkeyhint="go" maxlength="28" required placeholder="Nama siswa" value="${safe(state.name==='Siswa'?'':state.name)}">
     <button id="enterOffice" class="primaryBtn">Mulai simulasi <span aria-hidden="true">↗</span></button></form></div>`,'setupModal');
   $('setupForm').onsubmit=e=>{e.preventDefault();const name=$('playerName').value.trim();if(!name){$('playerName').focus();return}state.name=name;openOffice()};
 }
@@ -1916,6 +1936,11 @@ function renderJournal(el){
         <button type="button" class="lightAction" id="chooseAccountCodes" style="margin-bottom:9px">Isikan kode akun</button>
       </details>
       <div id="entryLines"></div>
+      <button type="button" id="showJournalPad" class="lightAction" aria-expanded="false" aria-controls="journalPad">Papan angka</button>
+      <div class="journalPad" id="journalPad" hidden>
+        <label for="journalPadTarget">Kolom nominal</label><select class="field" id="journalPadTarget"></select>
+        <div class="journalPadGrid">${['1','2','3','4','5','6','7','8','9','Hapus semua','0','Hapus'].map(key=>`<button class="lightAction" type="button" data-key="${key}">${key}</button>`).join('')}</div>
+      </div>
       <div class="flexRow" style="justify-content:space-between"><button type="button" id="addLine" class="lightAction">Tambah baris</button>
         <span class="statusPill" id="entryStatus">${doneJournal()}/${items.length} terverifikasi</span></div>
       <div class="balanceBox"><span>Debit <b id="debitTotal">Rp0</b></span><span>Kredit <b id="creditTotal">Rp0</b></span><span id="entryBalance">Belum seimbang</span></div>
@@ -1927,8 +1952,30 @@ function renderJournal(el){
   const emptyLine=()=>({code:'',dr:'',cr:''});
   const doc=()=>DATA.find(d=>d.id===input.value);
   let step=0;
+  const pad=$('journalPad'),padTarget=$('journalPadTarget'),padToggle=$('showJournalPad');
 
   function rowNodes(){return [...$('entryLines').querySelectorAll('.journalActualRow')];}
+  function amountFields(){return [...$('entryLines').querySelectorAll('.debit,.credit')];}
+  function refreshPad(){
+    const current=padTarget.value;
+    padTarget.replaceChildren(...amountFields().map((field,index)=>new Option(field.getAttribute('aria-label'),String(index))));
+    if(padTarget.querySelector(`option[value="${current}"]`))padTarget.value=current;
+  }
+  $('entryLines').addEventListener('focusin',event=>{
+    const index=amountFields().indexOf(event.target);
+    if(index>=0)padTarget.value=String(index);
+  });
+  padToggle.onclick=()=>{
+    const open=pad.hidden;
+    refreshPad();pad.hidden=!open;padToggle.setAttribute('aria-expanded',String(open));
+  };
+  pad.addEventListener('click',event=>{
+    const key=event.target.closest('button[data-key]')?.dataset.key;
+    const field=amountFields()[Number(padTarget.value)];
+    if(!key||!field)return;
+    field.value=key==='Hapus semua'?'':key==='Hapus'?field.value.slice(0,-1):(field.value+key).slice(0,15);
+    field.dispatchEvent(new Event('input',{bubbles:true}));
+  });
   function draft(){
     return rowNodes().map(r=>({code:r.querySelector('.acct').value,dr:r.querySelector('.debit').value,cr:r.querySelector('.credit').value}));
   }
@@ -1952,14 +1999,20 @@ function renderJournal(el){
     div.className=`journalLine journalActualRow ${no<=2?'coreRow':''}`;
     div.innerHTML=`<label class="journalAccountCell"><span class="rowMarker">Akun · Baris ${no}</span>
       <select class="field acct" aria-label="Pilih kode akun baris ${no}">${accountOptions()}</select></label>
-      <label><span class="rowMarker">Debit (Rp)</span><input class="field debit" aria-label="Nominal debit baris ${no}" type="number" min="0" step="1" inputmode="numeric"></label>
-      <label><span class="rowMarker">Kredit (Rp)</span><input class="field credit" aria-label="Nominal kredit baris ${no}" type="number" min="0" step="1" inputmode="numeric"></label>
+      <label><span class="rowMarker">Debit (Rp)</span><input class="field debit" aria-label="Nominal debit baris ${no}" type="text" inputmode="numeric" maxlength="15" autocomplete="off" enterkeyhint="next"></label>
+      <label><span class="rowMarker">Kredit (Rp)</span><input class="field credit" aria-label="Nominal kredit baris ${no}" type="text" inputmode="numeric" maxlength="15" autocomplete="off" enterkeyhint="next"></label>
       <button type="button" class="tinyDelete lightAction" aria-label="Hapus baris ${no}" ${no<=2?'hidden':''}>×</button>`;
     const account=div.querySelector('.acct');
     account.value=row.code||'';
     div.querySelector('.debit').value=row.dr||'';
     div.querySelector('.credit').value=row.cr||'';
-    div.addEventListener('input',saveDraft);
+    div.addEventListener('input',event=>{
+      if(event.target.matches('input')){
+        const value=event.target.value.replace(/\D/g,'');
+        if(value!==event.target.value)event.target.value=value;
+      }
+      saveDraft();
+    });
     div.addEventListener('change',saveDraft);
     div.querySelector('.tinyDelete').onclick=()=>{
       const keep=draft().filter((_,i)=>i!==rowNodes().indexOf(div));
@@ -1968,6 +2021,7 @@ function renderJournal(el){
       saveDraft();
     };
     $('entryLines').appendChild(div);
+    refreshPad();
   }
   const accountLabel=code=>ACC.find(a=>a[0]===code)?.slice(0,2).join(' · ')||code;
   function instructions(){
@@ -2201,6 +2255,7 @@ const photoSpots=$('photoSpots');
 const gpuCanvas=$('panoGpu');
 const stillCanvas=$('panoFallback');
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+const smallOffice=matchMedia('(max-width:700px), (any-pointer:coarse)');
 let pose=null;
 let activeImage=null;
 let panoramaFrame=0;
@@ -2209,6 +2264,7 @@ let pano2d,sourcePixels,projection;
 let photoRequest=0;
 let cameraGesture=null;
 let driftFrame=0;
+let cssPanoramaOnly=false;
 const wrapYaw=value=>((value+Math.PI)%TAU+TAU)%TAU-Math.PI;
 const sceneWidth=()=>photoStage.clientWidth;
 const sceneHeight=()=>photoStage.clientHeight;
@@ -2291,32 +2347,59 @@ function updatePhotoView(view){
   activeImage=null;
   sourcePixels=null;
   projection=null;
-  photoStage.classList.remove('hasPanorama','cpuPanorama');
+  photoStage.classList.remove('hasPanorama','cpuPanorama','cssPanorama');
+  photoStage.style.backgroundImage='';
   fallbackPhoto(view);
   photoSpots.dataset.view=view;
   const showMarkers=state.phase==='playing'&&Boolean(sceneRooms[view]);
   photoSpots.innerHTML=showMarkers?Object.entries(stationAnchors).map(([name,item])=>
     `<button class="hotspot scenePoint" type="button" data-place="${name}" data-action="${name===view?item.action:name}" hidden><span class="pinDot" aria-hidden="true"></span>${name===view?item.label:item.name}</button>`).join(''):'';
   for(const btn of photoSpots.children)btn.onclick=()=>activate(btn.dataset.action);
-  if(!showMarkers)return;
+  if(!showMarkers){$('photoPosition').style.transform='';return;}
+  drawFlatOffice();
   const showImage=(image,quality)=>{
     if(request!==photoRequest||!image)return;
     activeImage=image;
     photoStage.dataset.renderQuality=quality;
-    drawPanorama();
+    updatePhotoCamera();
   };
-  if(roomCache.has(view+':hd'))roomImage(view,true).then(image=>showImage(image,'hd'));
+  if(!smallOffice.matches&&roomCache.has(view+':hd'))roomImage(view,true).then(image=>showImage(image,'hd'));
   else roomImage(view).then(preview=>{
     if(request!==photoRequest)return;
     showImage(preview,'preview');
-    roomImage(view,true).then(image=>showImage(image,'hd'));
+    if(!smallOffice.matches||!preview)roomImage(view,true).then(image=>showImage(image,'hd'));
+    else requestAnimationFrame(()=>{
+      if(request===photoRequest&&panoGpu)roomImage(view,true).then(image=>showImage(image,'hd'));
+    });
   });
 }
+function drawFlatOffice(){
+  if(!pose||!sceneRooms[currentView]||state.live)return;
+  const width=sceneWidth(),height=sceneHeight();
+  if(!width||!height)return;
+  const basis=cameraVectors(),angles=cameraAngles(width,height);
+  if(activeImage){
+    const panelWidth=width*Math.PI/Math.atan(angles.horizontal);
+    const panelHeight=height*Math.PI/(2*Math.atan(angles.vertical));
+    const left=width/2-(.5+pose.yaw/TAU)*panelWidth;
+    const top=height/2-clamp(.5-pose.pitch/Math.PI,0,1)*panelHeight;
+    Object.assign(photoStage.style,{backgroundImage:`url("${activeImage.src}")`,backgroundSize:`${panelWidth}px ${panelHeight}px`,backgroundPosition:`${left}px ${top}px`});
+    photoStage.classList.remove('hasPanorama','cpuPanorama');
+    photoStage.classList.add('cssPanorama');
+  }else{
+    const neutral=defaultPose(currentView);
+    const x=-18*Math.sin(pose.yaw-neutral.yaw),y=12*Math.sin(pose.pitch-neutral.pitch);
+    $('photoPosition').style.transform=`translate(${x}%,${y}%) scale(${Math.max(1,pose.zoom+.42)})`;
+  }
+  markPanorama(width,height,angles,basis);
+}
 function updatePhotoCamera(){
-  if(!activeImage||panoramaFrame)return;
+  if(panoramaFrame)return;
   panoramaFrame=requestAnimationFrame(()=>{
     panoramaFrame=0;
-    drawPanorama();
+    if(!activeImage||cssPanoramaOnly){drawFlatOffice();return;}
+    try{if(!drawPanorama())drawFlatOffice();}
+    catch(error){cssPanoramaOnly=true;drawFlatOffice();}
   });
 }
 function makePanoGPU(){
@@ -2400,23 +2483,28 @@ function drawPanorama(){
       gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
     }
   }
-  if(!panoGpu&&!drawPanoFallback(width,height,angles))return;
+  if(!panoGpu&&!drawPanoFallback(width,height,angles))return false;
+  photoStage.classList.remove('cssPanorama');
   photoStage.classList.add('hasPanorama');
   photoStage.classList.toggle('cpuPanorama',!panoGpu);
   markPanorama(width,height,angles,basis);
+  return true;
 }
 function drawPanoFallback(width,height,angles){
   const moving=Boolean(cameraGesture||driftFrame);
-  fitCanvas(stillCanvas,width,height,moving?1050:1850,moving?1.45:2.3);
+  const cap=smallOffice.matches?(moving?420:720):(moving?720:1350);
+  fitCanvas(stillCanvas,width,height,cap,moving?1:1.75);
   if(!pano2d)pano2d=stillCanvas.getContext('2d',{alpha:false});
   if(!pano2d)return false;
-  const im=activeImage,W=stillCanvas.width,H=stillCanvas.height,w=im.naturalWidth,h=im.naturalHeight;
+  const im=activeImage,W=stillCanvas.width,H=stillCanvas.height;
+  const factor=Math.min(1,2048/im.naturalWidth);
+  const w=Math.max(1,Math.round(im.naturalWidth*factor)),h=Math.max(1,Math.round(im.naturalHeight*factor));
   if(sourcePixels?.image!==im){
     const readCanvas=document.createElement('canvas');
     readCanvas.width=w;readCanvas.height=h;
     const reader=readCanvas.getContext('2d',{willReadFrequently:true});
     if(!reader)return false;
-    reader.drawImage(im,0,0);
+    reader.drawImage(im,0,0,w,h);
     const data=reader.getImageData(0,0,w,h).data;
     sourcePixels={image:im,data,rgba:new Uint32Array(data.buffer)};
     projection=null;
@@ -2515,7 +2603,7 @@ function startCameraGesture(event){
   g.pinched=g.pinched||g.points.size===2;
   g.last=gestureGeometry(g.points);
   g.at=performance.now();
-  if(event.currentTarget.setPointerCapture)event.currentTarget.setPointerCapture(event.pointerId);
+  try{event.currentTarget.setPointerCapture?.(event.pointerId);}catch(error){ /* Capture may be unavailable in an embedded browser. */ }
   document.body.classList.add('cameraDragging');
 }
 function dragCameraGesture(event){
@@ -2539,14 +2627,25 @@ function endCameraGesture(event){
   if(event.type==='pointerup'&&!g.pinched&&performance.now()-g.at<70)drift(...g.speed);else updatePhotoCamera();
 }
 for(const el of [photoStage,$('world')]){
-  el.addEventListener('pointerdown',startCameraGesture);
-  el.addEventListener('pointermove',dragCameraGesture);
-  for(const action of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(action,endCameraGesture);
+  if(window.PointerEvent){
+    el.addEventListener('pointerdown',startCameraGesture);
+  }else{
+    for(const [type,handler] of [['touchstart',startCameraGesture],['touchmove',dragCameraGesture],['touchend',endCameraGesture],['touchcancel',endCameraGesture]]){
+      el.addEventListener(type,event=>{
+        for(const touch of event.changedTouches)handler({pointerId:touch.identifier,clientX:touch.clientX,clientY:touch.clientY,currentTarget:el,type:type==='touchend'?'pointerup':type});
+        if(cameraGesture&&event.cancelable)event.preventDefault();
+      },{passive:false});
+    }
+  }
   el.addEventListener('wheel',event=>{
     if(state.phase!=='playing'||modalMode)return;
     event.preventDefault();
     stopDrift();adjustView(0,0,Math.exp(-clamp(event.deltaY,-100,100)*.006));
   },{passive:false});
+}
+if(window.PointerEvent){
+  document.addEventListener('pointermove',dragCameraGesture,{passive:true});
+  for(const action of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(action,endCameraGesture);
 }
 $('cameraLeft').onclick=()=>rotateCamera(-.34);
 $('cameraRight').onclick=()=>rotateCamera(.34);
@@ -3096,6 +3195,24 @@ if(state.phase==='playing'&&state.name){
 }else{state.phase='landing';currentView='hero';updatePhotoView('hero');}
 graphicsMode(state.live);
 window.addEventListener('resize',()=>{invalidateScene();updatePhotoCamera();});
+function fitDialogToKeyboard(){
+  const visible=window.visualViewport;
+  if(!visible)return;
+  const active=document.activeElement;
+  const editing=$('dialog').contains(active)&&active.matches('input,textarea,select');
+  const root=document.documentElement;
+  if(editing){
+    root.style.setProperty('--visible-height',`${visible.height}px`);
+    root.style.setProperty('--visible-top',`${visible.offsetTop}px`);
+    active.scrollIntoView({block:'nearest',inline:'nearest'});
+  }else{
+    root.style.removeProperty('--visible-height');
+    root.style.removeProperty('--visible-top');
+  }
+}
+window.visualViewport?.addEventListener('resize',fitDialogToKeyboard);
+$('dialog').addEventListener('focusin',fitDialogToKeyboard);
+$('dialog').addEventListener('focusout',()=>requestAnimationFrame(fitDialogToKeyboard));
 if(matchMedia('(pointer: fine)').matches)$('gestureHint').textContent='Tarik untuk melihat · Roda mouse untuk zoom';
 const warmUp=()=>roomImage('overview');
 if('requestIdleCallback' in window)requestIdleCallback(warmUp,{timeout:1800});

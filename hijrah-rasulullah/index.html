@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#153e34">
+  <meta name="description" content="Jelajahi 27 peristiwa hijrah Rasulullah saw. melalui kisah, peta, misi, dan evaluasi interaktif SKI.">
+  <title>HIJRAH — Perjalanan Dakwah Rasulullah saw.</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/cover.webp">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#utama">Ke isi utama</a>
+  <header class="site-header">
+    <div class="top shell">
+      <a class="brand" href="#beranda" aria-label="Beranda Hijrah"><img src="assets/logo.svg" width="40" height="40" alt=""><span>HIJRAH<small>Ruang Belajar SKI</small></span></a>
+      <nav aria-label="Navigasi utama" class="main-nav">
+        <a href="#beranda">Beranda</a><a href="#sejarah">Sejarah</a><a href="#peta">Peta</a><a href="#misi">Misi</a>
+      </nav>
+      <a href="#progres" class="progress-link"><span class="progress-disc" aria-hidden="true"></span><span id="header-progress">0%<small>Progres</small></span></a>
+    </div>
+  </header>
+  <main id="utama" class="shell" tabindex="-1"></main>
+  <footer class="site-footer shell"><span>HIJRAH <span class="dot">·</span> Sejarah Kebudayaan Islam</span><nav aria-label="Navigasi tambahan"><a href="#sumber">Sumber materi</a><a href="#bank">Bank soal</a></nav></footer>
+  <dialog id="panel" aria-labelledby="panel-title"><div class="dialog-inner"><div class="dialog-heading"><h2 id="panel-title"></h2><button id="close-panel" type="button" class="btn subtle" autofocus>Tutup</button></div><div id="panel-body"></div></div></dialog>
+  <noscript>Aktifkan JavaScript di browser untuk membuka materi dan memainkan misi Hijrah.</noscript>
+</body>
+</html>

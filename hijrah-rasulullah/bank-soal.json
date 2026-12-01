@@ -1,0 +1,702 @@
+[
+  {
+    "id": "H01",
+    "scene": 1,
+    "difficulty": "mudah",
+    "question": "Mengapa perdagangan penting bagi penduduk Makkah sebelum Islam?",
+    "options": [
+      "Lembahnya terbatas untuk pertanian",
+      "Sungainya membawa banyak ikan",
+      "Hutannya menghasilkan banyak kayu",
+      "Kebun kurmanya paling luas"
+    ],
+    "answerIndex": 0,
+    "explanation": "Makkah memiliki lahan pertanian terbatas. Ziarah dan kafilah membantu menggerakkan perdagangan."
+  },
+  {
+    "id": "H02",
+    "scene": 1,
+    "difficulty": "sedang",
+    "question": "Siapa yang paling rentan ketika perlindungan bergantung pada klan?",
+    "options": [
+      "Tamu yang dijamin pemuka setempat",
+      "Anggota keluarga pemimpin klan",
+      "Pendatang tanpa pelindung kuat",
+      "Pedagang besar yang dekat pemuka"
+    ],
+    "answerIndex": 2,
+    "explanation": "Orang tanpa jaringan pelindung lebih sulit menuntut perlakuan adil."
+  },
+  {
+    "id": "H03",
+    "scene": 2,
+    "difficulty": "mudah",
+    "question": "Apa yang dilakukan Khadijah setelah Rasulullah pulang dari Hira?",
+    "options": [
+      "Mendampingi beliau menemui Waraqah",
+      "Mengutus utusan menuju Yatsrib",
+      "Mencari perlindungan kepada Najasyi",
+      "Meminta Abu Bakar memimpin dakwah"
+    ],
+    "answerIndex": 0,
+    "explanation": "Khadijah menenangkan beliau dan mengajaknya menemui Waraqah bin Naufal."
+  },
+  {
+    "id": "H04",
+    "scene": 2,
+    "difficulty": "sedang",
+    "question": "Apa yang membedakan Gua Hira dari Gua Tsur?",
+    "options": [
+      "Keduanya tempat pertemuan saat haji",
+      "Hira tempat wahyu pertama, Tsur persinggahan",
+      "Keduanya digunakan sesudah hijrah",
+      "Hira persinggahan, Tsur tempat wahyu awal"
+    ],
+    "answerIndex": 1,
+    "explanation": "Wahyu pertama turun di Hira. Rasulullah dan Abu Bakar singgah di Tsur ketika hijrah."
+  },
+  {
+    "id": "H05",
+    "scene": 3,
+    "difficulty": "mudah",
+    "question": "Apa peran Rumah Al-Arqam dalam riwayat sirah?",
+    "options": [
+      "Tempat musyawarah para pemuka Quraisy",
+      "Tempat belajar dan bertemu para sahabat",
+      "Tempat perwakilan Habasyah bertemu",
+      "Tempat menerima rombongan di Quba"
+    ],
+    "answerIndex": 1,
+    "explanation": "Rumah Al-Arqam menjadi tempat pembinaan keimanan di Makkah."
+  },
+  {
+    "id": "H06",
+    "scene": 3,
+    "difficulty": "sedang",
+    "question": "Apa manfaat pendekatan dakwah dalam lingkaran kecil pada tahap awal?",
+    "options": [
+      "Membagi tugas pembangunan masjid",
+      "Membantu membina iman secara bertahap",
+      "Menetapkan Yatsrib sejak wahyu pertama",
+      "Mempercepat penyusunan piagam kota"
+    ],
+    "answerIndex": 1,
+    "explanation": "Lingkaran kecil memberi ruang bagi penerima awal untuk belajar dan menguatkan iman."
+  },
+  {
+    "id": "H07",
+    "scene": 4,
+    "difficulty": "mudah",
+    "question": "Apa yang mula-mula Rasulullah gunakan untuk menarik perhatian di Bukit Safa?",
+    "options": [
+      "Isi kesepakatan masyarakat Madinah",
+      "Contoh kebiasaan pedagang di pasar",
+      "Cerita persinggahan di Gua Tsur",
+      "Perumpamaan kabar bahaya di balik bukit"
+    ],
+    "answerIndex": 3,
+    "explanation": "Rasulullah menghubungkan kesediaan masyarakat mempercayai kabarnya dengan peringatan yang disampaikan."
+  },
+  {
+    "id": "H08",
+    "scene": 4,
+    "difficulty": "sedang",
+    "question": "Apa yang dapat dipelajari dari tanggapan Abu Lahab?",
+    "options": [
+      "Seruan di Safa hanya membahas perdagangan",
+      "Kerabat bisa menolak seruan",
+      "Seruan baru dimulai setelah Baiat Kedua",
+      "Penolakan selalu datang dari luar keluarga"
+    ],
+    "answerIndex": 1,
+    "explanation": "Abu Lahab berasal dari lingkungan keluarga dekat, namun menanggapi seruan dengan kecaman."
+  },
+  {
+    "id": "H09",
+    "scene": 5,
+    "difficulty": "sulit",
+    "question": "Manakah pernyataan yang tepat untuk laporan sejarah kelas?",
+    "options": [
+      "Penentangan Quraisy murni karena konflik luar kota",
+      "Semua warga menolak karena kepentingan perdagangan",
+      "Besaran kerugian Quraisy sudah tercatat dengan pasti",
+      "Dampak ekonomi adalah analisis, motif bisa beragam"
+    ],
+    "answerIndex": 3,
+    "explanation": "Al-Qur'an mencatat keberatan atas tauhid. Dugaan motif sosial dan ekonomi perlu dibedakan dari bukti langsung."
+  },
+  {
+    "id": "H10",
+    "scene": 5,
+    "difficulty": "sedang",
+    "question": "Mengapa seruan tauhid memicu perdebatan di Makkah?",
+    "options": [
+      "Mengusulkan pemindahan Ka'bah ke luar Makkah",
+      "Mewajibkan seluruh klan melepas nama keluarga",
+      "Meminta pedagang berdagang khusus di Habasyah",
+      "Mengajak hanya menyembah Allah"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tauhid menantang praktik menyembah banyak sesembahan yang sudah lama dijalankan."
+  },
+  {
+    "id": "H11",
+    "scene": 6,
+    "difficulty": "mudah",
+    "question": "Apa bantuan Abu Bakar untuk Bilal dalam sirah?",
+    "options": [
+      "Memerdekakannya dari perbudakan",
+      "Menunjuknya sebagai utusan raja",
+      "Mengajaknya menjadi pemandu rombongan",
+      "Memintanya memimpin pertemuan Safa"
+    ],
+    "answerIndex": 0,
+    "explanation": "Abu Bakar menggunakan hartanya untuk memerdekakan Bilal."
+  },
+  {
+    "id": "H12",
+    "scene": 6,
+    "difficulty": "sedang",
+    "question": "Tindakan apa yang paling sejalan dengan hikmah saat seorang teman dirundung?",
+    "options": [
+      "Meminta korban menghadapi pelaku sendiri",
+      "Membagikan ceritanya ke semua kelompok",
+      "Mendampingi dan mencari bantuan",
+      "Menghindari percakapan dengan korban"
+    ],
+    "answerIndex": 2,
+    "explanation": "Bantuan yang aman mencakup mendampingi korban dan melibatkan guru atau orang dewasa tepercaya."
+  },
+  {
+    "id": "H13",
+    "scene": 7,
+    "difficulty": "mudah",
+    "question": "Mengapa Habasyah dipilih sebagai tujuan hijrah sebagian sahabat?",
+    "options": [
+      "Rajanya dikenal adil dan melindungi",
+      "Letaknya paling dekat dengan Bukit Safa",
+      "Tempat itu sudah menjadi pusat Ansar",
+      "Penduduknya sudah mengikuti Baiat Kedua"
+    ],
+    "answerIndex": 0,
+    "explanation": "Habasyah dipilih karena Najasyi dikenal sebagai penguasa yang adil."
+  },
+  {
+    "id": "H14",
+    "scene": 7,
+    "difficulty": "sulit",
+    "question": "Apa perbedaan penting hijrah Habasyah dan hijrah Madinah?",
+    "options": [
+      "Keduanya berakhir ketika pemboikotan dimulai",
+      "Habasyah bertujuan berdagang, Madinah bertujuan berlindung",
+      "Keduanya dilakukan ketika Rasulullah belum berdakwah",
+      "Habasyah memberi suaka, Madinah menjadi pusat dakwah"
+    ],
+    "answerIndex": 3,
+    "explanation": "Sebagian sahabat mencari suaka di Habasyah. Di Madinah Rasulullah sendiri berhijrah dan membangun pusat pembinaan."
+  },
+  {
+    "id": "H15",
+    "scene": 7,
+    "difficulty": "sedang",
+    "question": "Apa yang dilakukan Ja'far di hadapan Najasyi menurut sirah?",
+    "options": [
+      "Menguraikan isi Perjanjian Madinah",
+      "Mengusulkan rute hijrah melalui Gua Tsur",
+      "Menjelaskan Islam dan membaca Surah Maryam",
+      "Menyampaikan laporan tentang dakwah Mush'ab"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ja'far menjelaskan perubahan yang dibawa Islam dan membacakan ayat tentang Maryam dan Nabi Isa."
+  },
+  {
+    "id": "H16",
+    "scene": 8,
+    "difficulty": "sedang",
+    "question": "Mengapa boikot berdampak pada warga dengan keyakinan berbeda?",
+    "options": [
+      "Perdagangan dilarang di seluruh Jazirah Arab",
+      "Boikot menyasar keluarga pelindung",
+      "Warga dipaksa pindah ke Yatsrib sekaligus",
+      "Larangan hanya diterapkan pada peziarah asing"
+    ],
+    "answerIndex": 1,
+    "explanation": "Boikot membatasi hubungan dengan Bani Hasyim dan Bani Muthalib, termasuk kerabat yang memiliki keyakinan berbeda."
+  },
+  {
+    "id": "H17",
+    "scene": 8,
+    "difficulty": "sedang",
+    "question": "Apa pengaruh berakhirnya boikot pada dakwah di Makkah?",
+    "options": [
+      "Dakwah langsung berpindah ke Masjid Quba",
+      "Boikot berakhir, penolakan berlanjut",
+      "Kaum muslimin langsung diusir dari Makkah",
+      "Semua pertentangan terhadap tauhid selesai"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pembatalan boikot membantu keluarga yang terdampak. Penolakan terhadap Islam masih terjadi."
+  },
+  {
+    "id": "H18",
+    "scene": 9,
+    "difficulty": "mudah",
+    "question": "Apa bentuk dukungan utama Abu Thalib bagi Rasulullah?",
+    "options": [
+      "Mengantar para pengungsi ke Habasyah",
+      "Mengawal rombongan menuju Gua Tsur",
+      "Mengatur pendidikan awal di Yatsrib",
+      "Melindungi melalui kedudukan keluarga"
+    ],
+    "answerIndex": 3,
+    "explanation": "Kedudukan Abu Thalib sebagai tokoh keluarga memberi perlindungan sosial di Makkah."
+  },
+  {
+    "id": "H19",
+    "scene": 9,
+    "difficulty": "sedang",
+    "question": "Mengapa Tahun Kesedihan terkait dengan upaya dakwah ke Thaif?",
+    "options": [
+      "Baiat Aqabah kedua baru saja dilaksanakan",
+      "Perdagangan Makkah sudah berhenti seluruhnya",
+      "Berkurangnya perlindungan di Makkah",
+      "Piagam Madinah sudah mulai diterapkan"
+    ],
+    "answerIndex": 2,
+    "explanation": "Wafatnya dua tokoh pendukung, terutama hilangnya perlindungan Abu Thalib, memperberat keadaan."
+  },
+  {
+    "id": "H20",
+    "scene": 10,
+    "difficulty": "sedang",
+    "question": "Bagaimana tanggapan Rasulullah atas tawaran Malaikat Gunung?",
+    "options": [
+      "Meminta seluruh penduduk segera mengungsi",
+      "Menunda jawaban hingga perjalanan ke Quba",
+      "Berharap generasi berikutnya menyembah Allah",
+      "Mengajak pemuka Thaif bergabung dalam kafilah"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dalam hadis Aisyah, Rasulullah berharap akan lahir keturunan yang beribadah hanya kepada Allah."
+  },
+  {
+    "id": "H21",
+    "scene": 11,
+    "difficulty": "mudah",
+    "question": "Dari kelompok mana enam orang Yatsrib yang pertama bertemu Rasulullah menurut sirah?",
+    "options": [
+      "Bani Muthalib",
+      "Bani Hasyim",
+      "Khazraj",
+      "Tsaqif"
+    ],
+    "answerIndex": 2,
+    "explanation": "Riwayat sirah yang masyhur menyebut enam orang dari Khazraj."
+  },
+  {
+    "id": "H22",
+    "scene": 11,
+    "difficulty": "sedang",
+    "question": "Mengapa kondisi Yatsrib membantu membuka peluang hubungan baru?",
+    "options": [
+      "Perdagangan Yatsrib sepenuhnya bergantung pada Makkah",
+      "Semua warga telah ikut hijrah ke Habasyah",
+      "Seluruh warga sudah menyetujui Piagam Madinah",
+      "Konflik membuat warga terbuka pada perubahan"
+    ],
+    "answerIndex": 3,
+    "explanation": "Konflik dan Perang Buats menjadi bagian dari latar yang membantu menjelaskan kesiapan sebagian warga."
+  },
+  {
+    "id": "H23",
+    "scene": 12,
+    "difficulty": "mudah",
+    "question": "Apa pokok isi Baiat Aqabah pertama?",
+    "options": [
+      "Susunan penjaga rombongan hijrah",
+      "Pembagian lahan dan pasar di Madinah",
+      "Komitmen iman dan perilaku baik",
+      "Jadwal membangun masjid baru"
+    ],
+    "answerIndex": 2,
+    "explanation": "Riwayat Ubadah memuat komitmen tauhid dan menjauhi berbagai perbuatan tercela."
+  },
+  {
+    "id": "H24",
+    "scene": 12,
+    "difficulty": "sedang",
+    "question": "Apa yang terjadi setelah Baiat Aqabah pertama?",
+    "options": [
+      "Suraqah menghentikan pengejarannya",
+      "Mush'ab diutus mengajar di Yatsrib",
+      "Rasulullah mendirikan masjid di Quba",
+      "Abu Bakar berangkat langsung ke Gua Tsur"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pengutusan Mush'ab membantu warga memahami Al-Qur'an dan ajaran Islam."
+  },
+  {
+    "id": "H25",
+    "scene": 13,
+    "difficulty": "mudah",
+    "question": "Siapa yang mendampingi usaha dakwah Mush'ab di Yatsrib?",
+    "options": [
+      "As'ad bin Zurarah",
+      "Abdullah bin Abu Bakar",
+      "Sa'ad bin Rabi'",
+      "Amir bin Fuhairah"
+    ],
+    "answerIndex": 0,
+    "explanation": "As'ad bin Zurarah membantu usaha Mush'ab bertemu dan membina warga."
+  },
+  {
+    "id": "H26",
+    "scene": 13,
+    "difficulty": "sedang",
+    "question": "Apa dampak pembinaan Mush'ab bagi persiapan hijrah?",
+    "options": [
+      "Warga Makkah menyelesaikan boikot karena perintahnya",
+      "Dukungan warga bertumbuh sebelum kedatangan",
+      "Najasyi menyerahkan pengungsi kepada Quraisy",
+      "Rute pesisir ditetapkan dalam Piagam Madinah"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pengajaran membantu perkembangan Islam di Yatsrib dan memperluas dukungan sosial sebelum hijrah."
+  },
+  {
+    "id": "H27",
+    "scene": 14,
+    "difficulty": "mudah",
+    "question": "Berapa peserta Baiat Aqabah kedua menurut riwayat sirah yang masyhur?",
+    "options": [
+      "12 laki-laki dan 2 perempuan",
+      "73 laki-laki dan 12 perempuan",
+      "73 laki-laki dan 2 perempuan",
+      "70 laki-laki dan 6 perempuan"
+    ],
+    "answerIndex": 2,
+    "explanation": "Riwayat sirah yang masyhur menyebut 73 laki-laki serta Nusaibah binti Ka'b dan Asma binti Amr."
+  },
+  {
+    "id": "H28",
+    "scene": 14,
+    "difficulty": "sulit",
+    "question": "Apa peran Baiat Aqabah kedua dalam keputusan hijrah?",
+    "options": [
+      "Ketentuan dagang bagi warga yang hijrah",
+      "Janji perlindungan di tempat tujuan",
+      "Pengganti persiapan bekal dan perjalanan",
+      "Perintah yang menentukan keberangkatan Rasulullah"
+    ],
+    "answerIndex": 1,
+    "explanation": "Baiat membuka perlindungan di Yatsrib. Dasar keberangkatan Rasulullah tetap izin Allah."
+  },
+  {
+    "id": "H29",
+    "scene": 15,
+    "difficulty": "sedang",
+    "question": "Mengapa Rasulullah belum langsung berangkat bersama sahabat yang hijrah lebih dulu?",
+    "options": [
+      "Beliau menunggu izin Allah untuk berangkat",
+      "Beliau menunggu Najasyi mencapai Makkah",
+      "Beliau menunggu pembatalan Baiat Aqabah",
+      "Beliau menanti selesainya Masjid Nabawi"
+    ],
+    "answerIndex": 0,
+    "explanation": "Dalam hadis hijrah, beliau meminta Abu Bakar menunggu karena berharap mendapat izin."
+  },
+  {
+    "id": "H30",
+    "scene": 15,
+    "difficulty": "sulit",
+    "question": "Apa cara tepat mengaitkan Surah An-Nahl ayat 41–42 dengan pelajaran ini?",
+    "options": [
+      "Memahami hijrah dan tawakal",
+      "Menganggap ayat menyebut nama Madinah",
+      "Memastikan ayat turun saat unta menjemput",
+      "Menetapkan tanggal keberangkatan setiap sahabat"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ayat terkait hijrah, sabar, dan tawakal. Hubungan tema tidak memastikan turunnya pada satu adegan tertentu."
+  },
+  {
+    "id": "H31",
+    "scene": 16,
+    "difficulty": "mudah",
+    "question": "Apa bentuk ancaman yang disebut dalam Surah Al-Anfal ayat 30?",
+    "options": [
+      "Menahan, membunuh, atau mengusir Rasulullah",
+      "Memutus persaudaraan, melarang belajar, dan menutup pasar",
+      "Membatasi pasar, haji, dan pertanian",
+      "Mengejar kafilah, menutup gua, dan merampas unta"
+    ],
+    "answerIndex": 0,
+    "explanation": "Ayat menyebut tiga ancaman tersebut dan menegaskan bahwa Allah menggagalkan makar."
+  },
+  {
+    "id": "H32",
+    "scene": 16,
+    "difficulty": "sulit",
+    "question": "Bagaimana sumber menjelaskan hubungan Darun Nadwah dengan ayat 30?",
+    "options": [
+      "Sirah menyebut tempat, ayat menyebut ancaman",
+      "Ayat menguraikan rute, sirah menguraikan tafsir",
+      "Ayat menyebut tempat, sirah menyebut nomor ayat",
+      "Sirah menentukan tanggal turun ayat secara pasti"
+    ],
+    "answerIndex": 0,
+    "explanation": "Darun Nadwah muncul dalam riwayat sirah. Al-Anfal ayat 30 menyebut bentuk makar tanpa menamai tempat."
+  },
+  {
+    "id": "H33",
+    "scene": 17,
+    "difficulty": "sedang",
+    "question": "Apa petunjuk tentang tempat hijrah yang disebut dalam hadis?",
+    "options": [
+      "Sebuah kota lembah tanpa pohon kurma",
+      "Bukit dengan kebun anggur di sekelilingnya",
+      "Sebuah pulau dengan pelabuhan di sekitarnya",
+      "Wilayah kurma di antara dua daerah batu hitam"
+    ],
+    "answerIndex": 3,
+    "explanation": "Riwayat hijrah menggambarkan tempat dengan pohon kurma di antara dua hamparan batu hitam."
+  },
+  {
+    "id": "H34",
+    "scene": 17,
+    "difficulty": "sulit",
+    "question": "Manakah contoh ikhtiar yang dilakukan sambil menunggu izin berangkat?",
+    "options": [
+      "Memulai pembangunan masjid di Quba",
+      "Menetapkan teks Piagam Madinah",
+      "Mengirim Suraqah menuntun rombongan",
+      "Menyiapkan dua unta untuk perjalanan"
+    ],
+    "answerIndex": 3,
+    "explanation": "Abu Bakar telah menyiapkan unta ketika waktu keberangkatan masih dinantikan."
+  },
+  {
+    "id": "H35",
+    "scene": 18,
+    "difficulty": "mudah",
+    "question": "Apa kontribusi Asma binti Abu Bakar yang dicatat dalam hadis hijrah?",
+    "options": [
+      "Menjadi penunjuk jalan ke Madinah",
+      "Menggembalakan kambing di dekat gua",
+      "Menyampaikan kabar setiap malam",
+      "Menyiapkan dan mengikat bekal"
+    ],
+    "answerIndex": 3,
+    "explanation": "Asma memotong ikat pinggangnya untuk membantu mengikat bekal."
+  },
+  {
+    "id": "H36",
+    "scene": 18,
+    "difficulty": "sulit",
+    "question": "Mana pasangan tokoh dan kekuatan sumber yang tepat?",
+    "options": [
+      "Asma menyiapkan bekal dalam hadis, Ali menjaga titipan dalam sirah",
+      "Keduanya menjaga titipan warga menurut hadis yang diriwayatkan Aisyah",
+      "Ali mengikat bekal dalam hadis, Asma menjaga titipan dalam sirah",
+      "Keduanya menjadi pemandu yang disebut Al-Qur'an"
+    ],
+    "answerIndex": 0,
+    "explanation": "Peran Asma hadir di Sahih Al-Bukhari 3905. Rincian pengembalian titipan oleh Ali berasal dari sirah."
+  },
+  {
+    "id": "H37",
+    "scene": 19,
+    "difficulty": "mudah",
+    "question": "Berapa malam Rasulullah dan Abu Bakar singgah di Gua Tsur menurut hadis Aisyah?",
+    "options": [
+      "Empat malam",
+      "Dua malam",
+      "Tiga malam",
+      "Satu malam"
+    ],
+    "answerIndex": 2,
+    "explanation": "Sahih Al-Bukhari 3905 menyebut tiga malam di Gua Tsur."
+  },
+  {
+    "id": "H38",
+    "scene": 19,
+    "difficulty": "sulit",
+    "question": "Bagaimana kisah laba-laba dan merpati sebaiknya dipelajari?",
+    "options": [
+      "Sebagai rincian langsung dari At-Taubah ayat 40",
+      "Sebagai petunjuk rute yang pasti dalam peta",
+      "Sebagai riwayat yang diperselisihkan",
+      "Sebagai bagian inti dari hadis Aisyah nomor 3905"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ayat dan hadis sahih yang ditampilkan menerangkan pertolongan Allah tanpa menetapkan rincian laba-laba dan merpati tersebut."
+  },
+  {
+    "id": "H39",
+    "scene": 20,
+    "difficulty": "sedang",
+    "question": "Apa yang dilakukan Suraqah setelah kesulitan dalam pengejaran?",
+    "options": [
+      "Meminta jaminan lalu berhenti mengejar",
+      "Memanggil kembali Najasyi dari pantai",
+      "Membawa rombongan ke Darun Nadwah",
+      "Mengantar kabar kepada warga Quba"
+    ],
+    "answerIndex": 0,
+    "explanation": "Riwayat Al-Bukhari menyebut ia meminta jaminan keamanan setelah mengalami kesulitan."
+  },
+  {
+    "id": "H40",
+    "scene": 20,
+    "difficulty": "sulit",
+    "question": "Mengapa garis pada peta rute ditampilkan putus-putus?",
+    "options": [
+      "Perjalanan hijrah tidak tertulis dalam hadis",
+      "Rincian jalur hanya diperkirakan",
+      "Semua lokasi bersejarah tidak dapat dikenali",
+      "Rombongan hanya berjalan pada malam hari"
+    ],
+    "answerIndex": 1,
+    "explanation": "Titik penting dikenal dari sumber. Peta belajar memberi perkiraan hubungan letak dan arah."
+  },
+  {
+    "id": "H41",
+    "scene": 21,
+    "difficulty": "mudah",
+    "question": "Peristiwa apa yang terjadi ketika Rasulullah singgah di Quba?",
+    "options": [
+      "Wahyu pertama di Gua Hira",
+      "Pendirian Masjid Quba",
+      "Pembacaan Piagam Madinah",
+      "Pertemuan dengan Raja Najasyi"
+    ],
+    "answerIndex": 1,
+    "explanation": "Hadis hijrah menyebut singgah di lingkungan Bani Amr bin Auf dan mendirikan masjid."
+  },
+  {
+    "id": "H42",
+    "scene": 21,
+    "difficulty": "sulit",
+    "question": "Apa cara paling teliti menjelaskan Surah At-Taubah ayat 108?",
+    "options": [
+      "Ayat menuliskan nama Quba dan lama singgah Rasulullah",
+      "Ayat hanya membicarakan bangunan berukuran besar",
+      "Hadis sahih hanya menghubungkan ayat dengan Gua Tsur",
+      "Tafsir membahas Quba, hadis sahih juga menyebut Nabawi"
+    ],
+    "answerIndex": 3,
+    "explanation": "Konteks tafsir dan hadis Abu Said memberi dua keterangan yang perlu dibaca bersama."
+  },
+  {
+    "id": "H43",
+    "scene": 22,
+    "difficulty": "mudah",
+    "question": "Siapa yang disebut Ansar dalam sejarah hijrah?",
+    "options": [
+      "Pemandu yang mengantar rombongan menuju Quba",
+      "Muslim Makkah yang berlindung ke Habasyah",
+      "Muslim Madinah yang menolong kaum pendatang",
+      "Pemuka Quraisy yang mengurus perjalanan dagang"
+    ],
+    "answerIndex": 2,
+    "explanation": "Ansar menolong kaum muslimin yang berhijrah."
+  },
+  {
+    "id": "H44",
+    "scene": 22,
+    "difficulty": "sedang",
+    "question": "Bagaimana syair populer penyambutan sebaiknya disampaikan?",
+    "options": [
+      "Sebagai bagian terdokumentasi dari Piagam Madinah",
+      "Sebagai bukti waktu pasti keberangkatan dari Makkah",
+      "Sebagai kutipan yang pasti ada di hadis kedatangan",
+      "Sebagai riwayat yang masih diperdebatkan"
+    ],
+    "answerIndex": 3,
+    "explanation": "Kegembiraan saat kedatangan didukung hadis. Penetapan syair tertentu pada saat itu diperdebatkan."
+  },
+  {
+    "id": "H45",
+    "scene": 23,
+    "difficulty": "mudah",
+    "question": "Bahan mana yang sesuai untuk rekonstruksi Masjid Nabawi awal?",
+    "options": [
+      "Batang kurma dan bahan tanah setempat",
+      "Pilar baja dan genting modern",
+      "Marmer berlapis dan kubah besar",
+      "Beton cetak dan kaca bening"
+    ],
+    "answerIndex": 0,
+    "explanation": "Rekonstruksi menggunakan bahan sederhana yang tersedia di Madinah pada masa itu."
+  },
+  {
+    "id": "H46",
+    "scene": 23,
+    "difficulty": "sedang",
+    "question": "Apa pengaruh Masjid Nabawi terhadap dakwah di Madinah?",
+    "options": [
+      "Menjadi tempat tinggal semua pendatang",
+      "Menyediakan ruang ibadah dan pendidikan bersama",
+      "Menggantikan seluruh kegiatan pasar warga",
+      "Memindahkan tanggung jawab ke luar Madinah"
+    ],
+    "answerIndex": 1,
+    "explanation": "Masjid memungkinkan ibadah, pengajaran, dan pembinaan masyarakat berlangsung teratur."
+  },
+  {
+    "id": "H47",
+    "scene": 24,
+    "difficulty": "sedang",
+    "question": "Bagaimana Abdurrahman bin Auf menanggapi bantuan Sa'ad bin Rabi'?",
+    "options": [
+      "Ia meminta dikirim sebagai utusan ke Makkah",
+      "Ia meminta memimpin seluruh pasar",
+      "Ia meminta kembali ke Habasyah bersama Sa'ad",
+      "Ia berterima kasih dan bertanya letak pasar"
+    ],
+    "answerIndex": 3,
+    "explanation": "Hadis ini mengajarkan solidaritas dan kemandirian melalui kesempatan bekerja."
+  },
+  {
+    "id": "H48",
+    "scene": 25,
+    "difficulty": "sulit",
+    "question": "Pernyataan mana yang paling tepat tentang Piagam Madinah?",
+    "options": [
+      "Menetapkan satu agama untuk semua kelompok yang tinggal di Madinah",
+      "Muncul hanya untuk mengatur harga di pasar",
+      "Tanggung jawab bersama dan tahapan yang diperdebatkan",
+      "Mengatur ibadah pribadi seluruh warga secara seragam"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dokumen memuat kesepakatan antarkelompok. Sejarawan membahas bentuk serta tahap penyusunannya."
+  },
+  {
+    "id": "H49",
+    "scene": 26,
+    "difficulty": "sedang",
+    "question": "Perubahan apa yang membantu dakwah berkembang di Madinah?",
+    "options": [
+      "Pembinaan didukung masjid, persaudaraan, dan kesepakatan",
+      "Dakwah dibatasi pada hubungan keluarga saja",
+      "Penduduk meninggalkan pasar dan kebun",
+      "Ibadah berpindah seluruhnya ke rumah pribadi"
+    ],
+    "answerIndex": 0,
+    "explanation": "Lembaga dan kebiasaan bersama membuat pembinaan lebih teratur dan meluas."
+  },
+  {
+    "id": "H50",
+    "scene": 27,
+    "difficulty": "sulit",
+    "question": "Manakah ringkasan hubungan empat alasan hijrah yang tepat?",
+    "options": [
+      "Tekanan menentukan izin, baiat menggantikan tujuan dakwah",
+      "Izin mendasari hijrah, tekanan mendesak, baiat mendukung, dakwah meluas",
+      "Baiat memberi izin berangkat, tekanan Quraisy baru muncul setelah masjid dibangun",
+      "Tujuan dakwah menggantikan perlindungan dan semua persiapan"
+    ],
+    "answerIndex": 1,
+    "explanation": "Keempat alasan memiliki peran berbeda dan saling berkaitan dalam satu rangkaian sejarah."
+  }
+]

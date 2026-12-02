@@ -1,0 +1,786 @@
+[
+  {
+    "id": "BA-01",
+    "level": 1,
+    "room": 1,
+    "question": "Lampu mati di ruang sakelar mewakili digit apa?",
+    "options": [
+      "1",
+      "2",
+      "10",
+      "0"
+    ],
+    "answerIndex": 3,
+    "explanation": "Mati berarti nol dan hidup berarti satu."
+  },
+  {
+    "id": "BA-02",
+    "level": 1,
+    "room": 1,
+    "question": "Lampu kiri mati, tengah hidup, kanan mati. Apa kodenya?",
+    "options": [
+      "110",
+      "001",
+      "010",
+      "101"
+    ],
+    "answerIndex": 2,
+    "explanation": "Baca keadaan dari kiri ke kanan."
+  },
+  {
+    "id": "BA-03",
+    "level": 1,
+    "room": 1,
+    "question": "Apa yang disebut satu bit?",
+    "options": [
+      "Satu karakter pada layar",
+      "Satu digit 0 atau 1",
+      "Dua digit berurutan",
+      "Satu kelompok 8 digit"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bit adalah satu digit biner."
+  },
+  {
+    "id": "BA-04",
+    "level": 1,
+    "room": 1,
+    "question": "Manakah yang bisa menjadi satu digit biner?",
+    "options": [
+      "1",
+      "2",
+      "8",
+      "9"
+    ],
+    "answerIndex": 0,
+    "explanation": "Biner memakai dua simbol, nol dan satu."
+  },
+  {
+    "id": "BA-05",
+    "level": 1,
+    "room": 2,
+    "question": "Komponen mana yang dapat berfungsi seperti sakelar elektronik?",
+    "options": [
+      "Speaker",
+      "Konektor",
+      "Kipas",
+      "Transistor"
+    ],
+    "answerIndex": 3,
+    "explanation": "Transistor dapat mengendalikan sinyal elektronik."
+  },
+  {
+    "id": "BA-06",
+    "level": 1,
+    "room": 2,
+    "question": "Kenapa rangkaian membedakan tingkat sinyal rendah dan tinggi?",
+    "options": [
+      "Agar tiap angka dikirim berurutan",
+      "Agar pola memiliki banyak digit",
+      "Agar dua keadaan mudah dibedakan",
+      "Agar setiap bit memuat delapan angka"
+    ],
+    "answerIndex": 2,
+    "explanation": "Jarak antara level membantu saat terjadi gangguan kecil."
+  },
+  {
+    "id": "BA-07",
+    "level": 1,
+    "room": 2,
+    "question": "Jika tingkat tinggi berarti satu, tingkat mana yang berarti nol di simulasi?",
+    "options": [
+      "Tidak ada",
+      "Rendah",
+      "Tinggi",
+      "Keduanya"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dalam simulasi ini, rendah berarti nol."
+  },
+  {
+    "id": "BA-08",
+    "level": 1,
+    "room": 3,
+    "question": "Berapa banyak simbol digit dalam basis 2?",
+    "options": [
+      "2",
+      "1",
+      "4",
+      "10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Simbolnya adalah 0 dan 1."
+  },
+  {
+    "id": "BA-09",
+    "level": 1,
+    "room": 3,
+    "question": "Bilangan desimal memakai digit yang mana?",
+    "options": [
+      "1 sampai 10",
+      "0 sampai 10",
+      "1 sampai 9",
+      "0 sampai 9"
+    ],
+    "answerIndex": 3,
+    "explanation": "Desimal punya sepuluh digit dari nol hingga sembilan."
+  },
+  {
+    "id": "BA-10",
+    "level": 1,
+    "room": 3,
+    "question": "Berapa nilai desimal dari 10₂?",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "10"
+    ],
+    "answerIndex": 2,
+    "explanation": "Posisi kiri bernilai dua."
+  },
+  {
+    "id": "BA-11",
+    "level": 2,
+    "room": 4,
+    "question": "Berapa nilai tempat paling kanan pada bilangan biner?",
+    "options": [
+      "10",
+      "1",
+      "0",
+      "2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nilai tempat paling kanan adalah dua pangkat nol."
+  },
+  {
+    "id": "BA-12",
+    "level": 2,
+    "room": 4,
+    "question": "Saat bergeser satu tempat ke kiri, apa yang terjadi dengan bobotnya?",
+    "options": [
+      "Dikali 2",
+      "Ditambah 2",
+      "Dibagi 2",
+      "Dikali 10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Setiap langkah ke kiri menggandakan bobot."
+  },
+  {
+    "id": "BA-13",
+    "level": 2,
+    "room": 4,
+    "question": "Berapa nilai 2⁰?",
+    "options": [
+      "0",
+      "2",
+      "4",
+      "1"
+    ],
+    "answerIndex": 3,
+    "explanation": "Mundur dari dua pangkat satu berarti dua dibagi dua."
+  },
+  {
+    "id": "BA-14",
+    "level": 2,
+    "room": 4,
+    "question": "Apa urutan bobot empat bit dari kiri?",
+    "options": [
+      "16, 8, 4, 2",
+      "8, 6, 4, 2",
+      "8, 4, 2, 1",
+      "1, 2, 4, 8"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tempat satuan ada di kanan."
+  },
+  {
+    "id": "BA-15",
+    "level": 2,
+    "room": 4,
+    "question": "Pada 0100₂, peti mana yang terbuka?",
+    "options": [
+      "Peti 1",
+      "Peti 4",
+      "Peti 8",
+      "Peti 2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Baca posisi sebagai delapan, empat, dua, satu."
+  },
+  {
+    "id": "BA-16",
+    "level": 2,
+    "room": 5,
+    "question": "Apakah 0011₂ dan 11₂ bernilai sama?",
+    "options": [
+      "Ya, keduanya 3",
+      "Ya, keduanya 2",
+      "Tidak, 0011₂ bernilai 11",
+      "Tidak, 11₂ bernilai 2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nol di depan tidak mengubah jumlah bobot aktif."
+  },
+  {
+    "id": "BA-17",
+    "level": 2,
+    "room": 5,
+    "question": "Bobot mana yang dijumlahkan untuk 1010₂?",
+    "options": [
+      "4 + 1",
+      "8 + 4",
+      "2 + 1",
+      "8 + 2"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bit satu menempati bobot 8 dan 2."
+  },
+  {
+    "id": "BA-18",
+    "level": 2,
+    "room": 5,
+    "question": "Apa alasan 1100₂ bernilai 12?",
+    "options": [
+      "Dua digit 1 dikali empat",
+      "Digit 1 dihitung dua kali",
+      "Bobot 8 dan 4 aktif",
+      "Bobot 8 dan 2 aktif"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dua posisi pertama berbobot delapan dan empat."
+  },
+  {
+    "id": "BA-19",
+    "level": 2,
+    "room": 5,
+    "question": "Pada 0000₂, berapa koin yang terkumpul?",
+    "options": [
+      "15",
+      "0",
+      "1",
+      "4"
+    ],
+    "answerIndex": 1,
+    "explanation": "Semua peti masih tertutup."
+  },
+  {
+    "id": "BA-20",
+    "level": 2,
+    "room": 6,
+    "question": "Untuk mencapai tepat 9 koin, pilih peti mana?",
+    "options": [
+      "8 dan 1",
+      "8 dan 2",
+      "4 dan 2",
+      "4 dan 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sesudah memilih delapan, kamu masih perlu satu."
+  },
+  {
+    "id": "BA-21",
+    "level": 2,
+    "room": 6,
+    "question": "Pecahan 8, 4, 2, 1 tersedia satu lembar. Apa kode pembayaran 6?",
+    "options": [
+      "0101",
+      "0011",
+      "1010",
+      "0110"
+    ],
+    "answerIndex": 3,
+    "explanation": "Enam dapat dibayar dengan empat dan dua."
+  },
+  {
+    "id": "BA-22",
+    "level": 2,
+    "room": 6,
+    "question": "Kapan pecahan 4 dilewati?",
+    "options": [
+      "Saat sisa lebih dari 4",
+      "Saat pecahan 8 dipakai",
+      "Saat sisa kurang dari 4",
+      "Saat sisa tepat 4"
+    ],
+    "answerIndex": 2,
+    "explanation": "Pilih pecahan jika nilainya masih muat dalam sisa."
+  },
+  {
+    "id": "BA-23",
+    "level": 2,
+    "room": 6,
+    "question": "Setelah mengambil 8 dari 13, pecahan terbesar yang muat berapa?",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sisa pembayaran lima."
+  },
+  {
+    "id": "BA-24",
+    "level": 3,
+    "room": 6,
+    "question": "Jika sisa tepat 16, mengapa pecahan 16 diperlukan?",
+    "options": [
+      "Pecahan lebih kecil hanya berjumlah 15",
+      "Pecahan lebih kecil tepat berjumlah 16",
+      "Pecahan terkecil berbobot nol",
+      "Pecahan 16 selalu dilewati"
+    ],
+    "answerIndex": 0,
+    "explanation": "Delapan tambah empat tambah dua tambah satu berjumlah lima belas."
+  },
+  {
+    "id": "BA-25",
+    "level": 3,
+    "room": 5,
+    "question": "Pada 100100₂, bobot apa yang aktif?",
+    "options": [
+      "16 dan 4",
+      "32 dan 2",
+      "16 dan 8",
+      "32 dan 4"
+    ],
+    "answerIndex": 3,
+    "explanation": "Enam bobotnya adalah 32, 16, 8, 4, 2, dan 1."
+  },
+  {
+    "id": "BA-26",
+    "level": 3,
+    "room": 5,
+    "question": "Berapa nilai 010101₂ dalam desimal?",
+    "options": [
+      "19",
+      "18",
+      "21",
+      "42"
+    ],
+    "answerIndex": 2,
+    "explanation": "Jumlahkan enam belas, empat, dan satu."
+  },
+  {
+    "id": "BA-27",
+    "level": 3,
+    "room": 6,
+    "question": "Apa kode enam bit untuk desimal 32?",
+    "options": [
+      "101000",
+      "100000",
+      "010000",
+      "000001"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pilih bobot paling kiri pada enam bit."
+  },
+  {
+    "id": "BA-28",
+    "level": 3,
+    "room": 6,
+    "question": "Kode enam bit mana yang bernilai 33?",
+    "options": [
+      "100001",
+      "100010",
+      "010001",
+      "110000"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tiga puluh tiga adalah tiga puluh dua tambah satu."
+  },
+  {
+    "id": "BA-29",
+    "level": 3,
+    "room": 8,
+    "question": "Apa angka yang muncul sesudah 0011₂?",
+    "options": [
+      "0010",
+      "0110",
+      "1000",
+      "0100"
+    ],
+    "answerIndex": 3,
+    "explanation": "Dua roda kanan kembali ke nol dan membawa satu ke posisi empat."
+  },
+  {
+    "id": "BA-30",
+    "level": 3,
+    "room": 8,
+    "question": "Apa yang terjadi saat satu roda biner bernilai 1 ditambah 1?",
+    "options": [
+      "Menjadi 2, bawa 0",
+      "Kembali ke 0, bawa 0",
+      "Kembali ke 0, bawa 1",
+      "Tetap 1, bawa 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dalam biner, satu tambah satu menghasilkan 10."
+  },
+  {
+    "id": "BA-31",
+    "level": 3,
+    "room": 9,
+    "question": "Berapa bit ada dalam satu byte?",
+    "options": [
+      "16",
+      "8",
+      "4",
+      "7"
+    ],
+    "answerIndex": 1,
+    "explanation": "Satu byte adalah delapan bit."
+  },
+  {
+    "id": "BA-32",
+    "level": 3,
+    "room": 9,
+    "question": "Berapa banyak kombinasi tiga bit?",
+    "options": [
+      "8",
+      "3",
+      "6",
+      "7"
+    ],
+    "answerIndex": 0,
+    "explanation": "Setiap posisi memiliki dua pilihan."
+  },
+  {
+    "id": "BA-33",
+    "level": 3,
+    "room": 9,
+    "question": "Berapa nilai maksimum tanpa tanda untuk empat bit?",
+    "options": [
+      "16",
+      "8",
+      "4",
+      "15"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bobot 8, 4, 2, dan 1 dijumlahkan."
+  },
+  {
+    "id": "BA-34",
+    "level": 3,
+    "room": 9,
+    "question": "Apa dampak menambah satu bit pada jumlah kombinasi?",
+    "options": [
+      "Bertambah dua",
+      "Berkurang setengah",
+      "Menjadi dua kali lipat",
+      "Bertambah satu"
+    ],
+    "answerIndex": 2,
+    "explanation": "Setiap pola lama dapat diperpanjang dengan nol atau satu."
+  },
+  {
+    "id": "BA-35",
+    "level": 4,
+    "room": 7,
+    "question": "Tiga belas permen menghasilkan apa saat dikumpulkan berpasangan?",
+    "options": [
+      "5 pasangan, sisa 3",
+      "6 pasangan, sisa 1",
+      "7 pasangan, sisa 0",
+      "6 pasangan, sisa 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Enam pasangan memakai dua belas permen."
+  },
+  {
+    "id": "BA-36",
+    "level": 4,
+    "room": 7,
+    "question": "Pada 12 ÷ 2 = 6 sisa 0, masukan tahap berikutnya berapa?",
+    "options": [
+      "6",
+      "0",
+      "12",
+      "2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hasil bagi lanjut ke tahap berikutnya."
+  },
+  {
+    "id": "BA-37",
+    "level": 4,
+    "room": 7,
+    "question": "Posisi apa yang ditentukan sisa pembagian pertama?",
+    "options": [
+      "Paling kiri",
+      "Delapan",
+      "Dua",
+      "Satuan"
+    ],
+    "answerIndex": 3,
+    "explanation": "Sisa pertama menyatakan apakah satuan tersisa."
+  },
+  {
+    "id": "BA-38",
+    "level": 4,
+    "room": 7,
+    "question": "Sisa dari tahap pertama sampai terakhir 0, 1, 1. Apa kode binernya?",
+    "options": [
+      "101",
+      "111",
+      "110",
+      "011"
+    ],
+    "answerIndex": 2,
+    "explanation": "Mulai menulis dari sisa tahap terakhir."
+  },
+  {
+    "id": "BA-39",
+    "level": 4,
+    "room": 7,
+    "question": "Apa kode biner paling pendek untuk desimal nol?",
+    "options": [
+      "10",
+      "0",
+      "Kosong",
+      "1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nol adalah satu digit yang sah."
+  },
+  {
+    "id": "BA-40",
+    "level": 4,
+    "room": 8,
+    "question": "Berapakah 1 + 1 dalam biner?",
+    "options": [
+      "10",
+      "11",
+      "01",
+      "00"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tulis nol dan bawa satu ke kiri."
+  },
+  {
+    "id": "BA-41",
+    "level": 4,
+    "room": 8,
+    "question": "Apa hasil 0011₂ + 0001₂?",
+    "options": [
+      "0010",
+      "0111",
+      "1000",
+      "0100"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tiga tambah satu sama dengan empat."
+  },
+  {
+    "id": "BA-42",
+    "level": 4,
+    "room": 8,
+    "question": "Hasil satu kolom 1 + 1 ditambah bawaan 1 adalah apa?",
+    "options": [
+      "Tulis 1, bawa 0",
+      "Tulis 0, bawa 0",
+      "Tulis 1, bawa 1",
+      "Tulis 0, bawa 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tiga desimal ditulis 11₂."
+  },
+  {
+    "id": "BA-43",
+    "level": 4,
+    "room": 9,
+    "question": "Berapa kombinasi yang bisa dibuat dengan delapan bit?",
+    "options": [
+      "512",
+      "256",
+      "255",
+      "128"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dua pangkat delapan berjumlah 256."
+  },
+  {
+    "id": "BA-44",
+    "level": 4,
+    "room": 9,
+    "question": "Apa rentang nilai tanpa tanda pada satu byte?",
+    "options": [
+      "0–255",
+      "1–256",
+      "0–256",
+      "1–255"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nol termasuk dalam 256 kombinasi."
+  },
+  {
+    "id": "BA-45",
+    "level": 5,
+    "room": 10,
+    "question": "Berapa nilai desimal huruf A kapital di ASCII?",
+    "options": [
+      "97",
+      "64",
+      "66",
+      "65"
+    ],
+    "answerIndex": 3,
+    "explanation": "Nilai A adalah 65 dan a adalah 97."
+  },
+  {
+    "id": "BA-46",
+    "level": 5,
+    "room": 10,
+    "question": "Apa kode delapan bit untuk A kapital?",
+    "options": [
+      "01100001",
+      "00110001",
+      "01000001",
+      "01000010"
+    ],
+    "answerIndex": 2,
+    "explanation": "Kode A adalah bobot 64 ditambah bobot 1."
+  },
+  {
+    "id": "BA-47",
+    "level": 5,
+    "room": 10,
+    "question": "Kenapa karakter ASCII standar ditulis mulai dengan 0 saat memakai delapan bit?",
+    "options": [
+      "Satu karakter membutuhkan 10 bit",
+      "Kode ASCII standar cukup dengan 7 bit",
+      "Semua byte harus mulai dari 0",
+      "Seluruh kode ASCII di bawah 64"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nilai ASCII standar mulai dari 0 dan berakhir di 127."
+  },
+  {
+    "id": "BA-48",
+    "level": 5,
+    "room": 10,
+    "question": "Apa peran Unicode?",
+    "options": [
+      "Menetapkan kode untuk lebih banyak karakter",
+      "Mengubah tiap foto menjadi teks",
+      "Membatasi tiap aksara pada satu byte",
+      "Mengganti pengodean lampu menjadi RGB"
+    ],
+    "answerIndex": 0,
+    "explanation": "Unicode mendukung banyak aksara, simbol, dan emoji."
+  },
+  {
+    "id": "BA-49",
+    "level": 5,
+    "room": 11,
+    "question": "Pada studio hitam putih, bit 1 berarti apa?",
+    "options": [
+      "Piksel putih",
+      "Piksel hijau",
+      "Piksel biru",
+      "Piksel hitam"
+    ],
+    "answerIndex": 3,
+    "explanation": "Aturan simulasi adalah nol putih dan satu hitam."
+  },
+  {
+    "id": "BA-50",
+    "level": 5,
+    "room": 11,
+    "question": "Informasi apa yang diperlukan untuk menyusun kode gambar menjadi baris yang tepat?",
+    "options": [
+      "Ukuran monitor",
+      "Warna bingkai",
+      "Lebar gambar",
+      "Nama berkas"
+    ],
+    "answerIndex": 2,
+    "explanation": "Lebar menentukan kapan pindah ke baris berikutnya."
+  },
+  {
+    "id": "BA-51",
+    "level": 5,
+    "room": 11,
+    "question": "Apa hasil campuran cahaya merah dan hijau penuh?",
+    "options": [
+      "Putih",
+      "Kuning",
+      "Biru",
+      "Ungu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pada model RGB, cahaya merah dan hijau menyusun kuning."
+  },
+  {
+    "id": "BA-52",
+    "level": 5,
+    "room": 11,
+    "question": "Intensitas maksimum untuk satu komponen warna 8 bit berapa?",
+    "options": [
+      "255",
+      "256",
+      "127",
+      "128"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nilainya dimulai dari nol."
+  },
+  {
+    "id": "BA-53",
+    "level": 5,
+    "room": 12,
+    "question": "Bagaimana audio digital mewakili gelombang suara?",
+    "options": [
+      "Menyimpan warna tiap piksel",
+      "Menyimpan karakter setiap detik",
+      "Menyimpan gambar untuk tiap lagu",
+      "Menyimpan hasil pengukuran berulang"
+    ],
+    "answerIndex": 3,
+    "explanation": "Audio mencatat nilai ukur pada banyak titik waktu."
+  },
+  {
+    "id": "BA-54",
+    "level": 5,
+    "room": 12,
+    "question": "Mengapa susunan bit sama bisa berarti karakter atau warna?",
+    "options": [
+      "Huruf dibaca dari sisi kanan",
+      "Byte warna selalu mulai dari 1",
+      "Aturan pengodeannya berbeda",
+      "Karakter dan warna berbeda basis"
+    ],
+    "answerIndex": 2,
+    "explanation": "Makna satu pola bergantung pada cara membacanya."
+  },
+  {
+    "id": "BA-55",
+    "level": 5,
+    "room": 12,
+    "question": "Kenapa video biasanya menyimpan rangkaian gambar?",
+    "options": [
+      "Rangkaian menyalakan prosesor",
+      "Rangkaian memberi kesan gerak",
+      "Setiap gambar menjadi satu suara",
+      "Gambar menggantikan seluruh bit"
+    ],
+    "answerIndex": 1,
+    "explanation": "Perubahan gambar terjadi cepat sehingga terlihat bergerak."
+  },
+  {
+    "id": "BA-56",
+    "level": 5,
+    "room": 12,
+    "question": "Apa yang disebut paket saat mengirim data lewat internet?",
+    "options": [
+      "Potongan data yang dikirim lewat jaringan",
+      "Gambar yang selalu terdiri dari satu byte",
+      "Ucapan yang dibacakan komputer",
+      "Aplikasi penggabung semua data"
+    ],
+    "answerIndex": 0,
+    "explanation": "Protokol mengatur data dalam potongan yang disebut paket."
+  }
+]

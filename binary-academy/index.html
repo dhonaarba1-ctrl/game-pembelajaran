@@ -1,0 +1,1855 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Jelajahi 12 laboratorium biner dan 10 misi untuk siswa SMP.">
+<meta name="theme-color" content="#f3f8fc">
+<title>Binary Academy — The Secret Language of Computers</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23102848'/%3E%3Ctext x='10' y='42' fill='%23ffda52' font-size='29' font-family='monospace'%3E01%3C/text%3E%3C/svg%3E">
+<style>:root{font-family:"Aptos","Segoe UI",system-ui,sans-serif;color:#122d4d;background:#f4f8fc;color-scheme:light;--ink:#122d4d;--soft:#465e77;--line:#d9e6f0;--blue:#215bce;--navy:#0b203b;--gold:#ffd657;--shadow:0 12px 36px #15345112}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px}a{color:inherit}img{display:block;max-width:100%}button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:default;opacity:.55}[hidden]{display:none!important}:focus-visible{outline:3px solid #3b80e9;outline-offset:3px}
+.skip{position:fixed;z-index:9;top:10px;left:10px;padding:10px;background:#fff;transform:translateY(-150%)}.skip:focus{transform:none}
+.header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:relative;z-index:2;min-height:72px;padding:8px clamp(12px,4vw,52px);background:white;color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font-weight:850;white-space:nowrap;text-decoration:none;letter-spacing:-.035em}.brand small{display:block;font-size:.61rem;letter-spacing:.1em;margin-top:3px;color:var(--soft)}.emblem{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;color:var(--gold);background:var(--navy);font:800 1.24rem monospace}
+.header nav,.header-tools,.row{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.header-tools{flex-wrap:nowrap}.header nav a,.plain{display:inline-flex;align-items:center;justify-content:center;gap:4px;padding:8px 12px;min-height:44px;border:0;border-radius:10px;text-decoration:none;background:transparent;color:var(--soft);font-size:.89rem;font-weight:780}.plain svg{width:22px;height:22px}.header nav a:hover,.header nav a[aria-current],.plain:hover,.plain[aria-pressed=true]{background:#e8f1ff;color:#1849a5}
+main{max-width:1440px;min-height:calc(100vh - 132px);padding:25px clamp(14px,4vw,60px) 42px;margin:auto}
+footer{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding:15px clamp(14px,4vw,52px);color:var(--soft);font-size:.9rem}
+#toast{position:fixed;z-index:10;bottom:15px;right:15px;max-width:calc(100vw - 30px);padding:12px 16px;background:var(--navy);color:white;border-radius:10px;box-shadow:var(--shadow)}#toast:empty{display:none}
+.hero,.tile,.map-card,.cinema,.viewport{position:relative;isolation:isolate;overflow:hidden}
+.hero{display:flex;align-items:center;min-height:clamp(410px,43vw,530px);border-radius:28px;background:#e8f3fc;border:1px solid var(--line);box-shadow:var(--shadow)}
+.hero img,.tile img,.map-card img,.background,.cinema img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;pointer-events:none}
+.hero::before,.tile::before,.map-card::before,.cinema::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
+.hero::before{background:linear-gradient(90deg,#f0f7ff 1%,#f0f7fff2 31%,#f0f7ff86 53%,transparent 76%)}.hero-copy{padding:clamp(22px,5.3vw,75px);width:min(100%,690px)}
+.kicker{margin:0 0 9px;color:#1855ab;font-weight:820;font-size:.75rem;letter-spacing:.13em;text-transform:uppercase}
+.hero h1{margin:0 0 16px;font-size:clamp(3.05rem,7.3vw,6.75rem);line-height:.84;letter-spacing:-.084em}.hero h1 span{display:block;color:#1e59c0}.hero h2{margin:0 0 9px;font-size:clamp(1.1rem,2.55vw,1.56rem)}.hero p:not(.kicker){max-width:31em;margin:0 0 19px;line-height:1.5;color:#3c556e;font-size:1.04rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;border-radius:11px;border:1px solid #c6d8e8;padding:8px 13px;background:#fff;color:var(--ink);font-weight:750;text-decoration:none;text-align:center}.btn:hover,.btn[aria-pressed=true]{background:#e8f1ff;border-color:#83a9dc}.primary,.primary:hover{background:var(--blue);color:white;border-color:var(--blue)}.primary:hover{filter:brightness(.92)}.gold,.gold:hover{background:var(--gold);color:#152b49;border-color:#e8b834}.gold:hover{background:#ffe58f}
+.tiles,.map{display:grid;gap:14px;margin-top:16px}.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.map{grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr))}
+.tile,.map-card{display:flex;border:1px solid var(--line);border-radius:19px;min-height:145px;background:#e8f2fa;color:var(--ink);box-shadow:0 5px 15px #1534510c}.tile::before,.map-card::before{background:linear-gradient(90deg,#f3f8ff 5%,#f3f8ffea 47%,#f3f8ff33)}.tile.play,.map-card.mission{background:var(--navy);color:#fff;border-color:#324d6e}.tile.play::before,.map-card.mission::before{background:linear-gradient(90deg,#0b203b 3%,#0b203bea 51%,#0b203b54)}.tile.progress::before{background:linear-gradient(90deg,#fff6da 3%,#fff6dce9 52%,#fff6da36)}
+.tile a,.map-card a{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:5px;min-height:100%;width:100%;padding:16px;text-decoration:none}.tile a:hover,.map-card a:hover{background:#7db3ff14}.tile b,.map-card b{font-size:clamp(1.18rem,2.55vw,1.5rem);line-height:1.17;letter-spacing:-.043em}.tile small,.map-card small{font-size:.9rem;line-height:1.36}.map-card .kicker{margin:0}.map-card.mission .kicker{color:#ffdf85}
+.page-head,.room-head{margin:0 0 16px}.page-head h1,.room-head h1{margin:3px 0 7px;font-size:clamp(1.95rem,5vw,4rem);line-height:.99;letter-spacing:-.068em}.room-head h1{font-size:clamp(1.7rem,4.1vw,3.15rem)}.page-head p:not(.kicker){margin:0;line-height:1.48;color:var(--soft)}.room-head{display:flex;justify-content:space-between;align-items:end;gap:9px;flex-wrap:wrap}.crumb{font-size:.87rem;color:var(--soft)}.mode{font-weight:820;text-transform:uppercase;letter-spacing:.06em;font-size:.73rem;padding:5px 8px;border-radius:6px;background:#e7effe;color:#184bae}
+.room-grid{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:15px;align-items:start}.scene,.panel,.playbar,.stat{min-width:0;border:1px solid var(--line);background:#fff;border-radius:21px;box-shadow:var(--shadow)}.scene{overflow:hidden}.panel,.stat{padding:clamp(14px,2.3vw,25px)}.lab{padding:clamp(12px,2.1vw,22px)}.panel h2,.lab h2,.stat h2{margin:0 0 8px;font-size:1.23rem;letter-spacing:-.035em}.lab>p,.panel>p{margin:0 0 11px;line-height:1.52;color:#3e5872}.panel .copy{margin:0 0 8px;padding:9px 10px;border-left:3px solid transparent;border-radius:9px}.copy.active{background:#edf5ff;border-color:#4a83db}.audio{margin:0 0 9px}.audio label{font-size:.85rem}.next{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.next>*{flex:1}
+.viewport{aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 36%,#f9fcff,#bdd5ea);touch-action:pan-y}.viewport.panning{touch-action:none;cursor:grab}.viewport.panning:active{cursor:grabbing}.background{transform:translate(var(--px,0),var(--py,0)) scale(var(--zoom,1.05));transition:transform .2s,filter .45s}.viewport.fallback .background{transform:translate(var(--px,0),var(--py,0)) scale(var(--zoom,1.05)) rotate(var(--turn,0rad))}.viewport.three .background{opacity:.68;filter:saturate(.86)}.dark .viewport.three .background{opacity:.91}.viewport.offline .background,.dark .viewport.offline .background{filter:brightness(.42) saturate(.69)}.viewport canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.viewport-label{position:absolute;top:10px;left:10px;padding:5px 8px;border-radius:7px;color:white;background:#0e2c4ded;font-size:.74rem;font-weight:790;letter-spacing:.045em}.readout{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);white-space:nowrap;max-width:94%;padding:5px 10px;border-radius:8px;color:#163657;background:white;box-shadow:0 4px 16px #17325233;overflow:hidden;text-overflow:ellipsis;font:800 clamp(.83rem,2vw,1.1rem) monospace}.readout:empty{display:none}
+.camera{display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:7px 9px;border-top:1px solid var(--line);background:#f8fbff}.camera button{min-height:40px;min-width:39px;padding:5px 7px;font-size:.86rem}.camera-status{margin-inline-start:auto;font-size:.79rem;color:var(--soft)}
+.subtitle{margin:7px 11px 0;padding:9px 12px;background:#0e2a4b;color:white;border-radius:9px;line-height:1.38;font-size:.91rem}.subtitle:empty{display:none}
+.out,.note,.feedback{margin:8px 0;padding:8px 11px;border-radius:9px;line-height:1.45;overflow-wrap:anywhere}.out{background:#e8f2ff;color:#17457b;font-weight:820}.note{background:#eef6ff;color:#284b6e}.feedback{background:#ffefe6;color:#773327}.feedback[data-state=right]{background:#ddf5e8;color:#184d30}.feedback:empty{display:none}
+.mono{font:800 1rem/1.45 ui-monospace,monospace;letter-spacing:.055em}.small{font-size:.88rem}
+.bit-grid{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr));gap:5px;margin:10px 0}.bit{display:grid;min-width:0;min-height:49px;place-items:center;padding:4px 1px;border-radius:9px;border:1px solid #b5cce5;background:linear-gradient(#fbfdff,#e8f0fa);color:var(--ink);font-weight:800}.bit span{font-size:clamp(.65rem,1.66vw,.86rem);overflow-wrap:anywhere;text-align:center}.bit b{font:850 1.16rem ui-monospace,monospace}.bit[aria-pressed=true],.bit.on{background:linear-gradient(#fff4cc,#ffda66);border-color:#c3993f}.bit.focused{outline:2px solid #3774d2;outline-offset:1px}
+.numtiles{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.numtile{display:inline-grid;place-items:center;min-width:40px;min-height:42px;border:1px solid #c3a264;border-radius:8px;background:linear-gradient(#fff6df,#edd1a5);color:#183354;box-shadow:0 2px 0 #ad7d4c;font:850 1rem monospace}
+[data-drag]{touch-action:none}.drop{display:flex;align-items:center;flex-wrap:wrap;gap:6px;min-height:58px;margin:8px 0;padding:9px;border:2px dashed #92afd0;border-radius:9px;background:#eef6ff;color:#173455}.drop.over{background:#cee5ff;border-color:#2764cb}.drag-proxy{position:fixed!important;pointer-events:none;z-index:20;opacity:.85;transform:translate(-50%,-50%);box-shadow:0 6px 17px #11284755}
+.field{display:flex;flex-direction:column;align-items:start;gap:6px;margin:7px 0}.adjust,.check{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:5px 0}.field textarea{width:100%;resize:vertical}
+input:not([type=range],[type=checkbox]),textarea,select{min-height:43px;max-width:100%;background:#fff;color:var(--ink);border:1px solid #b9cde1;border-radius:8px;padding:7px 9px}input[aria-invalid=true],textarea[aria-invalid=true]{border-color:#ab3b30}input[type=range]{min-height:40px;max-width:100%;accent-color:var(--blue);cursor:pointer}input[type=checkbox]{width:18px;height:18px;accent-color:var(--blue)}
+.list{padding-inline-start:21px;line-height:1.56;margin:8px 0}.list li.active{background:#fff0b3;color:#193454;border-radius:4px}.list li{margin:3px 0}.scroll-table{overflow:auto;max-height:205px;border:1px solid var(--line);border-radius:8px}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:5px 10px;border-bottom:1px solid var(--line)}td:last-child,th:last-child{text-align:right}summary{cursor:pointer;padding:7px 0}
+.pixels{display:grid;grid-template-columns:repeat(5,minmax(32px,45px));gap:4px}.pixel{min-width:0;min-height:33px;aspect-ratio:1;border-radius:5px;border:1px solid #829ab5;background:#fff}.pixel[aria-pressed=true]{background:#152940;border-color:#152940}.pixel-wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pixel-code{font:850 1rem/1.69 monospace;letter-spacing:.2em;white-space:pre;margin:0}.rgb label{display:flex;gap:6px;align-items:center;justify-content:space-between;max-width:260px}.rgb input{width:115px}.swatch{height:45px;width:75px;border:1px solid #859cb1;border-radius:9px}
+.branches{display:flex;gap:4px;flex-wrap:wrap}.branches span{padding:4px 6px;border-radius:5px;background:#e8f3ff;color:#183e6b;font-size:.81rem;animation:branch .28s ease-out both}.branches span:nth-child(2n){animation-delay:.07s}@keyframes branch{from{opacity:.25;transform:translateX(-5px)}to{opacity:1;transform:none}}
+.dark{background:#0a1d34;color:#edf5ff}.dark footer{color:#cbdced;border-color:#335173}.dark .page-head p:not(.kicker),.dark .crumb{color:#c6d7eb}.dark .page-head .kicker{color:#ffd970}.dark .mode{background:var(--gold);color:#182f4f}.dark .scene,.dark .panel,.dark .playbar{background:#102945;border-color:#385574;color:#edf5ff}.dark .lab>p,.dark .panel>p{color:#d5e3f6}.dark .camera{background:#102945;border-color:#385574}.dark .camera-status{color:#e5effb}.dark .feedback:not([data-state=right]){background:#59382e;color:#ffeadd}.playbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:11px 14px}.chip{padding:4px 7px;background:#1f3b60;color:#cde2fb;font-size:.79rem;font-weight:750;border-radius:6px}.target{font:850 clamp(1.18rem,3vw,2.05rem)/1.32 ui-monospace,monospace;color:#ffdf83;overflow-wrap:anywhere;margin:7px 0}.mobile-goal{display:none}.choices{display:grid;gap:7px}.choices button{justify-content:start;text-align:left}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:13px}.stat strong{font-size:clamp(1.5rem,3.4vw,2.7rem);display:block;letter-spacing:-.05em}.stat p,.stat li{line-height:1.53}.medal{display:inline-flex;margin:4px;padding:6px 9px;border:1px solid #e1ba5f;border-radius:9px;background:#fff1b9;font-weight:750}
+.cinema{display:grid;align-content:end;min-height:clamp(420px,52vw,690px);padding:clamp(17px,4vw,55px);color:white;background:var(--navy);border-radius:25px}.cinema::after{background:linear-gradient(0deg,#081b34 5%,#081b34df 32%,#081b3434 82%)}.cinema img{transition:transform 2.1s ease}.cinema[data-phase="0"] img{transform:scale(1.10)}.cinema[data-phase="1"] img{transform:scale(1.32)}.cinema[data-phase="2"] img{transform:scale(1.16)}.cinema h1{font-size:clamp(2.05rem,6vw,4.45rem);line-height:.97;letter-spacing:-.07em;margin:0 0 10px}.cinema .subtitle{max-width:880px;margin:0 0 9px}.cinema .kicker{color:#ffe58a}.cinema-code{position:absolute;top:14%;right:6%;max-width:55%;text-shadow:0 3px 12px #08162f;color:#fff2a3;font:850 clamp(.9rem,2.4vw,1.6rem) monospace;animation:signal 3.5s ease-out both}@keyframes signal{from{opacity:0;transform:translateX(-17px)}to{opacity:1;transform:none}}
+dialog{color:var(--ink);border:1px solid #bdcde3;border-radius:18px;box-shadow:var(--shadow)}dialog::backdrop{background:#0f244a75}dialog form{display:grid;gap:10px;padding:12px;min-width:min(275px,70vw)}dialog h2{margin:0 0 4px}
+.token{position:fixed;z-index:12;border:1px solid #ad8026;border-radius:50%;width:16px;height:16px;background:radial-gradient(circle at 31% 25%,#fff6b6,#e4b337 65%,#9d6416);pointer-events:none}
+@media(max-width:610px){
+ .header{flex-wrap:wrap;padding:6px 12px;gap:6px}.header nav{order:3;width:100%;border-top:1px solid var(--line);justify-content:center}.header nav a{flex:1;padding-inline:5px}.header-tools{margin-inline-start:auto}.header-tools span{display:none}.brand small{display:none}
+ main{padding-top:14px}.hero{align-items:end;min-height:405px}.hero img{object-position:67% 50%}.hero::before{background:linear-gradient(0deg,#f0f7ff 6%,#f0f7ffed 55%,#f0f7ff2c)}.hero-copy{padding:20px}.hero p:not(.kicker){margin-bottom:14px}
+ .tiles{grid-template-columns:1fr;gap:8px}.tile{min-height:95px}.tile a{padding:11px 15px}.room-grid{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.camera button{min-width:35px}.bit-grid{gap:3px}
+ .mobile-goal{display:block;border-bottom:1px solid #465f7f;padding-bottom:7px;margin-bottom:10px}.mobile-goal p{margin:0;color:#d8e6f9;line-height:1.45}.desktop-goal{display:none}.mobile-goal .target:empty{display:none}
+}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important;scroll-behavior:auto!important}}
+.desktop-goal p{color:#d5e3f6;line-height:1.5;margin:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#app">Lompat ke konten utama</a>
+<header class="header">
+<a class="brand" href="#home"><span class="emblem" aria-hidden="true">01</span><span>Binary Academy<small>LABORATORIUM DIGITAL</small></span></a>
+<nav aria-label="Menu utama"><a href="#learn">Learn</a><a href="#play">Play</a><a href="#progress">My Progress</a></nav>
+<div class="row header-tools"><button id="audio-enable" class="plain" type="button" aria-label="Aktifkan narasi otomatis" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 6 6 9H3v6h3l4 3zm4 2a5 5 0 0 1 0 8m3-11a9 9 0 0 1 0 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Suara</span></button><button id="fullscreen" class="plain" type="button" aria-label="Layar penuh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg></button></div>
+</header>
+<main id="app" tabindex="-1"></main>
+<footer><span>Binary Academy · Informatika SMP</span><a id="portal" href="../">Portal permainan Ibu Dhona Arba</a></footer>
+<div id="toast" role="status"></div>
+<dialog id="settings" aria-labelledby="settings-title"><form method="dialog"><h2 id="settings-title">Pengaturan visual</h2><label for="quality">Kualitas grafis</label><select id="quality"><option value="auto">Auto</option><option value="low">Low (Hemat)</option><option value="medium">Medium</option><option value="high">High</option></select><label class="check"><input type="checkbox" id="effects"> Efek suara interaksi</label><button class="btn primary" value="close">Selesai</button></form></dialog>
+<noscript><p>Aktifkan JavaScript di browser untuk menjalankan eksperimen dan misi.</p></noscript>
+<script>const BANK = [
+  {
+    "id": "BA-01",
+    "level": 1,
+    "room": 1,
+    "question": "Lampu mati di ruang sakelar mewakili digit apa?",
+    "options": [
+      "1",
+      "2",
+      "10",
+      "0"
+    ],
+    "answerIndex": 3,
+    "explanation": "Mati berarti nol dan hidup berarti satu."
+  },
+  {
+    "id": "BA-02",
+    "level": 1,
+    "room": 1,
+    "question": "Lampu kiri mati, tengah hidup, kanan mati. Apa kodenya?",
+    "options": [
+      "110",
+      "001",
+      "010",
+      "101"
+    ],
+    "answerIndex": 2,
+    "explanation": "Baca keadaan dari kiri ke kanan."
+  },
+  {
+    "id": "BA-03",
+    "level": 1,
+    "room": 1,
+    "question": "Apa yang disebut satu bit?",
+    "options": [
+      "Satu karakter pada layar",
+      "Satu digit 0 atau 1",
+      "Dua digit berurutan",
+      "Satu kelompok 8 digit"
+    ],
+    "answerIndex": 1,
+    "explanation": "Bit adalah satu digit biner."
+  },
+  {
+    "id": "BA-04",
+    "level": 1,
+    "room": 1,
+    "question": "Manakah yang bisa menjadi satu digit biner?",
+    "options": [
+      "1",
+      "2",
+      "8",
+      "9"
+    ],
+    "answerIndex": 0,
+    "explanation": "Biner memakai dua simbol, nol dan satu."
+  },
+  {
+    "id": "BA-05",
+    "level": 1,
+    "room": 2,
+    "question": "Komponen mana yang dapat berfungsi seperti sakelar elektronik?",
+    "options": [
+      "Speaker",
+      "Konektor",
+      "Kipas",
+      "Transistor"
+    ],
+    "answerIndex": 3,
+    "explanation": "Transistor dapat mengendalikan sinyal elektronik."
+  },
+  {
+    "id": "BA-06",
+    "level": 1,
+    "room": 2,
+    "question": "Kenapa rangkaian membedakan tingkat sinyal rendah dan tinggi?",
+    "options": [
+      "Agar tiap angka dikirim berurutan",
+      "Agar pola memiliki banyak digit",
+      "Agar dua keadaan mudah dibedakan",
+      "Agar setiap bit memuat delapan angka"
+    ],
+    "answerIndex": 2,
+    "explanation": "Jarak antara level membantu saat terjadi gangguan kecil."
+  },
+  {
+    "id": "BA-07",
+    "level": 1,
+    "room": 2,
+    "question": "Jika tingkat tinggi berarti satu, tingkat mana yang berarti nol di simulasi?",
+    "options": [
+      "Tidak ada",
+      "Rendah",
+      "Tinggi",
+      "Keduanya"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dalam simulasi ini, rendah berarti nol."
+  },
+  {
+    "id": "BA-08",
+    "level": 1,
+    "room": 3,
+    "question": "Berapa banyak simbol digit dalam basis 2?",
+    "options": [
+      "2",
+      "1",
+      "4",
+      "10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Simbolnya adalah 0 dan 1."
+  },
+  {
+    "id": "BA-09",
+    "level": 1,
+    "room": 3,
+    "question": "Bilangan desimal memakai digit yang mana?",
+    "options": [
+      "1 sampai 10",
+      "0 sampai 10",
+      "1 sampai 9",
+      "0 sampai 9"
+    ],
+    "answerIndex": 3,
+    "explanation": "Desimal punya sepuluh digit dari nol hingga sembilan."
+  },
+  {
+    "id": "BA-10",
+    "level": 1,
+    "room": 3,
+    "question": "Berapa nilai desimal dari 10₂?",
+    "options": [
+      "1",
+      "0",
+      "2",
+      "10"
+    ],
+    "answerIndex": 2,
+    "explanation": "Posisi kiri bernilai dua."
+  },
+  {
+    "id": "BA-11",
+    "level": 2,
+    "room": 4,
+    "question": "Berapa nilai tempat paling kanan pada bilangan biner?",
+    "options": [
+      "10",
+      "1",
+      "0",
+      "2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nilai tempat paling kanan adalah dua pangkat nol."
+  },
+  {
+    "id": "BA-12",
+    "level": 2,
+    "room": 4,
+    "question": "Saat bergeser satu tempat ke kiri, apa yang terjadi dengan bobotnya?",
+    "options": [
+      "Dikali 2",
+      "Ditambah 2",
+      "Dibagi 2",
+      "Dikali 10"
+    ],
+    "answerIndex": 0,
+    "explanation": "Setiap langkah ke kiri menggandakan bobot."
+  },
+  {
+    "id": "BA-13",
+    "level": 2,
+    "room": 4,
+    "question": "Berapa nilai 2⁰?",
+    "options": [
+      "0",
+      "2",
+      "4",
+      "1"
+    ],
+    "answerIndex": 3,
+    "explanation": "Mundur dari dua pangkat satu berarti dua dibagi dua."
+  },
+  {
+    "id": "BA-14",
+    "level": 2,
+    "room": 4,
+    "question": "Apa urutan bobot empat bit dari kiri?",
+    "options": [
+      "16, 8, 4, 2",
+      "8, 6, 4, 2",
+      "8, 4, 2, 1",
+      "1, 2, 4, 8"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tempat satuan ada di kanan."
+  },
+  {
+    "id": "BA-15",
+    "level": 2,
+    "room": 4,
+    "question": "Pada 0100₂, peti mana yang terbuka?",
+    "options": [
+      "Peti 1",
+      "Peti 4",
+      "Peti 8",
+      "Peti 2"
+    ],
+    "answerIndex": 1,
+    "explanation": "Baca posisi sebagai delapan, empat, dua, satu."
+  },
+  {
+    "id": "BA-16",
+    "level": 2,
+    "room": 5,
+    "question": "Apakah 0011₂ dan 11₂ bernilai sama?",
+    "options": [
+      "Ya, keduanya 3",
+      "Ya, keduanya 2",
+      "Tidak, 0011₂ bernilai 11",
+      "Tidak, 11₂ bernilai 2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nol di depan tidak mengubah jumlah bobot aktif."
+  },
+  {
+    "id": "BA-17",
+    "level": 2,
+    "room": 5,
+    "question": "Bobot mana yang dijumlahkan untuk 1010₂?",
+    "options": [
+      "4 + 1",
+      "8 + 4",
+      "2 + 1",
+      "8 + 2"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bit satu menempati bobot 8 dan 2."
+  },
+  {
+    "id": "BA-18",
+    "level": 2,
+    "room": 5,
+    "question": "Apa alasan 1100₂ bernilai 12?",
+    "options": [
+      "Dua digit 1 dikali empat",
+      "Digit 1 dihitung dua kali",
+      "Bobot 8 dan 4 aktif",
+      "Bobot 8 dan 2 aktif"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dua posisi pertama berbobot delapan dan empat."
+  },
+  {
+    "id": "BA-19",
+    "level": 2,
+    "room": 5,
+    "question": "Pada 0000₂, berapa koin yang terkumpul?",
+    "options": [
+      "15",
+      "0",
+      "1",
+      "4"
+    ],
+    "answerIndex": 1,
+    "explanation": "Semua peti masih tertutup."
+  },
+  {
+    "id": "BA-20",
+    "level": 2,
+    "room": 6,
+    "question": "Untuk mencapai tepat 9 koin, pilih peti mana?",
+    "options": [
+      "8 dan 1",
+      "8 dan 2",
+      "4 dan 2",
+      "4 dan 1"
+    ],
+    "answerIndex": 0,
+    "explanation": "Sesudah memilih delapan, kamu masih perlu satu."
+  },
+  {
+    "id": "BA-21",
+    "level": 2,
+    "room": 6,
+    "question": "Pecahan 8, 4, 2, 1 tersedia satu lembar. Apa kode pembayaran 6?",
+    "options": [
+      "0101",
+      "0011",
+      "1010",
+      "0110"
+    ],
+    "answerIndex": 3,
+    "explanation": "Enam dapat dibayar dengan empat dan dua."
+  },
+  {
+    "id": "BA-22",
+    "level": 2,
+    "room": 6,
+    "question": "Kapan pecahan 4 dilewati?",
+    "options": [
+      "Saat sisa lebih dari 4",
+      "Saat pecahan 8 dipakai",
+      "Saat sisa kurang dari 4",
+      "Saat sisa tepat 4"
+    ],
+    "answerIndex": 2,
+    "explanation": "Pilih pecahan jika nilainya masih muat dalam sisa."
+  },
+  {
+    "id": "BA-23",
+    "level": 2,
+    "room": 6,
+    "question": "Setelah mengambil 8 dari 13, pecahan terbesar yang muat berapa?",
+    "options": [
+      "8",
+      "4",
+      "2",
+      "1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Sisa pembayaran lima."
+  },
+  {
+    "id": "BA-24",
+    "level": 3,
+    "room": 6,
+    "question": "Jika sisa tepat 16, mengapa pecahan 16 diperlukan?",
+    "options": [
+      "Pecahan lebih kecil hanya berjumlah 15",
+      "Pecahan lebih kecil tepat berjumlah 16",
+      "Pecahan terkecil berbobot nol",
+      "Pecahan 16 selalu dilewati"
+    ],
+    "answerIndex": 0,
+    "explanation": "Delapan tambah empat tambah dua tambah satu berjumlah lima belas."
+  },
+  {
+    "id": "BA-25",
+    "level": 3,
+    "room": 5,
+    "question": "Pada 100100₂, bobot apa yang aktif?",
+    "options": [
+      "16 dan 4",
+      "32 dan 2",
+      "16 dan 8",
+      "32 dan 4"
+    ],
+    "answerIndex": 3,
+    "explanation": "Enam bobotnya adalah 32, 16, 8, 4, 2, dan 1."
+  },
+  {
+    "id": "BA-26",
+    "level": 3,
+    "room": 5,
+    "question": "Berapa nilai 010101₂ dalam desimal?",
+    "options": [
+      "19",
+      "18",
+      "21",
+      "42"
+    ],
+    "answerIndex": 2,
+    "explanation": "Jumlahkan enam belas, empat, dan satu."
+  },
+  {
+    "id": "BA-27",
+    "level": 3,
+    "room": 6,
+    "question": "Apa kode enam bit untuk desimal 32?",
+    "options": [
+      "101000",
+      "100000",
+      "010000",
+      "000001"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pilih bobot paling kiri pada enam bit."
+  },
+  {
+    "id": "BA-28",
+    "level": 3,
+    "room": 6,
+    "question": "Kode enam bit mana yang bernilai 33?",
+    "options": [
+      "100001",
+      "100010",
+      "010001",
+      "110000"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tiga puluh tiga adalah tiga puluh dua tambah satu."
+  },
+  {
+    "id": "BA-29",
+    "level": 3,
+    "room": 8,
+    "question": "Apa angka yang muncul sesudah 0011₂?",
+    "options": [
+      "0010",
+      "0110",
+      "1000",
+      "0100"
+    ],
+    "answerIndex": 3,
+    "explanation": "Dua roda kanan kembali ke nol dan membawa satu ke posisi empat."
+  },
+  {
+    "id": "BA-30",
+    "level": 3,
+    "room": 8,
+    "question": "Apa yang terjadi saat satu roda biner bernilai 1 ditambah 1?",
+    "options": [
+      "Menjadi 2, bawa 0",
+      "Kembali ke 0, bawa 0",
+      "Kembali ke 0, bawa 1",
+      "Tetap 1, bawa 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Dalam biner, satu tambah satu menghasilkan 10."
+  },
+  {
+    "id": "BA-31",
+    "level": 3,
+    "room": 9,
+    "question": "Berapa bit ada dalam satu byte?",
+    "options": [
+      "16",
+      "8",
+      "4",
+      "7"
+    ],
+    "answerIndex": 1,
+    "explanation": "Satu byte adalah delapan bit."
+  },
+  {
+    "id": "BA-32",
+    "level": 3,
+    "room": 9,
+    "question": "Berapa banyak kombinasi tiga bit?",
+    "options": [
+      "8",
+      "3",
+      "6",
+      "7"
+    ],
+    "answerIndex": 0,
+    "explanation": "Setiap posisi memiliki dua pilihan."
+  },
+  {
+    "id": "BA-33",
+    "level": 3,
+    "room": 9,
+    "question": "Berapa nilai maksimum tanpa tanda untuk empat bit?",
+    "options": [
+      "16",
+      "8",
+      "4",
+      "15"
+    ],
+    "answerIndex": 3,
+    "explanation": "Bobot 8, 4, 2, dan 1 dijumlahkan."
+  },
+  {
+    "id": "BA-34",
+    "level": 3,
+    "room": 9,
+    "question": "Apa dampak menambah satu bit pada jumlah kombinasi?",
+    "options": [
+      "Bertambah dua",
+      "Berkurang setengah",
+      "Menjadi dua kali lipat",
+      "Bertambah satu"
+    ],
+    "answerIndex": 2,
+    "explanation": "Setiap pola lama dapat diperpanjang dengan nol atau satu."
+  },
+  {
+    "id": "BA-35",
+    "level": 4,
+    "room": 7,
+    "question": "Tiga belas permen menghasilkan apa saat dikumpulkan berpasangan?",
+    "options": [
+      "5 pasangan, sisa 3",
+      "6 pasangan, sisa 1",
+      "7 pasangan, sisa 0",
+      "6 pasangan, sisa 0"
+    ],
+    "answerIndex": 1,
+    "explanation": "Enam pasangan memakai dua belas permen."
+  },
+  {
+    "id": "BA-36",
+    "level": 4,
+    "room": 7,
+    "question": "Pada 12 ÷ 2 = 6 sisa 0, masukan tahap berikutnya berapa?",
+    "options": [
+      "6",
+      "0",
+      "12",
+      "2"
+    ],
+    "answerIndex": 0,
+    "explanation": "Hasil bagi lanjut ke tahap berikutnya."
+  },
+  {
+    "id": "BA-37",
+    "level": 4,
+    "room": 7,
+    "question": "Posisi apa yang ditentukan sisa pembagian pertama?",
+    "options": [
+      "Paling kiri",
+      "Delapan",
+      "Dua",
+      "Satuan"
+    ],
+    "answerIndex": 3,
+    "explanation": "Sisa pertama menyatakan apakah satuan tersisa."
+  },
+  {
+    "id": "BA-38",
+    "level": 4,
+    "room": 7,
+    "question": "Sisa dari tahap pertama sampai terakhir 0, 1, 1. Apa kode binernya?",
+    "options": [
+      "101",
+      "111",
+      "110",
+      "011"
+    ],
+    "answerIndex": 2,
+    "explanation": "Mulai menulis dari sisa tahap terakhir."
+  },
+  {
+    "id": "BA-39",
+    "level": 4,
+    "room": 7,
+    "question": "Apa kode biner paling pendek untuk desimal nol?",
+    "options": [
+      "10",
+      "0",
+      "Kosong",
+      "1"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nol adalah satu digit yang sah."
+  },
+  {
+    "id": "BA-40",
+    "level": 4,
+    "room": 8,
+    "question": "Berapakah 1 + 1 dalam biner?",
+    "options": [
+      "10",
+      "11",
+      "01",
+      "00"
+    ],
+    "answerIndex": 0,
+    "explanation": "Tulis nol dan bawa satu ke kiri."
+  },
+  {
+    "id": "BA-41",
+    "level": 4,
+    "room": 8,
+    "question": "Apa hasil 0011₂ + 0001₂?",
+    "options": [
+      "0010",
+      "0111",
+      "1000",
+      "0100"
+    ],
+    "answerIndex": 3,
+    "explanation": "Tiga tambah satu sama dengan empat."
+  },
+  {
+    "id": "BA-42",
+    "level": 4,
+    "room": 8,
+    "question": "Hasil satu kolom 1 + 1 ditambah bawaan 1 adalah apa?",
+    "options": [
+      "Tulis 1, bawa 0",
+      "Tulis 0, bawa 0",
+      "Tulis 1, bawa 1",
+      "Tulis 0, bawa 1"
+    ],
+    "answerIndex": 2,
+    "explanation": "Tiga desimal ditulis 11₂."
+  },
+  {
+    "id": "BA-43",
+    "level": 4,
+    "room": 9,
+    "question": "Berapa kombinasi yang bisa dibuat dengan delapan bit?",
+    "options": [
+      "512",
+      "256",
+      "255",
+      "128"
+    ],
+    "answerIndex": 1,
+    "explanation": "Dua pangkat delapan berjumlah 256."
+  },
+  {
+    "id": "BA-44",
+    "level": 4,
+    "room": 9,
+    "question": "Apa rentang nilai tanpa tanda pada satu byte?",
+    "options": [
+      "0–255",
+      "1–256",
+      "0–256",
+      "1–255"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nol termasuk dalam 256 kombinasi."
+  },
+  {
+    "id": "BA-45",
+    "level": 5,
+    "room": 10,
+    "question": "Berapa nilai desimal huruf A kapital di ASCII?",
+    "options": [
+      "97",
+      "64",
+      "66",
+      "65"
+    ],
+    "answerIndex": 3,
+    "explanation": "Nilai A adalah 65 dan a adalah 97."
+  },
+  {
+    "id": "BA-46",
+    "level": 5,
+    "room": 10,
+    "question": "Apa kode delapan bit untuk A kapital?",
+    "options": [
+      "01100001",
+      "00110001",
+      "01000001",
+      "01000010"
+    ],
+    "answerIndex": 2,
+    "explanation": "Kode A adalah bobot 64 ditambah bobot 1."
+  },
+  {
+    "id": "BA-47",
+    "level": 5,
+    "room": 10,
+    "question": "Kenapa karakter ASCII standar ditulis mulai dengan 0 saat memakai delapan bit?",
+    "options": [
+      "Satu karakter membutuhkan 10 bit",
+      "Kode ASCII standar cukup dengan 7 bit",
+      "Semua byte harus mulai dari 0",
+      "Seluruh kode ASCII di bawah 64"
+    ],
+    "answerIndex": 1,
+    "explanation": "Nilai ASCII standar mulai dari 0 dan berakhir di 127."
+  },
+  {
+    "id": "BA-48",
+    "level": 5,
+    "room": 10,
+    "question": "Apa peran Unicode?",
+    "options": [
+      "Menetapkan kode untuk lebih banyak karakter",
+      "Mengubah tiap foto menjadi teks",
+      "Membatasi tiap aksara pada satu byte",
+      "Mengganti pengodean lampu menjadi RGB"
+    ],
+    "answerIndex": 0,
+    "explanation": "Unicode mendukung banyak aksara, simbol, dan emoji."
+  },
+  {
+    "id": "BA-49",
+    "level": 5,
+    "room": 11,
+    "question": "Pada studio hitam putih, bit 1 berarti apa?",
+    "options": [
+      "Piksel putih",
+      "Piksel hijau",
+      "Piksel biru",
+      "Piksel hitam"
+    ],
+    "answerIndex": 3,
+    "explanation": "Aturan simulasi adalah nol putih dan satu hitam."
+  },
+  {
+    "id": "BA-50",
+    "level": 5,
+    "room": 11,
+    "question": "Informasi apa yang diperlukan untuk menyusun kode gambar menjadi baris yang tepat?",
+    "options": [
+      "Ukuran monitor",
+      "Warna bingkai",
+      "Lebar gambar",
+      "Nama berkas"
+    ],
+    "answerIndex": 2,
+    "explanation": "Lebar menentukan kapan pindah ke baris berikutnya."
+  },
+  {
+    "id": "BA-51",
+    "level": 5,
+    "room": 11,
+    "question": "Apa hasil campuran cahaya merah dan hijau penuh?",
+    "options": [
+      "Putih",
+      "Kuning",
+      "Biru",
+      "Ungu"
+    ],
+    "answerIndex": 1,
+    "explanation": "Pada model RGB, cahaya merah dan hijau menyusun kuning."
+  },
+  {
+    "id": "BA-52",
+    "level": 5,
+    "room": 11,
+    "question": "Intensitas maksimum untuk satu komponen warna 8 bit berapa?",
+    "options": [
+      "255",
+      "256",
+      "127",
+      "128"
+    ],
+    "answerIndex": 0,
+    "explanation": "Nilainya dimulai dari nol."
+  },
+  {
+    "id": "BA-53",
+    "level": 5,
+    "room": 12,
+    "question": "Bagaimana audio digital mewakili gelombang suara?",
+    "options": [
+      "Menyimpan warna tiap piksel",
+      "Menyimpan karakter setiap detik",
+      "Menyimpan gambar untuk tiap lagu",
+      "Menyimpan hasil pengukuran berulang"
+    ],
+    "answerIndex": 3,
+    "explanation": "Audio mencatat nilai ukur pada banyak titik waktu."
+  },
+  {
+    "id": "BA-54",
+    "level": 5,
+    "room": 12,
+    "question": "Mengapa susunan bit sama bisa berarti karakter atau warna?",
+    "options": [
+      "Huruf dibaca dari sisi kanan",
+      "Byte warna selalu mulai dari 1",
+      "Aturan pengodeannya berbeda",
+      "Karakter dan warna berbeda basis"
+    ],
+    "answerIndex": 2,
+    "explanation": "Makna satu pola bergantung pada cara membacanya."
+  },
+  {
+    "id": "BA-55",
+    "level": 5,
+    "room": 12,
+    "question": "Kenapa video biasanya menyimpan rangkaian gambar?",
+    "options": [
+      "Rangkaian menyalakan prosesor",
+      "Rangkaian memberi kesan gerak",
+      "Setiap gambar menjadi satu suara",
+      "Gambar menggantikan seluruh bit"
+    ],
+    "answerIndex": 1,
+    "explanation": "Perubahan gambar terjadi cepat sehingga terlihat bergerak."
+  },
+  {
+    "id": "BA-56",
+    "level": 5,
+    "room": 12,
+    "question": "Apa yang disebut paket saat mengirim data lewat internet?",
+    "options": [
+      "Potongan data yang dikirim lewat jaringan",
+      "Gambar yang selalu terdiri dari satu byte",
+      "Ucapan yang dibacakan komputer",
+      "Aplikasi penggabung semua data"
+    ],
+    "answerIndex": 0,
+    "explanation": "Protokol mengatur data dalam potongan yang disebut paket."
+  }
+]
+;
+const INTRO=[
+ "Pernahkah kamu berpikir bagaimana komputer bisa menampilkan gambar, memainkan musik, menyimpan tulisan, bahkan menjalankan sebuah permainan?",
+ "Di balik semua teknologi tersebut, terdapat sebuah bahasa yang sangat sederhana. Bahasa itu hanya menggunakan dua angka, yaitu nol dan satu.",
+ "Hari ini, kita akan mencari tahu bagaimana bahasa rahasia komputer tersebut bekerja."
+];
+const LESSONS=[
+ ["Ruang Sakelar","The Light Switch Room","0 dan 1","Sentuh tiga sakelar. Baca keadaan lampu dari kiri ke kanan.",[
+ "Bayangkan kamu memiliki sebuah lampu. Lampu hanya memiliki dua keadaan, yaitu mati dan menyala. Kita dapat menggunakan angka nol untuk mewakili keadaan mati, dan angka satu untuk mewakili keadaan menyala.",
+ "Jika lampu kiri dan kanan menyala, kode dari kiri ke kanan adalah satu, nol, satu. Setiap angka dalam susunan itu disebut satu bit.",
+ "Sakelar merupakan perumpamaan sederhana. Komputer menggunakan komponen elektronik seperti transistor untuk memproses dua keadaan logika." ]],
+ ["Di Dalam Komputer","Inside the Computer","Logika digital","Kirim sinyal rendah dan tinggi. Amati jalurnya menuju prosesor.",[
+ "Transistor adalah komponen elektronik kecil. Salah satu fungsinya mirip sakelar yang dapat dikendalikan oleh sinyal.",
+ "Rangkaian digital membedakan dua tingkat sinyal. Dalam simulasi ini, tingkat rendah berarti nol dan tingkat tinggi berarti satu. Jarak antara kedua tingkat membuat keadaan lebih mudah dikenali walaupun ada gangguan kecil.",
+ "Biner adalah sistem bilangan yang memakai dua digit, nol dan satu. Komputer menyusun dan mengolah banyak bit untuk mewakili informasi dan menjalankan instruksi." ]],
+ ["Dua Cara Menulis Angka","Human Language vs Computer Language","Desimal dan biner","Geser jumlah apel dari 0 sampai 20. Coba pindahkan balok angka ke baki.",[
+ "Lima buah apel tetap berjumlah lima. Dalam desimal kita menulisnya lima. Dalam biner jumlah yang sama ditulis satu, nol, satu. Jumlahnya sama, cara menulisnya berbeda.",
+ "Desimal berbasis sepuluh, memakai digit nol sampai sembilan, dengan nilai tempat satuan, puluhan, lalu ratusan. Biner berbasis dua, memakai digit nol dan satu, dengan nilai tempat satu, dua, empat, delapan, dan seterusnya.",
+ "Satu nol dalam biner berarti satu kali dua ditambah nol satuan. Hasilnya dua. Dalam desimal, satu nol berarti satu kali sepuluh ditambah nol satuan. Hasilnya sepuluh." ]],
+ ["Gudang Peti Harta","The Treasure Chest Room","Nilai tempat","Buka peti untuk menambah koin. Tekan Gandakan untuk mengikuti bobot dari kanan ke kiri.",[
+ "Peti paling kanan berisi satu koin. Setiap berpindah satu peti ke kiri, jumlah koin menjadi dua kali lipat. Kita mendapat satu, dua, empat, delapan, enam belas, tiga puluh dua, enam puluh empat, lalu seratus dua puluh delapan.",
+ "Peti terbuka diberi angka satu. Peti tertutup diberi angka nol. Hitung koin dari peti yang terbuka saja.",
+ "Nilai tempatnya adalah dua pangkat nol hingga dua pangkat tujuh. Mulai dari satu sebelum penggandaan. Setiap naik satu pangkat kita kalikan dua. Mundur dari dua pangkat satu berarti dua dibagi dua. Jadi dua pangkat nol bernilai satu." ]],
+ ["Pengumpul Koin","The Gold Coin Collector","Biner ke desimal","Jalankan contoh 1011 langkah demi langkah, lalu coba angka 6 dan 8 bit.",[
+ "Kita baca kode satu, nol, satu, satu dari kiri ke kanan. Empat posisi itu bernilai delapan, empat, dua, dan satu.",
+ "Peti delapan, dua, dan satu terbuka. Peti empat tertutup. Kalikan setiap bit dengan nilai tempatnya, lalu jumlahkan hasilnya.",
+ "Delapan ditambah nol, ditambah dua, ditambah satu sama dengan sebelas. Inilah nilai desimalnya. Cara ini berlaku juga pada enam dan delapan bit." ]],
+ ["Supermarket Biner","Binary Supermarket","Desimal ke biner","Bayar Rp13.000 dengan satu lembar per pecahan. Coba sendiri atau ikuti contoh pembayaran.",[
+ "Harga belanja tiga belas ribu rupiah. Uang dalam simulasi memiliki pecahan khusus, dari seribu sampai seratus dua puluh delapan ribu rupiah. Ini pecahan untuk belajar.",
+ "Ambil delapan ribu, sisa lima ribu. Ambil empat ribu, sisa seribu. Lewati dua ribu, lalu ambil seribu. Pecahan yang dipakai diberi satu dan yang dilewati diberi nol.",
+ "Seluruh pecahan yang lebih kecil dari delapan ribu hanya berjumlah tujuh ribu. Jika sisa pembayaran delapan ribu atau lebih, pecahan delapan ribu diperlukan. Hasil pembayaran contoh ini adalah satu, satu, nol, satu." ]],
+ ["Pabrik Permen","The Candy Factory","Pembagian berulang","Masukkan 0–255 permen, jalankan mesin, lalu baca sisa dari bawah ke atas.",[
+ "Tiga belas permen menjadi enam pasangan dan satu sisa. Enam menjadi tiga pasangan tanpa sisa. Tiga menjadi satu pasangan dan satu sisa. Satu menjadi nol pasangan dan satu sisa.",
+ "Jumlah pasangan menjadi masukan berikutnya. Sisa pertama menjawab apakah ada satuan yang tersisa di posisi paling kanan. Sisa berikutnya berasal dari kelompok dua, empat, dan seterusnya.",
+ "Posisi terbesar ditulis di kiri. Karena itu sisa dibaca dari tahap terakhir ke tahap pertama. Tiga belas menjadi satu, satu, nol, satu. Khusus nol, hasilnya langsung nol." ]],
+ ["Mesin Penghitung","The Digital Counter","Penghitung dan penjumlahan","Putar penghitung atau jalankan penjumlahan 0011 + 0001 per kolom.",[
+ "Bayangkan odometer kendaraan. Dalam desimal, sesudah sembilan roda satuan kembali ke nol dan roda di kirinya bertambah satu.",
+ "Di biner, batas setiap roda hanya satu. Saat nol, nol, satu, satu ditambah satu, satuan dan posisi dua kembali ke nol, lalu posisi empat bertambah satu. Hasilnya nol, satu, nol, nol.",
+ "Nol tambah nol adalah nol. Nol tambah satu atau satu tambah nol adalah satu. Satu tambah satu adalah satu nol dalam biner. Tulis nol pada kolom itu dan bawa satu ke kolom kiri. Bila satu tambah satu ditambah bawaan satu, tulis satu dan tetap bawa satu." ]],
+ ["Lab Penyimpanan","The Digital Storage Lab","Bit dan byte","Ganti jumlah kubus dan amati percabangan kemungkinan kode.",[
+ "Bit adalah satu digit biner. Satu kubus dapat berisi nol atau satu. Delapan bit membentuk satu byte.",
+ "Setiap bit tambahan membuat tiap pola lama berakhir dengan nol atau satu. Jadi satu bit punya dua kombinasi, dua bit punya empat, tiga bit punya delapan, dan empat bit punya enam belas.",
+ "Delapan bit punya dua pangkat delapan, yaitu dua ratus lima puluh enam kombinasi. Nilai bilangan tanpa tanda mulai dari nol sampai dua ratus lima puluh lima. Nol ikut dihitung sebagai satu kombinasi." ]],
+ ["Mesin Pesan Rahasia","The Secret Message Machine","ASCII dan Unicode","Ketik nama untuk mengodekan teks. Terjemahkan juga beberapa byte ASCII.",[
+ "Komputer menggunakan aturan pengodean supaya sebuah bilangan dapat mewakili karakter. Dalam ASCII, huruf A kapital bernilai enam puluh lima. Dalam delapan bit, kodenya nol, satu, nol, nol, nol, nol, nol, satu.",
+ "ASCII standar punya seratus dua puluh delapan kode, dari nol sampai seratus dua puluh tujuh. ASCII membutuhkan tujuh bit. Dalam simulasi, satu nol di depan membuat setiap kode tampil sebagai satu byte.",
+ "Unicode menetapkan kode untuk lebih banyak karakter, seperti aksara dari berbagai bahasa dan emoji. UTF delapan adalah salah satu cara menyimpan kode Unicode sebagai byte." ]],
+ ["Studio Piksel","The Pixel Art Studio","Piksel dan RGB","Ubah papan 5 × 5. Geser pengatur cahaya merah, hijau, dan biru.",[
+ "Saat gambar diperbesar, terlihat kotak-kotak kecil bernama piksel. Pada simulasi hitam putih ini, nol berarti putih dan satu berarti hitam.",
+ "Baca kode dari kiri ke kanan, baris demi baris dari atas ke bawah. Untuk menyusun ulang gambar, kita juga perlu tahu lebarnya.",
+ "Banyak gambar berwarna memakai komponen merah, hijau, dan biru, atau RGB. Jika setiap komponen punya delapan bit, nilainya nol sampai dua ratus lima puluh lima. Campuran cahaya merah dan hijau penuh menghasilkan kuning." ]],
+ ["Dunia Digital","The Digital World","Penerapan teknologi","Pilih perangkat satu per satu, lalu nyalakan jaringan.",[
+ "Kamera menyimpan foto sebagai data piksel. Mikrofon mengukur gelombang suara pada banyak saat, lalu komputer menyimpan hasil ukur sebagai bilangan. Video menyusun banyak gambar dan biasanya menyertakan suara.",
+ "Dokumen menyimpan karakter dan aturan tata letak. Game menyimpan instruksi, aset, dan keadaan permainan. Media penyimpanan mempertahankan bit agar bisa dibaca kembali.",
+ "Saat dikirim melalui internet, data dibagi menjadi paket. Makna bit bergantung pada aturan pengodean. Foto, suara, teks, dan game memakai aturan berbeda, tetapi semuanya bisa disimpan dan diproses sebagai data biner." ]]
+];
+const MISSIONS=[
+ ["Light Control Challenge","Atur lampu gedung sesuai kode.", "lamp",0,0,3],
+ ["Treasure Hunt","Kumpulkan koin dengan memilih peti.", "coin",1,3,3],
+ ["Binary Cashier","Bayar tepat dengan uang biner.", "cash",1,5,3],
+ ["Candy Sorting Factory","Kelompokkan permen dan susun sisa.", "candy",3,6,3],
+ ["Robot Repair Mission","Aktifkan mata, lengan, kaki, dan pusat tenaga.", "robot",2,4,4],
+ ["Digital Door Escape","Buka tiga pintu dengan konversi.", "door",2,4,3],
+ ["Secret Agent Decoder","Terjemahkan pesan yang disandikan.", "ascii",4,9,3],
+ ["Pixel Restoration","Pulihkan gambar dari kode baris.", "pixel",4,10,3],
+ ["Binary Delivery","Arahkan paket ke gedung tujuan.", "delivery",2,4,3],
+ ["Save the Digital City","Pulihkan empat sistem kota.", "city",4,11,4],
+ ["Latihan konsep","Latih pemahaman dengan bank 56 soal.", "concept",0,2,3]
+];
+const LEVELS=["Beginner","Explorer","Technician","Engineer","Digital Master"];
+const DEVICES=[
+ ["Kamera","Foto digital merekam susunan piksel beserta nilai warnanya."],
+ ["Speaker","Komputer mengubah kumpulan hasil ukur suara kembali menjadi gelombang suara."],
+ ["Televisi","Video menyusun rangkaian gambar dan biasanya menyimpan trek audio."],
+ ["Laptop","Dokumen dapat menyimpan karakter, gambar, dan aturan tata letak."],
+ ["Konsol","Game menyimpan instruksi, model, audio, dan keadaan permainan."],
+ ["Penyimpanan","Media merekam keadaan fisik yang dapat dibaca kembali sebagai bit."],
+ ["Smartphone","Perangkat mengirim potongan data sebagai paket melalui jaringan."]
+];
+
+const bin=(n,width=1)=>n.toString(2).padStart(width,'0');
+const dec=code=>/^[01]+$/.test(code)?parseInt(code,2):NaN;
+const weights=width=>Array.from({length:width},(_,i)=>2**(width-1-i));
+const bits=(n,width)=>Array.from(bin(n,width),Number);
+const sum=values=>values.reduce((total,bit,i)=>total+bit*2**(values.length-i-1),0);
+const zeros=n=>Array(n).fill(0);
+function greedy(n,width=8){
+ return weights(width).map(weight=>{
+  const used=Number(n>=weight);n-=weight*used;
+  return {weight,used,left:n};
+ });
+}
+function divide(n){
+ const steps=[];
+ do{const quotient=Math.floor(n/2);steps.push({n,quotient,left:n%2});n=quotient;}while(n);
+ return {steps,code:steps.map(s=>s.left).reverse().join('')};
+}
+function addition(x,y,width=4){
+ const a=bin(x,width),b=bin(y,width),columns=[];
+ let carry=0;
+ for(let i=width-1;i>=0;i--){
+  const before=carry,total=Number(a[i])+Number(b[i])+carry;
+  carry=Math.floor(total/2);columns.push({a:a[i],b:b[i],before,digit:total%2,carry});
+ }
+ return {columns,code:(carry?String(carry):'')+columns.map(c=>c.digit).reverse().join('')};
+}
+function encode(text){
+ return /^[\x20-\x7e]*$/.test(text)?Array.from(text,ch=>[ch,ch.charCodeAt(0),bin(ch.charCodeAt(0),8)]):null;
+}
+function decode(text){
+ const parts=text.trim().split(/\s+/);
+ return parts.every(part=>/^[01]{8}$/.test(part)&&dec(part)>=32&&dec(part)<=126)?parts.map(part=>String.fromCharCode(dec(part))).join(''):null;
+}
+function shuffle(values){
+ const result=[...values];
+ for(let i=result.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[result[i],result[j]]=[result[j],result[i]];}
+ return result;
+}
+function fresh(key,pool,history){
+ const visited=(history[key]??[]).filter(item=>pool.includes(item));
+ const available=pool.filter(item=>!visited.includes(item));
+ const valid=available.length?available:pool.filter(item=>item!==visited.at(-1));
+ const choices=valid.length?valid:pool;
+ const item=choices[Math.floor(Math.random()*choices.length)];
+ history[key]=[...(available.length?visited:[]),item];
+ return item;
+}
+const words='BIT KODE DATA KOTA LAB PINTU CHIP KOIN ABAB KABEL LAMPU KUNCI JARING PESAN FOTO SUARA VIDEO GAMBAR KIRIM SIAP BIRU EMAS PUTIH API CERAH NURUL ILMI TOKO PAKET MESIN TEKS PETA PULIH AMAN PILIH BYTE'.split(' ');
+const products=['Roti madu','Susu vanila','Jus mangga','Biskuit cokelat','Sereal jagung','Teh lemon','Mi sayur','Apel merah','Yogurt stroberi','Kacang panggang','Wafer susu','Keripik kentang'];
+const customers='Rani Fikri Salma Adit Rafa Intan Kevin Zahra Mira Dimas Lina Sinta'.split(' ');
+const patternsRaw=['01110 11011 11111 01110 00100','00100 01110 11111 00100 00100','11111 10001 10101 10001 11111','10001 01010 00100 01010 10001','00100 01010 10001 01010 00100','11111 10000 11110 10000 10000','00100 01110 11111 10101 11111','10001 11011 10101 10001 10001','01110 10001 10101 10001 01110','00100 01110 00100 00100 01110','11111 00100 00100 00100 11111','11011 11111 11111 01110 00100'];
+const patterns=Array.from(new Set(patternsRaw.flatMap(code=>{
+ const rows=code.split(' '),mirror=rows.map(row=>Array.from(row).reverse().join(''));
+ return [rows,rows.slice().reverse(),mirror,mirror.slice().reverse()].map(r=>r.join(' '));
+})));
+const parts=['Mata','Lengan','Kaki','Pusat tenaga'];
+const cityZones=[['Jaringan listrik','lamp'],['Pusat komputer','add'],['Radio komunikasi','ascii'],['Distribusi perangkat','delivery']];
+function challenge(kind,level,step,history,scope){
+ const width=level===0?Math.max(kind==='delivery'?3:kind==='add'?2:1,Math.min(3,step+1)):level===1?4:level===2?5+step%2:8;
+ const key=scope+'/'+kind+'/'+level+'/'+width;
+ const pool=Array.from({length:2**width-1},(_,i)=>i+1);
+ const n=fresh(key+'/target',kind==='candy'?Array.from({length:64},(_,i)=>i+4):pool,history);
+ const q={kind,width,n,code:bin(n,width),step};
+ if(kind==='cash')Object.assign(q,{product:fresh('products',products,history),customer:fresh('customers',customers,history)});
+ if(kind==='candy')Object.assign(q,divide(n));
+ if(kind==='door')q.toDecimal=step%2===1;
+ if(kind==='robot')q.part=parts[step];
+ if(kind==='ascii'){
+  q.word=fresh('messages',words,history);q.codes=encode(q.word).map(row=>row[2]);
+ }
+ if(kind==='pixel')q.rows=fresh('patterns',patterns,history).split(' ');
+ if(kind==='delivery')q.choices=shuffle([n,...shuffle(pool.filter(value=>value!==n)).slice(0,3)]);
+ if(kind==='add'){
+  const operands=Array.from({length:2**(width-1)-1},(_,i)=>i+1);
+  q.a=fresh(key+'/first',operands,history);q.b=fresh(key+'/second',operands,history);
+ }
+ if(kind==='concept'){
+  const ids=BANK.filter(item=>item.level<=level+1).map(item=>item.id);
+  const id=fresh('concept-ids',ids,history);
+  q.question=BANK.find(item=>item.id===id);
+  q.choices=shuffle([0,1,2,3]);
+ }
+ return q;
+}
+
+const MARKS = [[0, 9.323, 19.005], [0, 14.837, 24.45], [0, 8.103, 23.37], [0, 12.388, 28.688], [0, 16.567, 23.858], [0, 8.521, 17.6], [0, 11.795, 23.893], [0, 12.202, 25.286], [0, 9.056, 23.266], [0, 7.337, 19.876], [0, 15.174, 29.663], [0, 10.124, 18.726], [0, 14.222, 26.029]];
+const $=(selector,scope=document)=>scope.querySelector(selector);
+const app=$('#app');
+const safe=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const dir=(filename)=>'assets/'+filename;
+const roomArt=index=>dir('room-'+index+'.webp');
+const missionArt=index=>dir('mission-'+index+'.webp');
+const rupiah=n=>'Rp'+(n*1000).toLocaleString('id-ID');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const save=(key,object)=>{try{localStorage.setItem('binary-academy:'+key,JSON.stringify(object));}catch{}};
+function restore(key,fallback){try{return JSON.parse(localStorage.getItem('binary-academy:'+key))??fallback;}catch{return fallback;}}
+const prefs={sound:false,muted:false,tempo:1,effects:false,quality:'auto',learn:'ordered',play:'adaptive',level:0,timer:false,...restore('preferences',{})};
+const stats={rooms:[],wins:{},levels:[],best:{},right:0,wrong:0,points:0,concepts:{},...restore('progress',{})};
+const historyData=restore('variations',{});
+const keepPrefs=()=>save('preferences',prefs);
+const keepStats=()=>save('progress',stats);
+const unlocked=()=>{let i=0;while(i<12&&stats.rooms.includes(i))i++;return i;};
+let page='home',room=0,mission=0,lesson=null,game=null,loop=0,introInterval=0,introTime=0,toastTimer=0,track=null,trackPart=-1,view=null,inFlight=null,cameraState=null,context=null;
+function message(text){$('#toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').textContent='';},3400);}
+function sound(hz=590){
+ if(!prefs.effects)return;
+ const AudioContext=window.AudioContext||window.webkitAudioContext;
+ if(!AudioContext)return;
+ try{
+  context??=new AudioContext();context.resume().catch(()=>{});
+  const tone=context.createOscillator(),volume=context.createGain(),now=context.currentTime;
+  tone.frequency.value=hz;volume.gain.setValueAtTime(.042,now);volume.gain.exponentialRampToValueAtTime(.001,now+.12);
+  tone.connect(volume).connect(context.destination);tone.start(now);tone.stop(now+.125);
+ }catch{}
+}
+const btn=(text,action,value='',cls='btn',attrs='')=>'<button type="button" class="'+cls+'" data-action="'+action+'" data-value="'+safe(value)+'" '+attrs+'>'+text+'</button>';
+const go=(label,route,cls='btn')=>'<a class="'+cls+'" href="#'+route+'">'+label+'</a>';
+const img=(src,attrs='')=>'<img src="'+src+'" alt="" decoding="async" '+attrs+'>';
+const choices=(options,selected)=>options.map(([key,label])=>'<option value="'+safe(key)+'"'+(String(key)===String(selected)?' selected':'')+'>'+safe(label)+'</option>').join('');
+const out=(content)=>'<div class="out mono">'+content+'</div>';
+const note=text=>'<p class="note">'+text+'</p>';
+function pageHead(section,title,copy){return '<div class="page-head"><p class="kicker">'+section+'</p><h1>'+title+'</h1><p>'+copy+'</p></div>';}
+function level(){
+ if(prefs.play==='free')return prefs.level;
+ const scores=Object.values(stats.best), completed=n=>scores.filter(score=>score>=n).length;
+ if(completed(3)>=2&&stats.right>=18)return 4;
+ if(completed(2)>=2&&stats.right>=12)return 3;
+ if(completed(1)>=2&&stats.right>=7)return 2;
+ return stats.right>=3?1:0;
+}
+function card(route,title,subtitle,art,tag,cls){return '<article class="'+cls+'">'+img(art,'loading="lazy"')+'<a href="#'+route+'">'+(tag?'<span class="kicker">'+tag+'</span>':'')+'<b>'+title+'</b><small>'+subtitle+'</small></a></article>';}
+function home(){
+ const next=Math.min(unlocked()+1,12);
+ return '<section class="hero">'+img(dir('cover.webp'),'fetchpriority="high"')+
+ '<div class="hero-copy"><p class="kicker">Petualangan Informatika SMP</p><h1>BINARY <span>ACADEMY</span></h1><h2 lang="en">The Secret Language of Computers</h2><p>Nyalakan lampu, hitung koin, dan pecahkan kode kota digital untuk memahami cara komputer membaca 0 dan 1.</p><div class="row">'+go(stats.rooms.length?'Lanjutkan belajar':'Mulai belajar','room/'+next,'btn primary')+go('Putar intro','intro')+'</div></div></section>'+
+ '<div class="tiles">'+card('learn','Learn','12 ruang pembelajaran',roomArt(0),'','tile')+card('play','Play','10 misi dan latihan konsep',missionArt(9),'','tile play')+card('progress','My Progress','Skor, materi, dan medali',roomArt(8),'','tile progress')+'</div>';
+}
+function mapLearn(){
+ const next=unlocked();
+ return pageHead('Learn','Ruang pembelajaran','Coba eksperimen di setiap ruang, lalu tandai materi yang sudah kamu pelajari.')+
+ '<div class="row"><label for="learn-mode">Cara belajar</label><select id="learn-mode">'+choices([['ordered','Belajar berurutan'],['free','Jelajah bebas']],prefs.learn)+'</select>'+go('Ruang '+(Math.min(next,11)+1),'room/'+(Math.min(next,11)+1),'btn primary')+'</div>'+
+ '<div class="map">'+LESSONS.map(([title,,topic],i)=>card('room/'+(i+1),title,stats.rooms.includes(i)?'Sudah dipelajari':i>next&&prefs.learn==='ordered'?'Selesaikan ruang sebelumnya':'Buka eksperimen',roomArt(i),String(i+1).padStart(2,'0')+' · '+topic,'map-card')).join('')+'</div>';
+}
+function mapPlay(){
+ return pageHead('Play','Dunia misi','Pilih tantangan. Target, kode, pesan, dan pola berubah setiap kali kamu bermain.')+
+ '<div class="playbar"><div class="row"><label for="play-mode">Mode</label><select id="play-mode">'+choices([['adaptive','Naik level otomatis'],['free','Latihan bebas']],prefs.play)+'</select><label for="level">Level</label><select id="level" '+(prefs.play==='adaptive'?'disabled':'')+'>'+choices(LEVELS.map((name,i)=>[i,(i+1)+' · '+name]),level())+'</select></div><label class="check"><input type="checkbox" id="timer" '+(prefs.timer?'checked':'')+'> Timer 90 detik di misi pilihan</label>'+go('Latihan 56 soal konsep','mission/11','btn gold')+'</div>'+
+ '<div class="map">'+MISSIONS.slice(0,10).map(([name,desc,kind,min],i)=>card('mission/'+(i+1),name,desc,missionArt(i),'Misi '+String(i+1).padStart(2,'0')+' · '+(stats.wins[kind]?'Selesai':level()<min&&prefs.play==='adaptive'?'Terbuka di '+LEVELS[min]:LEVELS[min]),'map-card mission')).join('')+'</div>';
+}
+function progressPage(){
+ const count=Object.keys(stats.wins).length,answerCount=stats.right+stats.wrong;
+ const medals=[stats.rooms.length&&'Penjelajah Lab',stats.rooms.length===12&&'Lulus 12 Ruang',count>=3&&'Teknisi Biner',stats.right>=20&&'Pemecah Kode',stats.wins.city&&'Penyelamat Kota'].filter(Boolean);
+ const revisits=Object.entries(stats.concepts).filter(([,data])=>data.wrong>0&&data.wrong>=data.right).sort((a,b)=>b[1].wrong-a[1].wrong);
+ return pageHead('My Progress','Perkembangan belajar','Progres disimpan di browser ini saat penyimpanan lokal tersedia.')+
+ '<div class="stats">'+[[stats.rooms.length+'/12','Ruang dipelajari'],[count+'/10','Misi selesai'],[(answerCount?Math.round(stats.right/answerCount*100):0)+'%','Penguasaan berdasarkan jawaban'],[stats.points,'Poin terkumpul']]
+ .map(([value,label])=>'<article class="stat"><strong>'+value+'</strong>'+label+'</article>').join('')+'</div>'+
+ '<div class="room-grid"><article class="stat"><h2>Hasil praktik</h2><p>Benar <b>'+stats.right+'</b> · Salah <b>'+stats.wrong+'</b></p><p>Level saat ini <b>'+LEVELS[level()]+'</b></p><p>Level diselesaikan · '+(stats.levels.length?stats.levels.slice().sort().map(i=>LEVELS[i]).join(', '):'Belum ada')+'</p><h2>Medali</h2>'+
+ (medals.length?medals.map(name=>'<span class="medal">'+name+'</span>').join(''):'<p>Selesaikan ruang pertama untuk membuka medali.</p>')+'</article>'+
+ '<article class="stat"><h2>Materi yang sudah dipelajari</h2>'+(stats.rooms.length?'<ul>'+stats.rooms.slice().sort((a,b)=>a-b).map(i=>'<li><a href="#room/'+(i+1)+'">'+LESSONS[i][0]+'</a></li>').join('')+'</ul>':'<p>Coba eksperimen pertamamu di Learn.</p>')+
+ '<h2>Materi untuk diulang</h2>'+(revisits.length?'<ul>'+revisits.map(([name,data])=>'<li><a href="#room/'+(data.room+1)+'">'+safe(name)+'</a> · '+data.wrong+' percobaan salah</li>').join('')+'</ul>':'<p>Materi akan muncul di sini jika kamu beberapa kali kesulitan.</p>')+'</article></div>';
+}
+function viewport(art,title){
+ return '<div id="viewport" class="viewport"><img class="background" src="'+art+'" alt=""><canvas id="mesh-canvas" aria-hidden="true"></canvas><span class="viewport-label" lang="en">'+title+'</span><div id="readout" class="readout"></div></div><div class="camera" aria-label="Kamera">'+
+ [['−','out','Perkecil'],['+','in','Perbesar'],['↔','pan','Geser kamera'],['⤾','rotate','Putar objek'],['Reset','reset','Reset kamera'],['Grafis','settings','Kualitas grafis']].map(([text,value,title])=>btn(text,'camera',value,'btn','title="'+title+'" aria-label="'+title+'"'+(value==='pan'?' aria-pressed="false"':''))).join('')+'<span id="camera-status" class="camera-status">100%</span></div>';
+}
+function heading(title,category,tab,indexText){
+ return '<div class="room-head"><div><div class="crumb"><a href="#'+tab+'">'+(tab==='learn'?'Peta ruang':'Peta misi')+'</a> / '+indexText+'</div><h1>'+title+'</h1></div><span class="mode">'+category+'</span></div>';
+}
+function audioControl(){
+ return '<div class="row audio">'+btn('Putar','audio','play')+btn('Jeda','audio','pause')+btn('Ulangi','audio','replay')+btn(prefs.muted?'Bunyikan':'Mute','audio','mute','btn','aria-pressed="'+prefs.muted+'"')+'<label for="tempo">Tempo</label><select id="tempo">'+choices([[.8,'0,8×'],[1,'1×'],[1.2,'1,2×']],prefs.tempo)+'</select></div>';
+}
+function roomPage(){
+ const [title,en,topic,,points]=LESSONS[room];
+ if(prefs.learn==='ordered'&&room>unlocked()&&!stats.rooms.includes(room)){
+  app.innerHTML=pageHead('Learn',title,'Selesaikan ruang sebelumnya atau pilih Jelajah Bebas.')+'<div class="row">'+go('Lanjutkan belajar','room/'+(unlocked()+1),'btn primary')+btn('Jelajah bebas','unlock','lesson')+go('Peta ruang','learn')+'</div>';return;
+ }
+ lesson=initLesson(room);
+ app.innerHTML=heading(title,'Learn · '+topic,'learn',(room+1)+' dari 12')+'<div class="room-grid"><section class="scene">'+viewport(roomArt(room),en)+'<p class="subtitle" id="subtitle" aria-live="off"></p><div id="experiment" class="lab"></div></section>'+
+ '<aside class="panel"><h2>Penjelasan</h2>'+audioControl()+points.map((paragraph,i)=>'<p class="copy" data-copy="'+i+'">'+safe(paragraph)+'</p>').join('')+
+ '<div class="next">'+(room?go('Sebelumnya','room/'+room):go('Peta ruang','learn'))+btn(room===11?'Selesai · ke Dunia Misi':'Selesai · ruang berikutnya','complete-room',room,'btn primary')+'</div></aside></div>';
+ renderLesson(false);startView();
+ if(prefs.sound)playAudio();
+}
+function intro(){
+ return '<section class="cinema" id="cinema" data-phase="0"><img id="intro-image" src="'+roomArt(9)+'" alt=""><div class="cinema-code" id="cinema-code" aria-hidden="true"></div><p class="kicker">Pembuka</p><h1 lang="en">The Secret Language<br>of Computers</h1><p class="subtitle" id="subtitle">'+safe(INTRO[0])+'</p>'+audioControl()+
+ '<div class="row">'+go('Lewati Intro','learn','btn gold')+btn('Adegan berikutnya','intro-next')+'</div></section>';
+}
+function introPart(part){
+ $('#cinema').dataset.phase=part;
+ $('#intro-image').src=roomArt([9,1,11][part]);$('#subtitle').textContent=INTRO[part];
+ $('#cinema-code').textContent=['','01001010 00110001 10101100','Teks · Foto · Musik · Video'][part];
+}
+function subtitle(part){
+ if(part===trackPart)return;
+ trackPart=part;
+ if(page==='intro'){introPart(part);return;}
+ if(page==='room'&&lesson){
+  $('#subtitle').textContent=LESSONS[room][4][part];
+  document.querySelectorAll('[data-copy]').forEach(el=>el.classList.toggle('active',Number(el.dataset.copy)===part));
+  if(!lesson.touched)syncExperiment(part);
+ }
+}
+function releaseTrack(){
+ if(!track)return;
+ track.pause();track.removeAttribute('src');track.load();track=null;trackPart=-1;
+}
+function playAudio(restart=false){
+ if(page!=='intro'&&(page!=='room'||!lesson))return;
+ const index=page==='intro'?0:room+1;
+ if(!track){
+  const audio=new Audio(dir('audio/'+index+'.mp3'));track=audio;audio.preload='metadata';audio.playbackRate=prefs.tempo;audio.muted=prefs.muted;
+  audio.addEventListener('timeupdate',()=>{
+   if(track!==audio)return;
+   let part=0;while(part<2&&audio.currentTime>=MARKS[index][part+1])part++;
+   subtitle(part);
+  });
+ }
+ if(restart){track.currentTime=0;trackPart=-1;}
+ if(!track.currentTime)subtitle(0);
+ track.play().catch(()=>{if(track)message('Sentuh Putar untuk memulai narasi. Teks tetap tersedia di layar.');});
+}
+function refreshAudioButton(){
+ const el=$('#audio-enable');el.setAttribute('aria-pressed',String(prefs.sound));el.setAttribute('aria-label',prefs.sound?'Matikan narasi otomatis':'Aktifkan narasi otomatis');
+}
+function acceptVisual(data){
+ const readout=$('#readout');
+ if(readout)readout.textContent=data.readout??'';
+ if(view)view.update(data);
+}
+function refreshVisual(){
+ if(page==='room'&&lesson)acceptVisual(lessonVisual());
+ if(page==='mission'&&game)acceptVisual(missionVisual());
+}
+function quality(){
+ if(prefs.quality!=='auto')return prefs.quality;
+ return innerWidth<650||navigator.deviceMemory&&navigator.deviceMemory<=4?'medium':'high';
+}
+function loadView(){
+ const canvas=$('#mesh-canvas'),viewport=$('#viewport');
+ if(!canvas)return;
+ const mode=quality();
+ if(mode==='low'){viewport.classList.add('fallback');updateCamera();return;}
+ inFlight??=new Promise(resolve=>{
+  const script=document.createElement('script');script.src='scene3d.js';script.onload=()=>resolve(true);script.onerror=()=>resolve(false);document.head.append(script);
+ });
+ inFlight.then(loaded=>{
+  if(!canvas.isConnected||canvas!==$('#mesh-canvas'))return;
+  if(loaded&&window.Academy3D){
+   try{view=window.Academy3D(canvas,mode,reduced);}catch{view=null;}
+  }
+  viewport.classList.toggle('three',Boolean(view));viewport.classList.toggle('fallback',!view);updateCamera();refreshVisual();
+ });
+}
+function updateCamera(){
+ const el=$('#viewport');
+ if(!el||!cameraState)return;
+ el.style.setProperty('--zoom',cameraState.zoom*1.05);el.style.setProperty('--px',cameraState.x+'px');el.style.setProperty('--py',cameraState.y+'px');el.style.setProperty('--turn',cameraState.yaw+'rad');
+ $('#camera-status').textContent=(el.classList.contains('fallback')?'Mode ringan · ':'')+Math.round(cameraState.zoom*100)+'%';
+ if(view)view.camera(cameraState);
+}
+function setupCamera(value){
+ const el=$('#viewport');
+ if(value==='settings'){
+  const dialog=$('#settings');$('#quality').value=prefs.quality;$('#effects').checked=prefs.effects;
+  if(typeof dialog.showModal==='function')dialog.showModal();else dialog.setAttribute('open','');
+  return;
+ }
+ if(value==='in')cameraState.zoom=Math.min(1.9,cameraState.zoom+.15);
+ if(value==='out')cameraState.zoom=Math.max(.8,cameraState.zoom-.15);
+ if(value==='rotate')cameraState.yaw+=.37;
+ if(value==='reset')Object.assign(cameraState,{zoom:1,yaw:0,x:0,y:0});
+ if(value==='pan'){cameraState.pan=!cameraState.pan;el.classList.toggle('panning',cameraState.pan);$('.camera [data-value=pan]').setAttribute('aria-pressed',String(cameraState.pan));}
+ updateCamera();
+}
+function startView(){
+ cameraState={zoom:1,x:0,y:0,yaw:0,pan:false};
+ const el=$('#viewport');let pointer=null,previousX=0,previousY=0;
+ el.addEventListener('pointerdown',event=>{
+  if(!cameraState.pan)return;
+  pointer=event.pointerId;el.setPointerCapture(pointer);previousX=event.clientX;previousY=event.clientY;
+ });
+ el.addEventListener('pointermove',event=>{
+  if(event.pointerId!==pointer)return;
+  cameraState.x=Math.max(-110,Math.min(110,cameraState.x+event.clientX-previousX));cameraState.y=Math.max(-80,Math.min(80,cameraState.y+event.clientY-previousY));previousX=event.clientX;previousY=event.clientY;updateCamera();
+ });
+ const end=()=>{pointer=null;};el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('click',event=>{
+  if(cameraState.pan||!view)return;
+  const index=view.pick(event.clientX,event.clientY);
+  if(index===null)return;
+  const [action,value]=page==='room'?lessonPick(index):missionPick(index);
+  const control=action&&$('[data-action="'+action+'"][data-value="'+value+'"]',app);
+  if(control)handle(control);
+ });
+ loadView();
+}
+function route(){
+ if(location.hash==='#app')return;
+ clearInterval(loop);clearInterval(introInterval);releaseTrack();
+ if(view){view.dispose();view=null;}
+ lesson=null;game=null;
+ const [key,num]=location.hash.slice(1).split('/');
+ page=['home','learn','play','progress','intro','room','mission'].includes(key)?key:'home';
+ room=Math.max(0,Math.min(11,(parseInt(num,10)||1)-1));
+ mission=Math.max(0,Math.min(10,(parseInt(num,10)||1)-1));
+ document.body.classList.toggle('dark',page==='play'||page==='mission');
+ document.querySelectorAll('nav a').forEach(a=>{
+  if(a.hash==='#'+({room:'learn',mission:'play'}[page]??page))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
+ });
+ if(page==='home')app.innerHTML=home();
+ if(page==='learn')app.innerHTML=mapLearn();
+ if(page==='play')app.innerHTML=mapPlay();
+ if(page==='progress')app.innerHTML=progressPage();
+ if(page==='room')roomPage();
+ if(page==='mission')missionPage();
+ if(page==='intro'){
+  app.innerHTML=intro();introTime=0;
+  introInterval=setInterval(()=>{if(!track&&introTime<20){introTime++;const part=Math.min(2,Math.floor(introTime/7));if($('#cinema').dataset.phase!==String(part))introPart(part);}},1000);
+  if(prefs.sound)playAudio();
+ }
+ app.dataset.route=page+(page==='room'?'/'+(room+1):page==='mission'?'/'+(mission+1):'');
+ const title=$('h1',app);
+ if(title){title.tabIndex=-1;if(key)title.focus({preventScroll:true});}
+ scrollTo(0,0);refreshAudioButton();
+}
+
+const initialPixels=Array.from(patternsRaw[11].replaceAll(' ',''),Number);
+const lineRows=values=>Array.from({length:5},(_,i)=>values.slice(i*5,i*5+5).join(''));
+const numberTile=(value,action,identifier=value,attributes='')=>btn(safe(value),action,identifier,'numtile',attributes);
+function bitGrid(values,labels,action,marked=-1,drag=false){
+ return '<div class="bit-grid" style="--count:'+values.length+'">'+values.map((bit,i)=>{
+  const cls='bit'+(i===marked?' focused':'');
+  const inner='<span>'+labels[i]+'</span><b>'+bit+'</b>';
+  return action?btn(inner,action,i,cls,'aria-pressed="'+Boolean(bit)+'" aria-label="'+safe(labels[i])+', bit '+bit+'"'+(drag?' data-drag':'')):'<div class="'+cls+(bit?' on':'')+'">'+inner+'</div>';
+ }).join('')+'</div>';
+}
+function pixelGrid(data,action){
+ return '<div class="pixels" aria-label="Papan piksel 5 kali 5">'+data.map((v,i)=>btn('',action,i,'pixel','aria-pressed="'+Boolean(v)+'" aria-label="Baris '+(Math.floor(i/5)+1)+', kolom '+(i%5+1)+'"')).join('')+'</div>';
+}
+function table(headers,rows){
+ return '<div class="scroll-table"><table><thead><tr>'+headers.map(s=>'<th scope="col">'+s+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map((v,i)=>'<td'+(i===row.length-1?' class="mono"':'')+'>'+safe(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+}
+function renderInside(node,html){
+ const focused=node.contains(document.activeElement)?document.activeElement:null;
+ const {action,value}=focused?.dataset??{};
+ node.innerHTML=html;
+ if(action)Array.from(node.querySelectorAll('[data-action]')).find(el=>el.dataset.action===action&&el.dataset.value===value)?.focus({preventScroll:true});
+}
+function initLesson(index){
+ return {touched:false,bits:zeros(index===0?3:index===3||index===8?8:4),width:4,step:0,count:index===8?1:5,signal:null,tiles:[],example:11,amount:13,counter:0,auto:false,mode:'count',text:'A',ascii:'encode',quiet:false,rgb:[255,170,0],pixels:initialPixels.slice(),zoom:0,device:0,network:false};
+}
+function range(id,label,value,max){return '<label class="adjust" for="'+id+'">'+label+' <input id="'+id+'" type="range" min="0" max="'+max+'" value="'+value+'"><b id="'+id+'-value">'+value+'</b></label>';}
+function select(id,label,vals,value){return '<label class="adjust" for="'+id+'">'+label+' <select id="'+id+'">'+choices(vals,value)+'</select></label>';}
+function ordered(rows){return '<ol class="list">'+rows.map((line,i)=>'<li class="'+(i===rows.length-1?'active':'')+'">'+line+'</li>').join('')+'</ol>';}
+function lessonTemplate(){
+ const l=lesson;
+ const next=(label='Langkah berikut')=>btn(label,'lesson-step','','btn primary');
+ const reset=(label='Atur ulang')=>btn(label,'lesson-reset');
+ const actionBits=(labels,marked=-1,drag=false)=>bitGrid(l.bits,labels,'lesson-bit',marked,drag);
+ if(room===0)return actionBits(['Kiri','Tengah','Kanan'])+out('Kode <span id="lamp-code">'+l.bits.join('')+'</span>')+reset();
+ if(room===1)return '<div class="row">'+btn('Kirim sinyal rendah','lesson-signal',0)+btn('Kirim sinyal tinggi','lesson-signal',1,'btn primary')+'</div>'+(l.signal===null?'':out('Transistor → prosesor · '+(l.signal?'Tinggi = 1':'Rendah = 0')));
+ if(room===2)return range('apple','Jumlah apel',l.count,20)+out('<span id="apple-result">'+l.count+'₁₀ = '+bin(l.count)+'₂</span>')+
+ '<div class="numtiles" aria-label="Digit desimal">'+Array.from({length:10},(_,i)=>numberTile(i,'lesson-tile',i,'data-drag')).join('')+'</div><div class="numtiles" aria-label="Digit biner">'+[0,1].map(i=>numberTile(i,'lesson-tile',i,'data-drag aria-label="Balok biner '+i+'"')).join('')+'</div>'+
+ '<div class="drop" data-drop="lesson-tile">'+(l.tiles.length?l.tiles.map((v,i)=>numberTile(v,'lesson-remove-tile',i,'aria-label="Hapus balok '+v+'"')).join(''):'Tempatkan balok di sini')+'</div>'+
+ '<details><summary>Bandingkan 0 sampai 20</summary>'+table(['Desimal','Biner'],Array.from({length:21},(_,i)=>[i,bin(i)]))+'</details>';
+ if(room===3)return actionBits(weights(8),7-l.step)+out(l.bits.join('')+'₂ · '+sum(l.bits)+' koin')+
+ note(l.step?'2<sup>'+l.step+'</sup> = '+(2**(l.step-1))+' × 2 = '+2**l.step+' koin':'2<sup>0</sup> = 1 koin sebelum penggandaan')+
+ '<div class="row">'+next(l.step===7?'Kembali ke 1 koin':'Gandakan')+reset()+'</div>';
+ if(room===4){
+  const values=weights(l.width),code=bits(l.example,l.width);
+  return select('coin-example','Contoh kode',[[11,'1011 · 4 bit'],[45,'101101 · 6 bit'],[179,'10110011 · 8 bit']],l.example)+
+  bitGrid(l.bits,values,null,l.step-1)+out(code.join('')+'₂'+(l.step?' = '+code.slice(0,l.step).map((bit,i)=>'('+bit+' × '+values[i]+')').join(' + ')+(l.step<l.width?' + …':''):'')+
+   (l.step===l.width?'<br>= '+code.map((bit,i)=>bit*values[i]).join(' + ')+' = '+l.example+'₁₀':''))+
+  '<div class="row">'+(l.step<l.width?next():btn('Ulangi perhitungan','lesson-replay'))+'<span class="small">Koin terkumpul · '+sum(l.bits)+'</span></div>';
+ }
+ if(room===5){
+  const value=sum(l.bits);
+  return select('cash-width','Pecahan tersedia',[[4,'Empat pecahan'],[8,'Delapan pecahan']],l.width)+actionBits(weights(l.width).map(rupiah),l.step-1,true)+
+  '<div class="drop" data-drop="lesson-bit">Kasir · '+rupiah(value)+' dari '+rupiah(13)+'</div>'+
+  out(l.bits.join('')+'₂ · '+(value<=13?'Sisa ':'Kelebihan ')+rupiah(Math.abs(13-value)))+
+  (l.step?ordered(greedy(13,l.width).slice(0,l.step).map(item=>(item.used?'Ambil ':'Lewati ')+rupiah(item.weight)+', sisa '+rupiah(item.left))):'')+
+  (l.step<l.width?next('Putar langkah pembayaran'):btn('Ulangi pembayaran','lesson-replay'))+'<p class="small">Pecahan khusus simulasi pembelajaran.</p>';
+ }
+ if(room===6){
+  const {steps,code}=divide(l.amount);
+  return '<label class="adjust" for="candy-amount">Jumlah permen <input id="candy-amount" type="number" min="0" max="255" value="'+l.amount+'" inputmode="numeric"></label>'+
+  ordered(steps.slice(0,l.step).map(s=>s.n+' ÷ 2 = '+s.quotient+' pasangan, sisa <b>'+s.left+'</b>'))+
+  (l.step===steps.length?out((l.amount?'Baca dari tahap terakhir ↑ ':'')+code+'₂'):'')+
+  (l.step<steps.length?next(l.step?'Jalankan tahap berikut':'Masukkan ke mesin'):btn('Ulangi mesin','lesson-replay'));
+ }
+ if(room===7){
+  const calc=addition(3,1),item=calc.columns[l.step-1],roll=l.counter>0&&(l.counter-1)%2;
+  return '<div class="row">'+btn('Penghitung','counter-mode','count','btn','aria-pressed="'+(l.mode==='count')+'"')+btn('Penjumlahan','counter-mode','add','btn','aria-pressed="'+(l.mode==='add')+'"')+'</div>'+
+  (l.mode==='count'?out(String(l.counter).padStart(2,'0')+'₁₀ → '+bin(l.counter,4)+'₂')+
+   (roll?note(l.counter===10?'Odometer desimal berpindah dari 09 ke 10. Biner berpindah dari 1001 ke 1010.':'Roda biner kanan kembali ke nol dan membawa satu ke kiri.'):'')+
+   '<div class="row">'+btn('−1','counter-shift',-1)+btn('+1','counter-shift',1,'btn primary')+btn('Reset','counter-shift',0)+btn(l.auto?'Hentikan':'Putar otomatis','counter-auto')+'</div>':
+   out('0011 + 0001 = '+calc.columns.slice(0,l.step).reverse().map(c=>c.digit).join('').padStart(4,'·'))+
+   (item?note('Kolom '+l.step+' dari kanan · '+item.a+' + '+item.b+' + bawaan '+item.before+'. Tulis '+item.digit+', bawa '+item.carry+'.'):'')+
+   (l.step<4?next('Putar kolom berikut'):btn('Ulangi penjumlahan','lesson-replay')));
+ }
+ if(room===8){
+  const k=Math.min(l.count,4);
+  return select('cube-count','Jumlah bit',[1,2,3,4,8].map(i=>[i,i+' bit']),l.count)+bitGrid(l.bits.slice(0,l.count),Array.from({length:l.count},(_,i)=>'Bit '+(i+1)),'lesson-bit')+
+  out(2**l.count+' kombinasi · nilai 0–'+(2**l.count-1)+(l.count===8?' · 1 byte':''))+
+  (l.count===8?note('Empat bit depan dan empat bit belakang masing-masing punya 16 pola. Jadi kombinasi lengkapnya 16 × 16.'):'')+
+  '<div class="branches" aria-label="Percabangan pola">'+Array.from({length:2**Math.max(k-1,0)},(_,i)=>'<span class="mono">'+(k>1?bin(i,k-1)+' ↳ ':'')+bin(i*2,k)+' · '+bin(i*2+1,k)+'</span>').join('')+'</div>';
+ }
+ if(room===9){
+  const encodeMode=l.ascii==='encode';
+  return '<div class="row">'+btn('Teks ke biner','ascii-mode','encode','btn','aria-pressed="'+encodeMode+'"')+btn('Biner ke teks','ascii-mode','decode','btn','aria-pressed="'+!encodeMode+'"')+btn('Pesan rahasia','ascii-secret')+'</div>'+
+  '<label class="field" for="ascii-text">'+(encodeMode?'Teks ASCII yang dapat dicetak':'Kode 8 bit, dipisahkan spasi')+'<textarea id="ascii-text" rows="2" maxlength="216" spellcheck="false">'+safe(l.text)+'</textarea></label>'+
+  btn(encodeMode?'Kodekan':'Terjemahkan','ascii-run','','btn primary')+'<div id="ascii-result" aria-live="polite">'+(l.quiet?'Coba terjemahkan pesan ini.':asciiResult(encodeMode?encode(l.text):decode(l.text)))+'</div>';
+ }
+ if(room===10){
+  return '<div class="row">'+btn('Perbesar gambar','pixel-zoom')+btn('Bersihkan','pixel-clear')+btn('Gambar awal','pixel-restore')+'</div><div class="pixel-wrap" style="margin:8px 0">'+pixelGrid(l.pixels,'lesson-pixel')+'<pre class="pixel-code" id="pixel-code">'+lineRows(l.pixels).join('\n')+'</pre></div>'+
+  '<p class="small">Urutan baca · 5 bit per baris, kiri ke kanan.</p><div class="rgb">'+['Merah','Hijau','Biru'].map((name,i)=>'<label for="rgb-'+i+'">'+name+' <input id="rgb-'+i+'" type="range" min="0" max="255" value="'+l.rgb[i]+'"><b id="rgb-val-'+i+'">'+l.rgb[i]+'</b></label>').join('')+'</div>'+
+  '<div id="swatch" class="swatch" style="background:rgb('+l.rgb.join(',')+')" aria-label="Warna campuran RGB"></div>';
+ }
+ return '<div class="row">'+DEVICES.map(([name],i)=>btn(name,'lesson-device',i,'btn','aria-pressed="'+(i===l.device)+'"')).join('')+'</div>'+
+ note('<b>'+DEVICES[l.device][0]+'</b> · '+DEVICES[l.device][1])+btn(l.network?'Putuskan jaringan':'Nyalakan jaringan','lesson-network','','btn primary');
+}
+function asciiResult(value){
+ if(value===null)return '<p class="feedback">Gunakan teks ASCII yang dapat dicetak atau byte dengan nilai 32 sampai 126.</p>';
+ if(typeof value==='string')return out(safe(value));
+ return value.length?table(['Karakter','Desimal','Biner'],value.map(([ch,n,code])=>[ch===' '?'Spasi':ch,n,code])):'';
+}
+function renderLesson(preserve=true){
+ const node=$('#experiment');
+ if(!node)return;
+ const html='<h2>Eksperimen</h2><p>'+LESSONS[room][3]+'</p>'+lessonTemplate();
+ if(preserve)renderInside(node,html);else node.innerHTML=html;
+ refreshVisual();
+}
+function lessonVisual(){
+ const l=lesson,n=sum(l.bits);
+ if(room===0)return {kind:'lamp',bits:l.bits,readout:l.bits.join('')};
+ if(room===1)return {kind:'board',lit:l.signal,readout:l.signal===null?'':'Sinyal '+l.signal};
+ if(room===2)return {kind:'apple',count:l.count,readout:l.count+'₁₀ = '+bin(l.count)+'₂'};
+ if(room===3||room===4)return {kind:'coin',bits:l.bits,weights:weights(l.bits.length),focus:room===3?7-l.step:l.step-1,readout:n+' koin'};
+ if(room===5)return {kind:'cash',bits:l.bits,weights:weights(l.width),readout:rupiah(n)+' / '+rupiah(13)};
+ if(room===6){
+  const phase=divide(l.amount).steps[l.step-1];
+  return {kind:'candy',count:phase?.n??l.amount,pairs:phase?.quotient,left:phase?.left,readout:phase?phase.n+' ÷ 2 = '+phase.quotient+' · sisa '+phase.left:l.amount+' permen'};
+ }
+ if(room===7){
+  const code=l.mode==='count'?bin(l.counter,4):addition(3,1).columns.slice(0,l.step).reverse().map(c=>c.digit).join('').padStart(4,'–');
+  return {kind:'counter',code,readout:code+'₂'};
+ }
+ if(room===8)return {kind:'cube',bits:l.bits.slice(0,l.count),readout:2**l.count+' kombinasi'};
+ if(room===9)return {kind:'terminal',code:l.ascii==='encode'?encode(l.text)?.[0]?.[2]:l.text.trim().split(/\s+/)[0],readout:l.ascii==='encode'?l.text.slice(0,13):'Terminal ASCII'};
+ if(room===10)return {kind:'pixel',bits:l.pixels,rgb:l.rgb,readout:'Piksel 5 × 5'};
+ return {kind:'devices',active:l.device,lit:l.network,readout:l.network?'Jaringan aktif':DEVICES[l.device][0]};
+}
+function lessonPick(index){
+ return [{0:'lesson-bit',3:'lesson-bit',5:'lesson-bit',8:'lesson-bit',10:'lesson-pixel',11:'lesson-device'}[room],index];
+}
+function syncExperiment(part){
+ const l=lesson;
+ if(room===0)l.bits=part===0?[0,0,0]:[1,0,1];
+ if(room===1)l.signal=part===0?null:part-1;
+ if(room===2)l.count=[5,10,2][part];
+ if(room===3)l.step=[0,4,7][part];
+ if(room===4){l.step=[0,2,4][part];l.bits=bits(11,4).map((bit,i)=>i<l.step?bit:0);}
+ if(room===5){l.step=[0,1,4][part];l.bits=bits(13,4).map((bit,i)=>i<l.step?bit:0);}
+ if(room===6)l.step=[1,2,4][part];
+ if(room===7){l.counter=part===0?10:4;l.mode=part===2?'add':'count';l.step=part===2?4:0;}
+ if(room===8)l.count=[1,3,8][part];
+ if(room===10&&part===2)l.rgb=[255,255,0];
+ if(room===11)l.network=part===2;
+ renderLesson(false);
+}
+function setFlags(node,value){node.setAttribute('aria-pressed',String(Boolean(value)));}
+function lessonAction(action,value,node){
+ const l=lesson,i=Number(value);
+ l.touched=true;
+ if(action==='lesson-bit'){
+  l.bits[i]=1-l.bits[i];
+  if(l.bits[i]&&(room===3||room===5))throwTokens(node,$('.drop',app)??$('#readout'),room===5?1:Math.min(7,weights(l.bits.length)[i]),room===5);
+ }
+ if(action==='lesson-signal')l.signal=i;
+ if(action==='lesson-tile'&&l.tiles.length<12)l.tiles.push(value);
+ if(action==='lesson-remove-tile')l.tiles.splice(i,1);
+ if(action==='lesson-reset'){clearInterval(loop);lesson=initLesson(room);lesson.touched=true;}
+ if(action==='lesson-replay'){l.step=0;l.bits=zeros(l.width);}
+ if(action==='lesson-step'){
+  l.step=room===3?(l.step+1)%8:l.step+1;
+  if(room===4||room===5){
+   l.bits=bits(room===4?l.example:13,l.width).map((bit,i)=>i<l.step?bit:0);
+   if(l.bits[l.step-1])throwTokens(node,$('.drop',app)??$('#readout'),room===5?1:Math.min(7,weights(l.width)[l.step-1]),room===5);
+  }
+ }
+ if(action==='counter-mode'){l.mode=value;l.step=0;l.auto=false;clearInterval(loop);}
+ if(action==='counter-shift')l.counter=i?(l.counter+i+16)%16:0;
+ if(action==='counter-auto'){
+  l.auto=!l.auto;clearInterval(loop);
+  if(l.auto)loop=setInterval(()=>{l.counter=(l.counter+1)%16;renderLesson(false);},1100);
+ }
+ if(action==='ascii-mode'){l.ascii=value;l.text=value==='encode'?'A':'01000001';l.quiet=false;}
+ if(action==='ascii-secret'){l.ascii='decode';l.text=encode(words[Math.floor(Math.random()*words.length)]).map(row=>row[2]).join(' ');l.quiet=true;}
+ if(action==='ascii-run'){
+  l.quiet=false;const result=l.ascii==='encode'?encode(l.text):decode(l.text);
+  $('#ascii-result').innerHTML=asciiResult(result);$('#ascii-text').setAttribute('aria-invalid',String(result===null));refreshVisual();return;
+ }
+ if(action==='lesson-pixel'){
+  l.pixels[i]=1-l.pixels[i];setFlags(node,l.pixels[i]);$('#pixel-code').textContent=lineRows(l.pixels).join('\n');refreshVisual();return;
+ }
+ if(action==='pixel-clear')l.pixels=zeros(25);
+ if(action==='pixel-restore')l.pixels=initialPixels.slice();
+ if(action==='pixel-zoom'){l.zoom=(l.zoom+1)%3;cameraState.zoom=[1,1.3,1.65][l.zoom];updateCamera();}
+ if(action==='lesson-device')l.device=i;
+ if(action==='lesson-network')l.network=!l.network;
+ renderLesson();
+}
+
+const missionHints={
+ lamp:['Baca kode dari kiri ke kanan. Satu berarti menyala.','Cocokkan kode dengan lampu satu posisi demi satu.'],
+ coin:['Jumlahkan bobot peti terbuka, bukan jumlah petinya.','Pilih peti terbesar yang muat, lalu hitung sisa koin.'],
+ cash:['Periksa selisih jumlah uang dengan harga. Setiap pecahan tersedia satu lembar.','Mulai dari pecahan terbesar yang muat di sisa pembayaran.'],
+ candy:['Jumlah pasangan lanjut ke tahap berikutnya. Untuk kode, catat angka sisa.','Mulai menyusun dari sisa tahap terakhir.'],
+ robot:['Tulis bobot 1, 2, 4, 8 dari kanan. Aktifkan bobot yang diperlukan.','Mulai dengan bobot terbesar yang masih muat pada sisa.'],
+ door:['Perhatikan arah konversi. Bobot biner berlipat dua dari kanan ke kiri.','Untuk kode biner yang diketahui jumlahkan bobot aktif. Untuk desimal yang diketahui pilih bobot terbesar yang muat.'],
+ ascii:['Pecah kode menjadi blok delapan bit. Tiap blok mewakili satu huruf.','Jumlahkan bobot aktif, lalu cari nilai itu dalam tabel ASCII.'],
+ pixel:['Nol adalah putih, satu adalah hitam. Periksa baris dan kolom.','Kerjakan satu baris dari kiri ke kanan sebelum berpindah ke bawah.'],
+ delivery:['Nomor gedung memakai desimal. Jumlahkan bobot dari tanda 1 pada label paket.','Tempat paling kanan berbobot satu. Bobot digandakan setiap pindah ke kiri.'],
+ add:['Ratakan dua kode di kanan dan jumlahkan per kolom.','Bila hasil kolom dua, tulis nol dan bawa satu. Bila tiga, tulis satu dan bawa satu.']
+};
+const timedKinds=['lamp','coin','door','delivery'];
+function missionPage(){
+ const [name,,kind,min,,rounds]=MISSIONS[mission],rank=level();
+ if(prefs.play==='adaptive'&&rank<min){
+  app.innerHTML=pageHead('Play',name,'Misi ini terbuka saat mencapai '+LEVELS[min]+'. Kamu juga bisa mencobanya lewat Latihan Bebas.')+'<div class="row">'+btn('Main di Latihan Bebas','unlock',min,'btn gold')+go('Kembali ke peta misi','play')+'</div>';
+  return;
+ }
+ game={name,kind,rank,stage:0,rounds,zones:shuffle(cityZones),done:false};
+ newRound();
+ app.innerHTML=heading(name,'Play · Dunia Misi','play',LEVELS[rank])+
+ '<div class="room-grid"><section class="scene">'+viewport(mission===10?roomArt(8):missionArt(mission),kind==='city'?'Pusat kendali kota':name)+
+ '<div class="lab"><div id="mobile-goal" class="mobile-goal"></div><h2>Konsol misi</h2><div id="controls"></div></div></section>'+
+ '<aside class="panel"><div class="row"><span class="chip" id="round-label"></span><span class="chip" id="clock" hidden></span><span class="chip" id="score"></span></div>'+
+ '<div class="desktop-goal" id="desktop-goal"></div><div id="feedback" class="feedback" role="status"></div><div id="actions" class="row"></div></aside></div>';
+ if(kind==='city')$('#viewport').classList.add('offline');
+ renderRound();startView();
+}
+function newRound(){
+ const g=game;
+ clearInterval(loop);
+ const type=g.kind==='city'?g.zones[g.stage][1]:g.kind;
+ const q=challenge(type,g.kind==='concept'&&prefs.play==='adaptive'?level():g.rank,g.stage,historyData,g.kind);
+ save('variations',historyData);
+ Object.assign(g,{q,bits:zeros(q.width),pixels:zeros(25),measure:0,order:[],guess:'',choice:null,solved:false,expired:false,wrong:0,hints:0,time:90});
+ if(type==='pixel'){
+  const indices=shuffle(Array.from({length:25},(_,i)=>i)).slice(0,8);
+  g.pixels=Array.from(q.rows.join(''),(bit,i)=>Number(bit)&&indices.includes(i)?1:0);
+ }
+}
+function targetText(){
+ const {q}=game;
+ if(q.kind==='lamp')return ['Nyalakan lampu sesuai kode. Baca posisi dari kiri.',q.code+'₂'];
+ if(q.kind==='coin')return ['Buka peti yang jumlah koinnya sama dengan target.',q.n+' koin'];
+ if(q.kind==='cash')return [q.customer+' membeli '+q.product+'. Seret uang ke kasir atau ketuk pecahan.',rupiah(q.n)];
+ if(q.kind==='candy')return ['Operasikan mesin sampai tidak ada pasangan. Susun kartu sisa di baki menurut urutan baca.',q.n+' permen'];
+ if(q.kind==='robot')return ['Masukkan kode untuk mengaktifkan '+q.part.toLowerCase()+' robot.',q.n+'₁₀'];
+ if(q.kind==='door')return [q.toDecimal?'Ubah kode pintu ke desimal.':'Ubah nomor akses ke biner.',q.toDecimal?q.code+'₂':q.n+'₁₀'];
+ if(q.kind==='ascii')return ['Terjemahkan pesan ASCII. Setiap delapan bit mewakili satu huruf.',q.codes.join(' ')];
+ if(q.kind==='pixel')return ['Buat ulang gambar. Satu baris berisi lima bit, 0 putih dan 1 hitam.',q.rows.join('<br>')];
+ if(q.kind==='delivery')return ['Antarkan paket ke gedung dengan alamat desimal yang tepat.',q.code+'₂'];
+ if(q.kind==='add')return ['Jumlahkan kedua bilangan ini. Masukkan hasilnya dalam biner.',bin(q.a,q.width)+' + '+bin(q.b,q.width)];
+ return [LESSONS[q.question.room-1][2],safe(q.question.question)];
+}
+function controls(){
+ const g=game,q=g.q;
+ if(['lamp','coin','cash'].includes(q.kind)){
+  const names=q.kind==='lamp'?g.bits.map((_,i)=>'L'+(i+1)):q.kind==='cash'?weights(q.width).map(rupiah):weights(q.width);
+  return bitGrid(g.bits,names,'game-bit',-1,q.kind==='cash')+(q.kind==='lamp'?out(g.bits.join('')):q.kind==='cash'?'<div class="drop" data-drop="game-bit">Uang di kasir · '+rupiah(sum(g.bits))+'</div>':out(sum(g.bits)+' koin terkumpul'));
+ }
+ if(q.kind==='candy'){
+  const done=g.measure===q.steps.length;
+  return ordered(q.steps.slice(0,g.measure).map((s,i)=>s.n+' ÷ 2 = '+s.quotient+' pasangan · sisa '+s.left+
+  (done&&!g.order.includes(i)?' '+numberTile(s.left,'game-card',i,'data-drag aria-label="Ambil sisa tahap '+(i+1)+'"'):'')))+
+  (done?'<div class="drop" data-drop="game-card">'+(g.order.length?g.order.map((step,i)=>numberTile(q.steps[step].left,'game-remove',i,'aria-label="Keluarkan kartu ke-'+(i+1)+'"')).join(''):'Susun kartu di sini')+'</div>':btn(g.measure?'Kelompokkan lagi':'Jalankan mesin','game-measure','','btn primary'));
+ }
+ if(q.kind==='pixel')return pixelGrid(g.pixels,'game-pixel')+'<div class="row" style="margin-top:8px">'+btn('Kosongkan papan','game-pixel-clear')+'</div>';
+ if(q.kind==='delivery'||q.kind==='concept'){
+  return '<div class="choices">'+q.choices.map(value=>btn(q.kind==='delivery'?'Gedung '+value:safe(q.question.options[value]),'game-choice',value,'btn','aria-pressed="'+(value===g.choice)+'"')).join('')+'</div>';
+ }
+ return '<form class="field" id="guess-form"><label for="guess">'+(q.kind==='ascii'?'Pesan dalam huruf':q.kind==='door'&&q.toDecimal?'Jawaban desimal':'Jawaban biner')+'</label><input id="guess" value="'+safe(g.guess)+'" maxlength="32" autocomplete="off" '+(q.kind==='ascii'?'':'inputmode="numeric"')+'></form>'+
+ (q.kind==='ascii'?'<details class="note"><summary>Tabel ASCII A–Z</summary>'+table(['Huruf','Desimal','8 bit'],Array.from({length:26},(_,i)=>[String.fromCharCode(65+i),65+i,bin(65+i,8)]))+'</details>':'');
+}
+function renderControls(){
+ const el=$('#controls');
+ renderInside(el,controls());
+ if(game.solved||game.expired)el.querySelectorAll('input,button').forEach(node=>{node.disabled=true;});
+ refreshVisual();
+}
+function writeGoal(label,description,code){
+ const content='<h2 style="margin-top:10px">'+label+'</h2><p>'+description+'</p><div class="target">'+code+'</div>';
+ $('#desktop-goal').innerHTML=content;$('#mobile-goal').innerHTML=content;
+}
+function feedback(text,state='wrong'){
+ const f=$('#feedback');f.textContent=text;f.dataset.state=state;
+}
+function renderRound(){
+ const g=game,[instruction,code]=targetText();
+ writeGoal(g.kind==='city'?g.zones[g.stage][0]:'Target',instruction,code);
+ $('#round-label').textContent='Babak '+(g.stage+1)+' / '+g.rounds;
+ $('#score').textContent=stats.points+' poin';feedback('');
+ $('#actions').innerHTML=btn('Periksa jawaban','game-check','','btn gold')+btn('Petunjuk','game-hint');
+ const clock=$('#clock');
+ clock.hidden=!(prefs.timer&&timedKinds.includes(g.kind));
+ if(!clock.hidden){
+  clock.textContent=g.time+' dtk';
+  loop=setInterval(()=>{
+   clock.textContent=--g.time+' dtk';
+   if(g.time<=0){
+    clearInterval(loop);g.expired=true;renderControls();feedback('Waktu habis. Kamu bisa mencoba babak ini atau soal serupa.');
+    $('#actions').innerHTML=btn('Ulangi babak','game-retry','','btn gold')+btn('Soal serupa','game-similar')+go('Pengaturan timer','play');
+   }
+  },1000);
+ }
+ renderControls();
+}
+function missionVisual(){
+ const g=game,q=g.q;
+ if(g.done&&g.kind==='city')return {kind:'city',lit:true,readout:'Kota digital aktif'};
+ if(q.kind==='lamp')return {kind:'building',bits:g.bits,readout:g.bits.join('')};
+ if(q.kind==='coin'||q.kind==='cash')return {kind:q.kind,bits:g.bits,weights:weights(q.width),readout:q.kind==='cash'?rupiah(sum(g.bits)):sum(g.bits)+' koin'};
+ if(q.kind==='candy'){
+  const phase=q.steps[g.measure-1];
+  return {kind:'candy',count:phase?.n??q.n,pairs:phase?.quotient,left:phase?.left,readout:'Tahap '+g.measure};
+ }
+ if(q.kind==='robot')return {kind:'robot',step:g.stage+Number(g.solved),readout:q.part};
+ if(q.kind==='door')return {kind:'door',step:g.stage+Number(g.solved),readout:'Pintu '+(g.stage+1)};
+ if(q.kind==='ascii')return {kind:'terminal',code:q.codes[0],readout:g.solved?q.word:'Terminal ASCII'};
+ if(q.kind==='pixel')return {kind:'pixel',bits:g.pixels,rgb:[42,168,252],readout:'Restorasi piksel'};
+ if(q.kind==='delivery')return {kind:'city',choices:q.choices,active:g.choice,readout:g.choice===null?'Pilih gedung':'Gedung '+g.choice};
+ if(q.kind==='add')return {kind:'counter',code:bin(g.solved?q.a+q.b:q.a,q.width),readout:g.solved?'Pusat komputer aktif':'Penjumlahan biner'};
+ return {kind:'cube',bits:[1,0,1,0],readout:''};
+}
+function missionPick(i){
+ if(!game||game.solved||game.expired)return [];
+ const kind=game.q.kind;
+ return [{lamp:'game-bit',coin:'game-bit',cash:'game-bit',pixel:'game-pixel',delivery:'game-choice'}[kind],kind==='delivery'?game.q.choices[i]:i];
+}
+function testAnswer(){
+ const g=game,q=g.q,value=g.guess.trim();
+ if(q.kind==='lamp')return g.bits.join('')===q.code;
+ if(q.kind==='coin'||q.kind==='cash')return sum(g.bits)===q.n;
+ if(q.kind==='candy')return g.measure!==q.steps.length||g.order.length!==q.steps.length?null:g.order.map(i=>q.steps[i].left).join('')===q.code;
+ if(q.kind==='pixel')return lineRows(g.pixels).join('')===q.rows.join('');
+ if(q.kind==='delivery')return g.choice===null?null:g.choice===q.n;
+ if(q.kind==='concept')return g.choice===null?null:g.choice===q.question.answerIndex;
+ if(!value)return null;
+ if(q.kind==='ascii')return value.toUpperCase()===q.word;
+ if(q.kind==='add')return dec(value)===q.a+q.b;
+ if(q.kind==='door'&&q.toDecimal)return /^\d+$/.test(value)&&Number(value)===q.n;
+ return dec(value)===q.n;
+}
+function correctMessage(){
+ const q=game.q;
+ if(q.kind==='lamp')return 'Lampu mengikuti kode '+q.code+' dari kiri ke kanan.';
+ if(q.kind==='coin'||q.kind==='cash')return 'Kamu memakai '+greedy(q.n,q.width).filter(step=>step.used).map(step=>q.kind==='cash'?rupiah(step.weight):step.weight).join(' + ')+'. Kodenya '+q.code+'.';
+ if(q.kind==='candy')return 'Sisa dari tahap terakhir ke tahap pertama membentuk '+q.code+'₂.';
+ if(q.kind==='ascii')return 'Pesannya '+q.word+'. Setiap byte mengacu ke satu karakter ASCII.';
+ if(q.kind==='pixel')return 'Semua baris cocok. Gambar telah dipulihkan.';
+ if(q.kind==='add')return q.a+' + '+q.b+' = '+(q.a+q.b)+' dalam desimal, atau '+bin(q.a+q.b)+' dalam biner.';
+ if(q.kind==='concept')return q.question.explanation;
+ return q.code+'₂ bernilai '+q.n+'₁₀.';
+}
+function topicOfQuestion(){
+ const q=game.q;
+ return q.kind==='concept'?q.question.room-1:({lamp:0,coin:3,cash:5,candy:6,robot:5,door:q.toDecimal?4:5,ascii:9,pixel:10,delivery:4,add:7}[q.kind]);
+}
+function scoreAnswer(correct){
+ const index=topicOfQuestion(),topic=LESSONS[index][2];
+ const record=stats.concepts[topic]??(stats.concepts[topic]={room:index,right:0,wrong:0});
+ if(correct){stats.right++;record.right++;stats.points+=game.wrong?7:10;}
+ else{stats.wrong++;record.wrong++;}
+ keepStats();$('#score').textContent=stats.points+' poin';
+}
+function hint(afterWrong=false){
+ const g=game,q=g.q,advice=missionHints[q.kind];
+ let text=advice?advice[Math.min(g.hints,1)]:'Lihat lagi aturan '+LESSONS[topicOfQuestion()][2].toLowerCase()+'. Hilangkan pilihan yang memakai konsep berbeda.';
+ if(afterWrong&&q.kind==='lamp')text='Ada '+g.bits.filter((bit,i)=>bit!==Number(q.code[i])).length+' lampu yang perlu diubah. '+text;
+ if(afterWrong&&['coin','cash'].includes(q.kind))text=(sum(g.bits)>q.n?'Jumlahmu terlalu besar. ':'Jumlahmu masih kurang. ')+text;
+ if(afterWrong&&q.kind==='pixel')text='Ada '+g.pixels.filter((bit,i)=>bit!==Number(q.rows.join('')[i])).length+' piksel yang perlu diperbaiki. '+text;
+ feedback(text);
+ if(g.wrong>=2||g.hints>=1)$('#actions').innerHTML=btn('Coba lagi','game-check','','btn gold')+btn('Demo animasi','game-demo')+btn('Soal serupa','game-similar')+btn('Ulangi materi','game-review',topicOfQuestion());
+}
+function demo(){
+ const q=game.q,n=q.n===5?6:5, b=bits(n,Math.max(3,q.width)),code=b.join('');
+ if(['lamp','coin','cash'].includes(q.kind)){
+  acceptVisual({kind:q.kind==='lamp'?'building':q.kind,bits:b,weights:weights(b.length),readout:'Contoh · '+code+'₂'});
+  feedback('Pada contoh lain, '+code+'₂ bernilai '+n+'. Susun tempatnya dari bobot 1 di kanan.');
+ }else if(q.kind==='candy'){
+  acceptVisual({kind:'candy',count:7,pairs:3,left:1,readout:'Contoh · 7 ÷ 2'});
+  feedback('Tujuh permen memberi tiga pasangan dan sisa satu. Lanjutkan dari tiga, lalu satu. Baca tabung sisa dari akhir.');
+ }else if(q.kind==='ascii'){
+  acceptVisual({kind:'terminal',code:'01000001',readout:'Contoh · A'});
+  feedback('Byte 01000001 terdiri dari bobot 64 dan 1. Nilai 65 berarti A.');
+ }else if(q.kind==='pixel'){
+  acceptVisual({kind:'pixel',bits:initialPixels,rgb:[20,142,255],readout:'Contoh · 1 hitam · 0 putih'});
+  feedback('Pada baris 10100, kotak pertama dan ketiga hitam. Kotak lain putih.');
+ }else if(q.kind==='concept'){
+  feedback('Lihat contoh pada ruang terkait, lalu gunakan aturan yang sama untuk soal ini.');
+ }else if(q.kind==='add'){
+  acceptVisual({kind:'counter',code:'0100',readout:'Contoh · 0011 + 0001'});
+  feedback('Contoh 0011 + 0001: tulis nol di satuan dan bawa satu, ulangi di posisi dua, lalu tulis satu di posisi empat.');
+ }else{
+  acceptVisual({kind:'counter',code,readout:'Contoh · '+n+' = '+code});
+  feedback('Desimal '+n+' ditulis '+code+'₂. Jumlahkan bobot yang ditandai angka 1 untuk mengecek.');
+ }
+}
+function checkAnswer(){
+ const g=game;
+ if(g.solved||g.expired||g.done)return;
+ const result=testAnswer();
+ if(result===null){feedback('Lengkapi jawaban terlebih dahulu.');return;}
+ scoreAnswer(result);
+ if(result){
+  g.solved=true;clearInterval(loop);sound(820);renderControls();feedback(correctMessage(),'right');
+  $('#actions').innerHTML=btn(g.stage+1===g.rounds?'Lihat hasil':'Babak berikutnya','game-next','','btn gold');return;
+ }
+ g.wrong++;g.hints=Math.max(g.hints,Math.min(1,g.wrong-1));sound(280);hint(true);
+}
+function finishMission(){
+ const g=game;
+ g.done=true;
+ if(g.kind!=='concept'){
+  stats.wins[g.kind]=(stats.wins[g.kind]??0)+1;stats.best[g.kind]=Math.max(stats.best[g.kind]??0,g.rank);
+  if(!stats.levels.includes(g.rank))stats.levels.push(g.rank);
+  keepStats();
+ }
+ if(g.kind==='city'){$('#viewport').classList.remove('offline');refreshVisual();}
+ writeGoal(g.kind==='city'?'Kota kembali aktif':'Misi selesai','Skor keseluruhan '+stats.points+' poin · '+LEVELS[level()],'');
+ $('#controls').innerHTML=out(g.kind==='city'?'Jaringan listrik, pusat komputer, radio, dan distribusi kembali menyala.':'Kamu menyelesaikan '+g.rounds+' babak.');
+ $('#actions').innerHTML=btn('Main lagi','game-restart','','btn gold')+go('Peta misi','play')+go('My Progress','progress');
+}
+function gameAction(action,value,node){
+ const g=game,i=Number(value);
+ if(action==='game-check'){checkAnswer();return;}
+ if(action==='game-hint'){hint();g.hints++;return;}
+ if(action==='game-demo'){demo();return;}
+ if(action==='game-review'){prefs.learn='free';keepPrefs();location.hash='room/'+(i+1);return;}
+ if(action==='game-next'){
+  if(g.stage+1===g.rounds)finishMission();
+  else{g.stage++;newRound();renderRound();}
+  return;
+ }
+ if(action==='game-restart'){route();return;}
+ if(action==='game-similar'){newRound();renderRound();return;}
+ if(action==='game-retry'){g.expired=false;g.time=90;renderRound();return;}
+ if(g.solved||g.expired)return;
+ if(action==='game-bit'){
+  g.bits[i]=1-g.bits[i];
+  if(g.bits[i]&&['coin','cash'].includes(g.q.kind))throwTokens(node,$('.drop',app)??$('#readout'),g.q.kind==='cash'?1:Math.min(7,weights(g.bits.length)[i]),g.q.kind==='cash');
+ }
+ if(action==='game-measure')g.measure++;
+ if(action==='game-card'&&!g.order.includes(i))g.order.push(i);
+ if(action==='game-remove')g.order.splice(i,1);
+ if(action==='game-choice')g.choice=i;
+ if(action==='game-pixel-clear')g.pixels=zeros(25);
+ if(action==='game-pixel'){g.pixels[i]=1-g.pixels[i];setFlags(node,g.pixels[i]);refreshVisual();return;}
+ renderControls();
+}
+
+let drag=null,suppressed=0;
+function throwTokens(source,target,count,bill){
+ if(!target||reduced||!source.animate)return;
+ const a=source.getBoundingClientRect(),b=target.getBoundingClientRect();
+ const x=a.x+a.width/2,y=a.y+a.height/2,dx=b.x+b.width/2-x,dy=b.y+b.height/2-y;
+ for(let i=0;i<count;i++){
+  const token=document.createElement('span');token.className='token';token.setAttribute('aria-hidden','true');token.style.left=x+'px';token.style.top=y+'px';
+  if(bill){token.style.width='28px';token.style.borderRadius='3px';}
+  document.body.append(token);
+  const motion=token.animate([{transform:'translate(0,0)'},{transform:'translate('+dx*.6+'px,'+(dy*.53-37+i*5)+'px) rotate(75deg)',offset:.55},{transform:'translate('+dx+'px,'+dy+'px) scale(.25) rotate(210deg)',opacity:0}],{duration:505,delay:i*36,easing:'ease-in-out',fill:'both'});
+  motion.finished.then(()=>token.remove(),()=>token.remove());
+ }
+}
+function handle(node){
+ if(node.disabled)return;
+ const {action,value}=node.dataset;
+ if(!['camera','audio','game-check'].includes(action))sound();
+ if(action==='camera'){setupCamera(value);return;}
+ if(action==='complete-room'){
+  const i=Number(value);if(!stats.rooms.includes(i))stats.rooms.push(i);keepStats();location.hash=i===11?'play':'room/'+(i+2);return;
+ }
+ if(action==='unlock'){
+  if(value==='lesson')prefs.learn='free';else{prefs.play='free';prefs.level=Number(value);}
+  keepPrefs();route();return;
+ }
+ if(action==='intro-next'){
+  const next=Number($('#cinema').dataset.phase)+1;
+  if(next>2){location.hash='learn';return;}
+  introTime=next*7;
+  if(track?.readyState)track.currentTime=MARKS[0][next];
+  introPart(next);return;
+ }
+ if(action==='audio'){
+  if(value==='pause'){track?.pause();return;}
+  if(value==='mute'){
+   prefs.muted=!prefs.muted;keepPrefs();if(track)track.muted=prefs.muted;
+   setFlags(node,prefs.muted);node.textContent=prefs.muted?'Bunyikan':'Mute';return;
+  }
+  playAudio(value==='replay');return;
+ }
+ if(action.startsWith('game-')&&game){gameAction(action,value,node);return;}
+ if(lesson)lessonAction(action,value,node);
+}
+document.addEventListener('click',event=>{
+ const node=event.target.closest('[data-action]');
+ if(node&&!(node.hasAttribute('data-drag')&&event.detail&&performance.now()<suppressed))handle(node);
+});
+function findDrop(drag){
+ const el=document.elementFromPoint(drag.x,drag.y)?.closest('[data-drop]');
+ const next=el?.dataset.drop===drag.node.dataset.action?el:null;
+ if(next===drag.over)return;
+ drag.over?.classList.remove('over');drag.over=next;drag.over?.classList.add('over');
+}
+function dragScroll(){
+ if(!drag?.proxy)return;
+ drag.frame=0;
+ const edge=42,step=drag.y>innerHeight-edge?Math.min(13,(drag.y-innerHeight+edge)/2):drag.y<edge?-Math.min(13,(edge-drag.y)/2):0;
+ if(step){scrollBy(0,step);findDrop(drag);drag.frame=requestAnimationFrame(dragScroll);}
+}
+document.addEventListener('pointerdown',event=>{
+ const node=event.target.closest('[data-drag]');
+ if(!node||node.disabled||event.button!==0||drag)return;
+ drag={node,pointer:event.pointerId,x:event.clientX,y:event.clientY,startX:event.clientX,startY:event.clientY,proxy:null,over:null,frame:0};
+ node.setPointerCapture(event.pointerId);
+});
+document.addEventListener('pointermove',event=>{
+ if(!drag||drag.pointer!==event.pointerId)return;
+ drag.x=event.clientX;drag.y=event.clientY;
+ if(!drag.proxy&&Math.hypot(drag.x-drag.startX,drag.y-drag.startY)>8){
+  drag.proxy=drag.node.cloneNode(true);drag.proxy.classList.add('drag-proxy');drag.proxy.removeAttribute('data-action');drag.proxy.setAttribute('aria-hidden','true');drag.proxy.tabIndex=-1;
+  document.body.append(drag.proxy);
+ }
+ if(drag.proxy){
+  drag.proxy.style.left=drag.x+'px';drag.proxy.style.top=drag.y+'px';findDrop(drag);
+  if(!drag.frame)drag.frame=requestAnimationFrame(dragScroll);
+ }
+});
+function endDrag(event){
+ if(!drag||drag.pointer!==event.pointerId)return;
+ const state=drag;drag=null;
+ if(!state.proxy)return;
+ cancelAnimationFrame(state.frame);state.x=event.clientX;state.y=event.clientY;findDrop(state);
+ state.proxy.remove();state.over?.classList.remove('over');suppressed=performance.now()+240;
+ if(event.type==='pointerup'&&state.over&&state.node.isConnected)handle(state.node);
+}
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+document.addEventListener('input',event=>{
+ const {id,value}=event.target;
+ if(id==='guess'){game.guess=value;return;}
+ if(!lesson)return;
+ if(id==='apple'){
+  lesson.touched=true;lesson.count=Number(value);$('#apple-value').textContent=value;$('#apple-result').textContent=value+'₁₀ = '+bin(lesson.count)+'₂';refreshVisual();
+ }
+ if(id==='ascii-text'){lesson.touched=true;lesson.text=value;event.target.removeAttribute('aria-invalid');refreshVisual();}
+ if(/^rgb-[0-2]$/.test(id)){
+  lesson.touched=true;const index=Number(id.at(-1));lesson.rgb[index]=+value;$('#rgb-val-'+index).textContent=value;$('#swatch').style.background='rgb('+lesson.rgb.join(',')+')';refreshVisual();
+ }
+});
+document.addEventListener('change',event=>{
+ const {id,value,checked}=event.target;
+ if(id==='learn-mode'){prefs.learn=value;keepPrefs();app.innerHTML=mapLearn();$('#learn-mode').focus();return;}
+ if(id==='play-mode'){prefs.play=value;keepPrefs();app.innerHTML=mapPlay();$('#play-mode').focus();return;}
+ if(id==='level'){prefs.level=+value;keepPrefs();return;}
+ if(id==='timer'){prefs.timer=checked;keepPrefs();return;}
+ if(id==='tempo'){prefs.tempo=+value;keepPrefs();if(track)track.playbackRate=prefs.tempo;return;}
+ if(id==='effects'){prefs.effects=checked;keepPrefs();sound();return;}
+ if(id==='quality'){
+  prefs.quality=value;keepPrefs();if(view){view.dispose();view=null;}
+  $('#viewport')?.classList.remove('fallback','three');
+  const canvas=$('#mesh-canvas');if(canvas)canvas.replaceWith(canvas.cloneNode(false));
+  loadView();return;
+ }
+ if(!lesson)return;
+ if(id==='coin-example'){lesson.example=+value;lesson.width={11:4,45:6,179:8}[lesson.example];}
+ if(id==='cash-width')lesson.width=+value;
+ if(id==='cube-count')lesson.count=+value;
+ if(id==='candy-amount')lesson.amount=Math.max(0,Math.min(255,Math.floor(+value||0)));
+ if(['coin-example','cash-width','cube-count','candy-amount'].includes(id)){
+  lesson.touched=true;lesson.step=0;if(id==='coin-example'||id==='cash-width')lesson.bits=zeros(lesson.width);
+  renderLesson();$('#'+id).focus({preventScroll:true});
+ }
+});
+document.addEventListener('submit',event=>{
+ if(event.target.id==='guess-form'){event.preventDefault();checkAnswer();}
+ else if(event.target.closest('#settings')&&typeof $('#settings').showModal!=='function'){event.preventDefault();$('#settings').removeAttribute('open');}
+});
+$('#audio-enable').addEventListener('click',()=>{
+ prefs.sound=!prefs.sound;keepPrefs();refreshAudioButton();
+ if(prefs.sound){prefs.muted=false;keepPrefs();if(track)track.muted=false;playAudio();}
+ else track?.pause();
+ const mute=$('[data-action=audio][data-value=mute]',app);
+ if(mute){setFlags(mute,prefs.muted);mute.textContent=prefs.muted?'Bunyikan':'Mute';}
+});
+const fullscreen=$('#fullscreen');
+fullscreen.addEventListener('click',async()=>{
+ const el=document.documentElement;
+ try{
+  if(document.fullscreenElement){await document.exitFullscreen();return;}
+  if(document.webkitFullscreenElement){document.webkitExitFullscreen();return;}
+  if(el.requestFullscreen){await el.requestFullscreen();return;}
+  if(el.webkitRequestFullscreen){el.webkitRequestFullscreen();return;}
+ }catch{}
+ message('Layar penuh tidak tersedia di browser ini.');
+});
+function syncFullscreen(){fullscreen.setAttribute('aria-label',document.fullscreenElement||document.webkitFullscreenElement?'Keluar dari layar penuh':'Layar penuh');}
+document.addEventListener('fullscreenchange',syncFullscreen);document.addEventListener('webkitfullscreenchange',syncFullscreen);
+window.addEventListener('hashchange',route);
+$('.skip').addEventListener('click',event=>{event.preventDefault();app.focus();app.scrollIntoView();});
+if(location.protocol==='file:')$('#portal').href='https://dhonaarba1-ctrl.github.io/game-pembelajaran/';
+route();
+</script>
+</body>
+</html>
